@@ -1,0 +1,227 @@
+package in.sunilpaulmathew.izzyondroid.fragments;
+
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.content.Intent;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+
+import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.Nullable;
+import androidx.appcompat.widget.AppCompatImageButton;
+import androidx.appcompat.widget.AppCompatImageView;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.textview.MaterialTextView;
+import com.squareup.picasso.Picasso;
+
+import org.json.JSONException;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+
+import in.sunilpaulmathew.izzyondroid.R;
+import in.sunilpaulmathew.izzyondroid.adapters.DetailsAdapter;
+import in.sunilpaulmathew.izzyondroid.adapters.ScreenshotsAdapter;
+import in.sunilpaulmathew.izzyondroid.utils.AppDetailsItems;
+import in.sunilpaulmathew.izzyondroid.utils.Common;
+import in.sunilpaulmathew.izzyondroid.utils.Installer;
+import in.sunilpaulmathew.izzyondroid.utils.Utils;
+
+/*
+ * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
+ */
+public class PackageViewFragment extends Fragment {
+
+    private LinearLayout mButtonsLayout;
+
+    @SuppressLint("SetTextI18n")
+    @Nullable
+    @Override
+    public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        View mRootView = inflater.inflate(R.layout.fragment_package_view, container, false);
+
+        AppCompatImageButton mMinimizeDescription = mRootView.findViewById(R.id.minimize_description);
+        AppCompatImageButton mMinimizeScreenshot = mRootView.findViewById(R.id.minimize_screenshot);
+        AppCompatImageView mAppImage = mRootView.findViewById(R.id.app_image);
+        FrameLayout mAboutFrame = mRootView.findViewById(R.id.about_frame);
+        FrameLayout mScreenshotFrame = mRootView.findViewById(R.id.screenshot_frame);
+        LinearLayout mProgressLayout = mRootView.findViewById(R.id.progress_layout);
+        mButtonsLayout = mRootView.findViewById(R.id.button_layout);
+        MaterialCardView mScreenshotCard = mRootView.findViewById(R.id.card_screenshots);
+        MaterialCardView mDescriptionCard = mRootView.findViewById(R.id.card_description);
+        MaterialCardView mButtonOne = mRootView.findViewById(R.id.button_one);
+        MaterialCardView mButtonTwo = mRootView.findViewById(R.id.button_two);
+        MaterialCardView mAppInfo = mRootView.findViewById(R.id.app_info_title);
+        MaterialTextView mAppTitle = mRootView.findViewById(R.id.app_title);
+        MaterialTextView mAuthorName = mRootView.findViewById(R.id.author_name);
+        MaterialTextView mDownloadStatus = mRootView.findViewById(R.id.download_status);
+        MaterialTextView mAppDescription = mRootView.findViewById(R.id.app_description);
+        MaterialTextView mButtonOneTxt = mRootView.findViewById(R.id.button_one_text);
+        MaterialTextView mButtonTwoTxt = mRootView.findViewById(R.id.button_two_text);
+        MaterialTextView mCancel = mRootView.findViewById(R.id.cancel);
+        RecyclerView mRecyclerView = mRootView.findViewById(R.id.recycler_view);
+        RecyclerView mRecyclerViewDetails = mRootView.findViewById(R.id.recycler_view_details);
+
+        mRecyclerView.setLayoutManager(new LinearLayoutManager(requireActivity(), LinearLayoutManager.HORIZONTAL, false));
+        ScreenshotsAdapter mRecycleViewAdapter = new ScreenshotsAdapter(getScreenshots());
+        mRecyclerView.setAdapter(mRecycleViewAdapter);
+
+        mRecyclerViewDetails.setLayoutManager(new LinearLayoutManager(requireActivity()));
+        DetailsAdapter mDetailsAdapter = new DetailsAdapter(getDetails());
+        mRecyclerViewDetails.setAdapter(mDetailsAdapter);
+
+        mAppTitle.setText(Common.getAppName());
+        try {
+            mAppDescription.setText(Common.getAppSummary().toUpperCase() + "\n\n" + Utils.fromHtml(Common.getAppDescription()));
+        } catch (NullPointerException ignored) {}
+        Picasso.get().load(Common.getAppIconURL()).into(mAppImage);
+        mAuthorName.setText(Common.getAuthorName());
+
+        if (!Utils.isDarkTheme(requireActivity())) {
+            mScreenshotCard.setCardBackgroundColor(Color.LTGRAY);
+            mDescriptionCard.setCardBackgroundColor(Color.LTGRAY);
+            mAppInfo.setCardBackgroundColor(Color.LTGRAY);
+        }
+
+        if (Common.getAppSummary() == null && Common.getAppDescription() == null) {
+            mDescriptionCard.setVisibility(View.GONE);
+        }
+
+        if (getScreenshots().size() == 0) {
+            mScreenshotCard.setVisibility(View.GONE);
+        }
+
+        if (Utils.isPackageInstalled(Common.getPackageName(), requireActivity())) {
+            if (Installer.getVersionCode(Common.getPackageName(), requireActivity()) < Integer.parseInt(Common.getVersionCode())) {
+                mButtonOneTxt.setText(R.string.update);
+                mButtonOneTxt.setTextColor(getResources().getColor(R.color.colorAccent));
+            } else {
+                mButtonOneTxt.setText(R.string.open);
+                mButtonOneTxt.setTextColor(Color.GREEN);
+            }
+            mButtonTwoTxt.setText(R.string.uninstall);
+            mButtonTwoTxt.setTextColor(Color.RED);
+            mButtonOne.setVisibility(View.VISIBLE);
+            mButtonTwo.setVisibility(View.VISIBLE);
+
+            mButtonOne.setOnClickListener(v -> {
+                if (Installer.getVersionCode(Common.getPackageName(), requireActivity()) < Integer.parseInt(Common.getVersionCode())) {
+                    Installer.installPackage(mProgressLayout, mButtonsLayout, mDownloadStatus, "https://apt.izzysoft.de/fdroid/repo/" +
+                            Common.getPackageName() + "_" + Common.getVersionCode() + ".apk", new File(requireActivity().getExternalCacheDir(),
+                            "tmp.apk"), requireActivity());
+                } else {
+                    Intent launchIntent = requireActivity().getPackageManager().getLaunchIntentForPackage(Common.getPackageName());
+                    if (launchIntent != null) {
+                        startActivity(launchIntent);
+                        requireActivity().finish();
+                    }
+                }
+            });
+
+            mButtonTwo.setOnClickListener(v -> {
+                Intent remove = new Intent(Intent.ACTION_DELETE);
+                remove.putExtra(Intent.EXTRA_RETURN_RESULT, true);
+                remove.setData(Uri.parse("package:" + Common.getPackageName()));
+                startActivityForResult(remove, 0);
+            });
+        } else {
+            mButtonOneTxt.setText(R.string.install);
+            mButtonOneTxt.setTextColor(Color.GREEN);
+            mButtonOne.setVisibility(View.VISIBLE);
+
+            mButtonOne.setOnClickListener(v -> Installer.installPackage(mProgressLayout, mButtonsLayout, mDownloadStatus, "https://apt.izzysoft.de/fdroid/repo/" +
+                    Common.getPackageName() + "_" + Common.getVersionCode() + ".apk", new File(requireActivity().getExternalCacheDir(),
+                    "tmp.apk"), requireActivity()));
+        }
+
+        mAboutFrame.setOnClickListener(v -> {
+            if (mAppDescription.getVisibility() == View.GONE) {
+                mAppDescription.setVisibility(View.VISIBLE);
+                mMinimizeDescription.setRotation(180);
+            } else {
+                mAppDescription.setVisibility(View.GONE);
+                mMinimizeDescription.setRotation(0);
+            }
+        });
+
+        mScreenshotFrame.setOnClickListener(v -> {
+            if (mRecyclerView.getVisibility() == View.GONE) {
+                mRecyclerView.setVisibility(View.VISIBLE);
+                mMinimizeScreenshot.setRotation(180);
+            } else {
+                mRecyclerView.setVisibility(View.GONE);
+                mMinimizeScreenshot.setRotation(0);
+            }
+        });
+
+        mCancel.setOnClickListener(v -> cancel());
+
+        requireActivity().getOnBackPressedDispatcher().addCallback(new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                cancel();
+            }
+        });
+
+        return mRootView;
+    }
+
+    public static List<String> getScreenshots() {
+        List<String> mScreenshots = new ArrayList<>();
+        if (Common.getScreenShots() != null) {
+            for (int i = 0; i < Common.getScreenShots().length(); i++) {
+                try {
+                    mScreenshots.add("https://apt.izzysoft.de/fdroid/repo/" + Common.getPackageName() + "/en-US/phoneScreenshots/"
+                            + Common.getScreenShots().getString(i));
+                } catch (JSONException ignored) {
+                }
+            }
+        }
+        return mScreenshots;
+    }
+
+    public List<AppDetailsItems> getDetails() {
+        List<AppDetailsItems> mDetails = new ArrayList<>();
+        mDetails.add(new AppDetailsItems(getString(R.string.package_name), Common.getPackageName(), null));
+        if (Common.getAuthorWeb() != null) {
+            mDetails.add(new AppDetailsItems(getString(R.string.author_web), Common.getAuthorWeb(), Common.getAuthorWeb()));
+        }
+        if (Common.getAuthorEmail() != null) {
+            mDetails.add(new AppDetailsItems(getString(R.string.author_email), Common.getAuthorEmail(), "mailto:" + Common.getAuthorEmail()));
+        }
+        mDetails.add(new AppDetailsItems(getString(R.string.source_code), Common.getAppSource(requireActivity()), Common.getAppSourceUrl()));
+        mDetails.add(new AppDetailsItems(getString(R.string.released), Common.getAddedTime(), null));
+        mDetails.add(new AppDetailsItems(getString(R.string.updated), Common.getLastUpdated(), null));
+        mDetails.add(new AppDetailsItems(getString(R.string.licence), Common.getLicence(), null));
+        return mDetails;
+    }
+
+    private void cancel() {
+        if (mButtonsLayout.getVisibility() == View.VISIBLE) {
+            requireActivity().finish();
+        } else {
+            Utils.snackBar(requireActivity().findViewById(android.R.id.content), getString(R.string.downloading_progress));
+        }
+    }
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == 0 && data != null && resultCode == Activity.RESULT_OK) {
+            requireActivity().recreate();
+        }
+    }
+
+}

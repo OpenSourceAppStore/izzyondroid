@@ -1,0 +1,190 @@
+package in.sunilpaulmathew.izzyondroid.utils;
+
+import android.annotation.SuppressLint;
+import android.content.Context;
+import android.content.Intent;
+
+import org.json.JSONArray;
+
+import java.text.SimpleDateFormat;
+
+import in.sunilpaulmathew.izzyondroid.R;
+import in.sunilpaulmathew.izzyondroid.activities.PackageViewActivity;
+
+/*
+ * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
+ */
+public class Common {
+
+    private static JSONArray mScreenShots;
+
+    private static long mAdded, mLastUpdated;
+
+    private static String mAppName, mAppDescription, mAppIconURL, mAppSource, mAppSummary, mAuthorName,
+            mAuthorEmail, mAuthorWeb, mLicence, mPackageName, mSearchText, mVersionCode;
+
+    static boolean isTextMatched(String searchText) {
+        for (int a = 0; a < searchText.length() - mSearchText.length() + 1; a++) {
+            if (mSearchText.equalsIgnoreCase(searchText.substring(a, a + mSearchText.length()))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static JSONArray getScreenShots() {
+        return mScreenShots;
+    }
+
+    public static String getAddedTime() {
+        return getAdjustedDate(mAdded);
+    }
+
+    private static String getAdjustedDate(long date) {
+        @SuppressLint("SimpleDateFormat") SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
+        return formatter.format(date);
+
+    }
+
+    public static String getAppIconURL() {
+        return mAppIconURL;
+    }
+
+    public static String getAppName() {
+        return mAppName;
+    }
+
+    public static String getAppDescription() {
+        return mAppDescription;
+    }
+
+    public static String getAppSource(Context context) {
+        if (getAppSourceUrl().startsWith("https://github.com/")) {
+            return context.getString(R.string.github);
+        } else if (getAppSourceUrl().startsWith("https://gitlab.com/")) {
+            return context.getString(R.string.gitlab);
+        } else {
+            return context.getString(R.string.click_here);
+        }
+    }
+
+    public static String getAppSourceUrl() {
+        return mAppSource;
+    }
+
+    public static String getAppSummary() {
+        return mAppSummary;
+    }
+
+    public static String getAuthorName() {
+        return mAuthorName;
+    }
+
+    public static String getAuthorEmail() {
+        return mAuthorEmail;
+    }
+
+    public static String getAuthorWeb() {
+        return mAuthorWeb;
+    }
+
+    public static String getLastUpdated() {
+        return getAdjustedDate(mLastUpdated);
+    }
+
+    public static String getLicence() {
+        return mLicence;
+    }
+
+    public static String getPackageName() {
+        return mPackageName;
+    }
+
+    public static String getSearchText() {
+        return mSearchText;
+    }
+
+    public static String getVersionCode() {
+        return mVersionCode;
+    }
+
+    public static void launchPackageView(RecyclerViewItems item, Context context) {
+        setAppIconURL(item.getImageUrl());
+        setAppName(item.getTitle());
+        setPackageName(item.getPackageName());
+        setAppDescription(item.getDescription());
+        setAuthorName(item.getAuthorName());
+        setAppSummary(item.getSummary());
+        setAppSourceUrl(item.getSource());
+        setVersionCode(item.getVersionCode());
+        setScreenShots(item.getPhoneScreenshots());
+        setAuthorEmail(item.getAuthorEmail());
+        setAuthorWeb(item.getAuthorWeb());
+        setLicence(item.getLicence());
+        setAddedTime(item.getAddedDate());
+        setLastUpdated(item.getLastUpdated());
+        Intent details = new Intent(context, PackageViewActivity.class);
+        context.startActivity(details);
+    }
+
+    private static void setAddedTime(long added) {
+        mAdded = added;
+    }
+
+    private static void setLastUpdated(long updated) {
+        mLastUpdated = updated;
+    }
+
+    private static void setScreenShots(JSONArray screenShots) {
+        mScreenShots = screenShots;
+    }
+
+    private static void setAppIconURL(String appIconURL) {
+        mAppIconURL = appIconURL;
+    }
+
+    private static void setAppName(String name) {
+        mAppName = name;
+    }
+
+    private static void setAppDescription(String description) {
+        mAppDescription = description;
+    }
+
+    private static void setAppSummary(String appSummary) {
+        mAppSummary = appSummary;
+    }
+
+    private static void setAppSourceUrl(String appSourceUrl) {
+        mAppSource = appSourceUrl;
+    }
+
+    private static void setAuthorName(String authorName) {
+        mAuthorName = authorName;
+    }
+
+    private static void setAuthorEmail(String authorEmail) {
+        mAuthorEmail = authorEmail;
+    }
+
+    private static void setAuthorWeb(String authorWeb) {
+        mAuthorWeb = authorWeb;
+    }
+
+    private static void setLicence(String licence) {
+        mLicence = licence;
+    }
+
+    private static void setPackageName(String packageName) {
+        mPackageName = packageName;
+    }
+
+    public static void setSearchText(String searchText) {
+        mSearchText = searchText;
+    }
+
+    private static void setVersionCode(String versionCode) {
+        mVersionCode = versionCode;
+    }
+
+}

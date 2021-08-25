@@ -1,0 +1,8 @@
+<androidx.appcompat.widget.AppCompatImageView
+    android:id="@+id/screenshot_image"
+    android:layout_width="100dp"
+    android:layout_height="200dp"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_gravity="center"
+    android:layout_margin="5dp"
+    android:padding="5dp" />

@@ -1,0 +1,58 @@
+package in.sunilpaulmathew.izzyondroid.fragments;
+
+import android.annotation.SuppressLint;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.DividerItemDecoration;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.textview.MaterialTextView;
+
+import java.util.ArrayList;
+
+import in.sunilpaulmathew.izzyondroid.BuildConfig;
+import in.sunilpaulmathew.izzyondroid.R;
+import in.sunilpaulmathew.izzyondroid.adapters.SettingsAdapter;
+import in.sunilpaulmathew.izzyondroid.utils.SettingsMenuItems;
+import in.sunilpaulmathew.izzyondroid.utils.Utils;
+
+/*
+ * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
+ */
+public class SettingsFragment extends Fragment {
+
+    private final ArrayList <SettingsMenuItems> mData = new ArrayList<>();
+
+    @SuppressLint({"UseCompatLoadingForDrawables", "StringFormatMatches", "SetTextI18n"})
+    @Nullable
+    @Override
+    public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        View mRootView = inflater.inflate(R.layout.fragment_settings, container, false);
+
+        MaterialTextView mTitle = mRootView.findViewById(R.id.title);
+        MaterialTextView mCopyright = mRootView.findViewById(R.id.copyright);
+        RecyclerView mRecyclerView = mRootView.findViewById(R.id.recycler_view);
+
+        mRecyclerView.setLayoutManager(new LinearLayoutManager(requireActivity()));
+        mRecyclerView.addItemDecoration(new DividerItemDecoration(requireActivity(), DividerItemDecoration.VERTICAL));
+        SettingsAdapter mRecycleViewAdapter = new SettingsAdapter(mData);
+        mRecyclerView.setAdapter(mRecycleViewAdapter);
+
+        mData.add(new SettingsMenuItems(getResources().getDrawable(R.drawable.ic_theme), getString(R.string.app_theme),
+                Utils.getAppTheme(requireActivity())));
+        mData.add(new SettingsMenuItems(getResources().getDrawable(R.drawable.ic_update), getString(R.string.update_check_interval),
+                getString(R.string.update_check_interval_summary, Utils.getInt("updateInterval", 0, requireActivity()))));
+
+        mTitle.setText(getString(R.string.app_name) + " " + BuildConfig.VERSION_NAME);
+        mCopyright.setText(getString(R.string.copyright, "2021-2022, sunilpaulmathew"));
+
+        return mRootView;
+    }
+
+}
