@@ -81,12 +81,12 @@ public class RecyclerViewData {
         mData.add("Automation");
         mData.add("Connectivity");
         mData.add("Science & Education");
+        mData.add("Phone & SMS");
         mData.add("Development");
         mData.add("Security");
         mData.add("Internet");
         mData.add("Reading");
         mData.add("Office");
-        mData.add("Phone");
         mData.add("Games");
         mData.add("Food");
         return mData;
