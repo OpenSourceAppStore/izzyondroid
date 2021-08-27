@@ -184,6 +184,7 @@ public class Installer {
             @Override
             protected void onPreExecute() {
                 super.onPreExecute();
+                Common.isDownloading(true);
                 status.setText(activity.getString(R.string.downloading, Common.getAppName()));
                 buttons.setVisibility(View.GONE);
                 progress.setVisibility(View.VISIBLE);
@@ -215,6 +216,7 @@ public class Installer {
                     buttons.setVisibility(View.VISIBLE);
                     Utils.snackBar(activity.findViewById(android.R.id.content), activity.getString(R.string.download_failed));
                 }
+                Common.isDownloading(false);
             }
         }.execute();
     }

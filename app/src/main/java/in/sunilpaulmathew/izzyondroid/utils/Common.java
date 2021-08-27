@@ -16,12 +16,15 @@ import in.sunilpaulmathew.izzyondroid.activities.PackageViewActivity;
  */
 public class Common {
 
+    private static boolean mDownloading;
     private static JSONArray mScreenShots;
-
     private static long mAdded, mLastUpdated;
-
     private static String mAppName, mAppDescription, mAppIconURL, mAppSource, mAppSummary, mAuthorName,
             mAuthorEmail, mAuthorWeb, mDonations, mLicence, mPackageName, mSearchText, mVersionCode;
+
+    public static boolean isDownloading() {
+        return mDownloading;
+    }
 
     static boolean isTextMatched(String searchText) {
         for (int a = 0; a < searchText.length() - mSearchText.length() + 1; a++) {
@@ -130,6 +133,10 @@ public class Common {
         setLastUpdated(item.getLastUpdated());
         Intent details = new Intent(context, PackageViewActivity.class);
         context.startActivity(details);
+    }
+
+    public static void isDownloading(boolean b) {
+        mDownloading = b;
     }
 
     private static void setAddedTime(long added) {

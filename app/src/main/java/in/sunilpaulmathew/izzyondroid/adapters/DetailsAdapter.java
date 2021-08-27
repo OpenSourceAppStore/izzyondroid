@@ -14,6 +14,7 @@ import java.util.List;
 
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.utils.AppDetailsItems;
+import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.Utils;
 
 /*
@@ -58,6 +59,7 @@ public class DetailsAdapter extends RecyclerView.Adapter<DetailsAdapter.ViewHold
 
         @Override
         public void onClick(View view) {
+            if (Common.isDownloading()) return;
             if (data.get(getAdapterPosition()).getURL() != null) {
                 Utils.launchURL(data.get(getAdapterPosition()).getURL(), (Activity) view.getContext());
             }

@@ -15,6 +15,7 @@ import java.util.List;
 
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.activities.ImageViewActivity;
+import in.sunilpaulmathew.izzyondroid.utils.Common;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -56,6 +57,7 @@ public class ScreenshotsAdapter extends RecyclerView.Adapter<ScreenshotsAdapter.
 
         @Override
         public void onClick(View view) {
+            if (Common.isDownloading()) return;
             Intent imageView = new Intent(view.getContext(), ImageViewActivity.class);
             imageView.putExtra(ImageViewActivity.mURL, data.get(getAdapterPosition()));
             view.getContext().startActivity(imageView);

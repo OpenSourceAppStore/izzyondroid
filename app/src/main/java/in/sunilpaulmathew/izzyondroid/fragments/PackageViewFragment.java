@@ -146,6 +146,7 @@ public class PackageViewFragment extends Fragment {
         }
 
         mAboutFrame.setOnClickListener(v -> {
+            if (Common.isDownloading()) return;
             if (mAppDescription.getVisibility() == View.GONE) {
                 mAppDescription.setVisibility(View.VISIBLE);
                 mMinimizeDescription.setRotation(180);
@@ -156,6 +157,7 @@ public class PackageViewFragment extends Fragment {
         });
 
         mScreenshotFrame.setOnClickListener(v -> {
+            if (Common.isDownloading()) return;
             if (mRecyclerView.getVisibility() == View.GONE) {
                 mRecyclerView.setVisibility(View.VISIBLE);
                 mMinimizeScreenshot.setRotation(180);
@@ -165,12 +167,19 @@ public class PackageViewFragment extends Fragment {
             }
         });
 
-        mCancel.setOnClickListener(v -> cancel());
+        mCancel.setOnClickListener(v -> {
+            if (Common.isDownloading()) return;
+            requireActivity().finish();
+        });
 
         requireActivity().getOnBackPressedDispatcher().addCallback(new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                cancel();
+                if (mButtonsLayout.getVisibility() == View.VISIBLE) {
+                    requireActivity().finish();
+                } else {
+                    Utils.snackBar(requireActivity().findViewById(android.R.id.content), getString(R.string.downloading_progress));
+                }
             }
         });
 
@@ -208,14 +217,6 @@ public class PackageViewFragment extends Fragment {
             mDetails.add(new AppDetailsItems(getString(R.string.donations), getString(R.string.donations_Summary), Common.getDonationLink()));
         }
         return mDetails;
-    }
-
-    private void cancel() {
-        if (mButtonsLayout.getVisibility() == View.VISIBLE) {
-            requireActivity().finish();
-        } else {
-            Utils.snackBar(requireActivity().findViewById(android.R.id.content), getString(R.string.downloading_progress));
-        }
     }
 
     @Override
