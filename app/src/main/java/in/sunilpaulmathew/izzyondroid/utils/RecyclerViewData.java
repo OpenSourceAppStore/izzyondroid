@@ -1,6 +1,7 @@
 package in.sunilpaulmathew.izzyondroid.utils;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.res.Configuration;
 import android.os.AsyncTask;
 import android.os.Build;
@@ -40,10 +41,11 @@ public class RecyclerViewData {
         return mData;
     }
 
-    public static List<RecyclerViewItems> getLatest() {
+    public static List<RecyclerViewItems> getLatest(Context context) {
         List<RecyclerViewItems> mData = new ArrayList<>();
+        long timeFrame = Utils.getLong("latestTimeFrame", 240, context);
         for (RecyclerViewItems item : PackageData.getRawData()) {
-            if (System.currentTimeMillis() < 240 * 60 * 60 * 1000 + item.getLastUpdated()) {
+            if (System.currentTimeMillis() < timeFrame * 60 * 60 * 1000 + item.getLastUpdated()) {
                 mData.add(item);
             }
         }
@@ -158,7 +160,7 @@ public class RecyclerViewData {
             @Override
             protected void onPostExecute(Void aVoid) {
                 super.onPostExecute(aVoid);
-                recyclerView.setAdapter(new LatestAppsAdapter(RecyclerViewData.getLatest()));
+                recyclerView.setAdapter(new LatestAppsAdapter(RecyclerViewData.getLatest(activity)));
                 layout.setVisibility(View.GONE);
             }
         }.execute();

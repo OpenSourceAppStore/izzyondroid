@@ -23,6 +23,7 @@
     <string name="github">GitHub</string>
     <string name="gitlab">GitLab</string>
     <string name="latest">Latest</string>
+    <string name="latest_timeframe">Time Frame (Latest)</string>
     <string name="open">Open</string>
     <string name="install">Install</string>
     <string name="installation_status_aborted">Installation was cancelled by user</string>

@@ -48,9 +48,10 @@ public class SettingsFragment extends Fragment {
                 Utils.getAppTheme(requireActivity())));
         mData.add(new SettingsMenuItems(getResources().getDrawable(R.drawable.ic_update), getString(R.string.update_check_interval),
                 getString(R.string.update_check_interval_summary, Utils.getInt("updateInterval", 24, requireActivity()))));
+        mData.add(new SettingsMenuItems(getResources().getDrawable(R.drawable.ic_update), getString(R.string.latest_timeframe),
+                getString(R.string.update_check_interval_summary, Utils.getLong("latestTimeFrame", 240, requireActivity()))));
         mData.add(new SettingsMenuItems(getResources().getDrawable(R.drawable.ic_refresh), getString(R.string.refresh_repo),
                 getString(R.string.refresh_repo_summary, Common.getAdjustedDate(Utils.getLong("ucTimeStamp", 0, requireActivity())))));
-
         mData.add(new SettingsMenuItems(getResources().getDrawable(R.drawable.ic_gitlab), getString(R.string.source_code),
                 getString(R.string.source_code_summary)));
         mData.add(new SettingsMenuItems(getResources().getDrawable(R.drawable.ic_donation), getString(R.string.donations),

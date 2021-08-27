@@ -127,13 +127,45 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
                     }).show();
                     break;
                 case 2:
+                    new MaterialAlertDialogBuilder(view.getContext()).setItems(view.getContext().getResources().getStringArray(
+                            R.array.timeframe_latest), (dialogInterface, i) -> {
+                        switch (i) {
+                            case 0:
+                                Utils.saveLong("latestTimeFrame", 24, view.getContext());
+                                this.mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "24"));
+                                break;
+                            case 1:
+                                Utils.saveLong("latestTimeFrame", 48, view.getContext());
+                                this.mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "48"));
+                                break;
+                            case 2:
+                                Utils.saveLong("latestTimeFrame", 72, view.getContext());
+                                this.mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "72"));
+                                break;
+                            case 3:
+                                Utils.saveLong("latestTimeFrame", 96, view.getContext());
+                                this.mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "96"));
+                                break;
+                            case 4:
+                                Utils.saveLong("latestTimeFrame", 120, view.getContext());
+                                this.mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "120"));
+                                break;
+                            case 5:
+                                Utils.saveLong("latestTimeFrame", 240, view.getContext());
+                                this.mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "240"));
+                                break;
+                        }
+                    }).setOnDismissListener(dialogInterface -> {
+                    }).show();
+                    break;
+                case 3:
                     new PackageData().initialize(view.getContext());
                     this.mSummary.setText(view.getContext().getString(R.string.refresh_repo_summary, Common.getAdjustedDate(Utils.getLong("ucTimeStamp", 0, view.getContext()))));
                     break;
-                case 3:
+                case 4:
                     Utils.launchURL("https://gitlab.com/sunilpaulmathew/izzyondroid", (Activity) view.getContext());
                     break;
-                case 4:
+                case 5:
                     Utils.launchURL("https://www.paypal.me/menacherry", (Activity) view.getContext());
                     break;
             }
