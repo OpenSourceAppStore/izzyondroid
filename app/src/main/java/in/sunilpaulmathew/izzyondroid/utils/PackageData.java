@@ -1,8 +1,7 @@
 package in.sunilpaulmathew.izzyondroid.utils;
 
-import android.app.Activity;
+import android.content.Context;
 import android.os.AsyncTask;
-import android.preference.PreferenceManager;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -26,10 +25,8 @@ import java.util.Objects;
 public class PackageData {
 
     private static JSONObject mJSONObject = null;
-    private static String mURL = null;
 
-    public PackageData(String url) {
-        mURL = url;
+    public PackageData() {
     }
 
     public static List<RecyclerViewItems> getRawData() {
@@ -76,7 +73,7 @@ public class PackageData {
         return false;
     }
 
-    static JSONObject getJSONObject() {
+    public static JSONObject getJSONObject() {
         return mJSONObject;
     }
 
@@ -258,18 +255,18 @@ public class PackageData {
         }
     }
 
-    private static void parseJSON(Activity activity) {
+    private static void parseJSON(Context context) {
         new AsyncTask<Void, Void, Void>() {
             private long ucTimeStamp;
             private int interval;
             protected void onPreExecute() {
-                ucTimeStamp = PreferenceManager.getDefaultSharedPreferences(activity).getLong("ucTimeStamp", 0);
-                interval = Utils.getInt("updateInterval", 0, activity) * 60 * 60 * 1000;
+                ucTimeStamp = Utils.getLong("ucTimeStamp", 0, context);
+                interval = Utils.getInt("updateInterval", 24, context) * 60 * 60 * 1000;
             }
             @Override
             protected Void doInBackground(Void... voids) {
                 if (System.currentTimeMillis() > ucTimeStamp + interval) {
-                    try (InputStream is = new URL(mURL).openStream()) {
+                    try (InputStream is = new URL("https://gitlab.com/IzzyOnDroid/iodrepo_binary_transparency_log/-/raw/master/repo/index-v1.json?inline=false").openStream()) {
                         BufferedReader rd = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
                         String jsonText = readAll(rd);
                         mJSONObject = new JSONObject(jsonText);
@@ -282,16 +279,15 @@ public class PackageData {
             protected void onPostExecute(Void aVoid) {
                 super.onPostExecute(aVoid);
                 if (getJSONObject() != null) {
-                    PreferenceManager.getDefaultSharedPreferences(activity).edit().putLong("ucTimeStamp", System
-                            .currentTimeMillis()).apply();
-                    Utils.create(getJSONObject().toString(), new File(activity.getCacheDir(), "index.json"));
+                    Utils.saveLong("ucTimeStamp", System.currentTimeMillis(), context);
+                    Utils.create(getJSONObject().toString(), new File(context.getCacheDir(), "index.json"));
                 }
             }
         }.execute();
     }
 
-    public void initialize(Activity activity) {
-        parseJSON(activity);
+    public void initialize(Context context) {
+        parseJSON(context);
     }
 
 }

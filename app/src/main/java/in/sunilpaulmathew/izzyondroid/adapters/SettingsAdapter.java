@@ -1,5 +1,7 @@
 package in.sunilpaulmathew.izzyondroid.adapters;
 
+import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,6 +17,8 @@ import com.google.android.material.textview.MaterialTextView;
 import java.util.List;
 
 import in.sunilpaulmathew.izzyondroid.R;
+import in.sunilpaulmathew.izzyondroid.utils.Common;
+import in.sunilpaulmathew.izzyondroid.utils.PackageData;
 import in.sunilpaulmathew.izzyondroid.utils.SettingsMenuItems;
 import in.sunilpaulmathew.izzyondroid.utils.Utils;
 
@@ -62,6 +66,7 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
             this.mSummary = view.findViewById(R.id.description);
         }
 
+        @SuppressLint("StringFormatMatches")
         @Override
         public void onClick(View view) {
             switch (getAdapterPosition()) {
@@ -120,6 +125,16 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
                         }
                     }).setOnDismissListener(dialogInterface -> {
                     }).show();
+                    break;
+                case 2:
+                    new PackageData().initialize(view.getContext());
+                    this.mSummary.setText(view.getContext().getString(R.string.refresh_repo_summary, Common.getAdjustedDate(Utils.getLong("ucTimeStamp", 0, view.getContext()))));
+                    break;
+                case 3:
+                    Utils.launchURL("https://gitlab.com/sunilpaulmathew/izzyondroid", (Activity) view.getContext());
+                    break;
+                case 4:
+                    Utils.launchURL("https://www.paypal.me/menacherry", (Activity) view.getContext());
                     break;
             }
         }

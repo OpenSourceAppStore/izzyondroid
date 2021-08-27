@@ -56,6 +56,10 @@ public class Utils {
         return PreferenceManager.getDefaultSharedPreferences(context).getInt(name, defaults);
     }
 
+    public static long getLong(String name, long defaults, Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context).getLong(name, defaults);
+    }
+
     public static String getAppTheme(Activity activity) {
         switch (getInt("appTheme", 0, activity)) {
             case 1:
@@ -132,6 +136,10 @@ public class Utils {
 
     public static void saveInt(String name, int value, Context context) {
         PreferenceManager.getDefaultSharedPreferences(context).edit().putInt(name, value).apply();
+    }
+
+    public static void saveLong(String name, long value, Context context) {
+        PreferenceManager.getDefaultSharedPreferences(context).edit().putLong(name,value).apply();
     }
 
     public static void saveString(String name, String value, Context context) {

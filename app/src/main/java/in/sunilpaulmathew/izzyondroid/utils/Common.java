@@ -40,7 +40,7 @@ public class Common {
         return getAdjustedDate(mAdded);
     }
 
-    private static String getAdjustedDate(long date) {
+    public static String getAdjustedDate(long date) {
         @SuppressLint("SimpleDateFormat") SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
         return formatter.format(date);
 

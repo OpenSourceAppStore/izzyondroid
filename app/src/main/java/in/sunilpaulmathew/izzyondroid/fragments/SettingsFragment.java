@@ -16,9 +16,9 @@ import com.google.android.material.textview.MaterialTextView;
 
 import java.util.ArrayList;
 
-import in.sunilpaulmathew.izzyondroid.BuildConfig;
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.adapters.SettingsAdapter;
+import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.SettingsMenuItems;
 import in.sunilpaulmathew.izzyondroid.utils.Utils;
 
@@ -35,8 +35,8 @@ public class SettingsFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View mRootView = inflater.inflate(R.layout.fragment_settings, container, false);
 
-        MaterialTextView mTitle = mRootView.findViewById(R.id.title);
         MaterialTextView mCopyright = mRootView.findViewById(R.id.copyright);
+        MaterialTextView mIzzy = mRootView.findViewById(R.id.izzy_credit);
         RecyclerView mRecyclerView = mRootView.findViewById(R.id.recycler_view);
 
         mRecyclerView.setLayoutManager(new LinearLayoutManager(requireActivity()));
@@ -47,10 +47,18 @@ public class SettingsFragment extends Fragment {
         mData.add(new SettingsMenuItems(getResources().getDrawable(R.drawable.ic_theme), getString(R.string.app_theme),
                 Utils.getAppTheme(requireActivity())));
         mData.add(new SettingsMenuItems(getResources().getDrawable(R.drawable.ic_update), getString(R.string.update_check_interval),
-                getString(R.string.update_check_interval_summary, Utils.getInt("updateInterval", 0, requireActivity()))));
+                getString(R.string.update_check_interval_summary, Utils.getInt("updateInterval", 24, requireActivity()))));
+        mData.add(new SettingsMenuItems(getResources().getDrawable(R.drawable.ic_refresh), getString(R.string.refresh_repo),
+                getString(R.string.refresh_repo_summary, Common.getAdjustedDate(Utils.getLong("ucTimeStamp", 0, requireActivity())))));
 
-        mTitle.setText(getString(R.string.app_name) + " " + BuildConfig.VERSION_NAME);
+        mData.add(new SettingsMenuItems(getResources().getDrawable(R.drawable.ic_gitlab), getString(R.string.source_code),
+                getString(R.string.source_code_summary)));
+        mData.add(new SettingsMenuItems(getResources().getDrawable(R.drawable.ic_donation), getString(R.string.donations),
+                getString(R.string.donations_Summary)));
+
         mCopyright.setText(getString(R.string.copyright, "2021-2022, sunilpaulmathew"));
+
+        mIzzy.setOnClickListener(v -> Utils.launchURL("https://apt.izzysoft.de/fdroid/repo", requireActivity()));
 
         return mRootView;
     }
