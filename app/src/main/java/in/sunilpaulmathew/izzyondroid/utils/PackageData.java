@@ -50,10 +50,23 @@ public class PackageData {
                     if (getScreenshots(apps.toString()) != null) {
                         mPhoneScreenshots = getScreenshots(apps.toString());
                     }
-                    mData.add(new RecyclerViewItems(apps, getAuthorName(apps.toString()), getAuthorEmail(apps.toString()), getAuthorWebsite(apps.toString()),
-                            getAppDescription(apps.toString()), getLicense(apps.toString()), getAddedDate(apps.toString()), getLastUpdated(apps.toString()),
-                            getAppPackageName(apps.toString()), getSourceCode(apps.toString()), getSummary(apps.toString()), mTitle, mImageUrl,
-                            getSuggestedVersion(apps.toString()), mPhoneScreenshots));
+                    mData.add(new RecyclerViewItems(
+                            apps,
+                            getAuthorName(apps.toString()),
+                            getAuthorEmail(apps.toString()),
+                            getAuthorWebsite(apps.toString()),
+                            getAppDescription(apps.toString()),
+                            getDonationLink(apps.toString()),
+                            getLicense(apps.toString()),
+                            getAddedDate(apps.toString()),
+                            getLastUpdated(apps.toString()),
+                            getAppPackageName(apps.toString()),
+                            getSourceCode(apps.toString()),
+                            getSummary(apps.toString()),
+                            mTitle,
+                            mImageUrl,
+                            getSuggestedVersion(apps.toString()),
+                            mPhoneScreenshots));
                 } catch (JSONException ignored) {
                 }
             }
@@ -103,6 +116,14 @@ public class PackageData {
         } catch (JSONException ignored) {
         }
         return 0;
+    }
+
+    private static String getDonationLink(String string) {
+        try {
+            return new JSONObject(string).getString("donate");
+        } catch (JSONException ignored) {
+        }
+        return null;
     }
 
     private static long getLastUpdated(String string) {
@@ -155,8 +176,6 @@ public class PackageData {
         return null;
     }
 
-
-
     private static String getAppName(String string) {
         try {
             return new JSONObject(string).getString("name");
@@ -172,8 +191,6 @@ public class PackageData {
         }
         return null;
     }
-
-
 
     private static String getAuthorEmail(String string) {
         try {

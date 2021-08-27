@@ -13,15 +13,16 @@ public class RecyclerViewItems implements Serializable {
     private final JSONArray mPhoneScreenshots;
     private final JSONObject mRawData;
     private final long mAdded, mLastUpdated;
-    private final String mAuthorName, mAuthorEmail, mAuthorWeb, mDescription, mLicence, mPackageName, mSource, mSummary, mTitle, mUrl, mVersion;
+    private final String mAuthorName, mAuthorEmail, mAuthorWeb, mDescription, mDonation, mLicence, mPackageName, mSource, mSummary, mTitle, mUrl, mVersion;
 
-    public RecyclerViewItems(JSONObject rawData, String authorName, String authoremail, String authorweb, String description, String licence, long added, long lastUpdated, String packageName, String source,
+    public RecyclerViewItems(JSONObject rawData, String authorName, String authoremail, String authorweb, String description, String donation, String licence, long added, long lastUpdated, String packageName, String source,
                              String summary, String title, String url, String version, JSONArray phoneScreenshots) {
         this.mRawData = rawData;
         this.mAuthorName = authorName;
         this.mAuthorEmail = authoremail;
         this.mAuthorWeb = authorweb;
         this.mDescription = description;
+        this.mDonation = donation;
         this.mLicence = licence;
         this.mAdded = added;
         this.mLastUpdated = lastUpdated;
@@ -64,6 +65,10 @@ public class RecyclerViewItems implements Serializable {
 
     public String getDescription() {
         return mDescription;
+    }
+
+    public String getDonationLink() {
+        return mDonation;
     }
 
     public String getLicence() {

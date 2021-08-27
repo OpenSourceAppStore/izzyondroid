@@ -21,7 +21,7 @@ public class Common {
     private static long mAdded, mLastUpdated;
 
     private static String mAppName, mAppDescription, mAppIconURL, mAppSource, mAppSummary, mAuthorName,
-            mAuthorEmail, mAuthorWeb, mLicence, mPackageName, mSearchText, mVersionCode;
+            mAuthorEmail, mAuthorWeb, mDonations, mLicence, mPackageName, mSearchText, mVersionCode;
 
     static boolean isTextMatched(String searchText) {
         for (int a = 0; a < searchText.length() - mSearchText.length() + 1; a++) {
@@ -92,6 +92,10 @@ public class Common {
         return getAdjustedDate(mLastUpdated);
     }
 
+    public static String getDonationLink() {
+        return mDonations;
+    }
+
     public static String getLicence() {
         return mLicence;
     }
@@ -120,6 +124,7 @@ public class Common {
         setScreenShots(item.getPhoneScreenshots());
         setAuthorEmail(item.getAuthorEmail());
         setAuthorWeb(item.getAuthorWeb());
+        setDonationLink(item.getDonationLink());
         setLicence(item.getLicence());
         setAddedTime(item.getAddedDate());
         setLastUpdated(item.getLastUpdated());
@@ -169,6 +174,10 @@ public class Common {
 
     private static void setAuthorWeb(String authorWeb) {
         mAuthorWeb = authorWeb;
+    }
+
+    private static void setDonationLink(String donations) {
+        mDonations = donations;
     }
 
     private static void setLicence(String licence) {

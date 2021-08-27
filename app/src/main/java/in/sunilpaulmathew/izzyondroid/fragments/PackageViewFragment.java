@@ -204,6 +204,9 @@ public class PackageViewFragment extends Fragment {
         mDetails.add(new AppDetailsItems(getString(R.string.released), Common.getAddedTime(), null));
         mDetails.add(new AppDetailsItems(getString(R.string.updated), Common.getLastUpdated(), null));
         mDetails.add(new AppDetailsItems(getString(R.string.licence), Common.getLicence(), null));
+        if (Common.getDonationLink() != null) {
+            mDetails.add(new AppDetailsItems(getString(R.string.donations), getString(R.string.donations_Summary), Common.getDonationLink()));
+        }
         return mDetails;
     }
 

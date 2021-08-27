@@ -15,7 +15,7 @@
     <string name="dark">Dark</string>
     <string name="description">Description</string>
     <string name="donations">Donations</string>
-    <string name="donations_Summary">Support the developer of this app!</string>
+    <string name="donations_Summary">Support the developer of this app</string>
     <string name="dismiss">Dismiss</string>
     <string name="downloading">Downloading %s…</string>
     <string name="downloading_progress">Downloading in progress! Please wait.</string>
