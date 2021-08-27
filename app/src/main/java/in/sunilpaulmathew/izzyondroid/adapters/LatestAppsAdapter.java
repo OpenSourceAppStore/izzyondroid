@@ -44,7 +44,7 @@ public class LatestAppsAdapter extends RecyclerView.Adapter<LatestAppsAdapter.Vi
         try {
             holder.mName.setText(data.get(position).getTitle());
             holder.mSummary.setText(data.get(position).getSummary());
-            Picasso.get().load(data.get(position).getImageUrl()).into(holder.mIcon);
+            Picasso.get().load(data.get(position).getImageUrl()).placeholder(R.drawable.ic_android).into(holder.mIcon);
             if (!Utils.isDarkTheme(holder.mMainCard.getContext())) {
                 holder.mMainCard.setCardBackgroundColor(Color.LTGRAY);
             }

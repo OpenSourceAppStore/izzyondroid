@@ -22,7 +22,7 @@ public class ImageViewActivity extends AppCompatActivity {
         setContentView(R.layout.activity_imageview);
 
         AppCompatImageView mImage = findViewById(R.id.image);
-        Picasso.get().load(getIntent().getStringExtra(mURL)).into(mImage);
+        Picasso.get().load(getIntent().getStringExtra(mURL)).placeholder(R.mipmap.ic_launcher_foreground).into(mImage);
     }
 
 }

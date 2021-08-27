@@ -41,7 +41,7 @@ public class CategoryAppsAdapter extends RecyclerView.Adapter<CategoryAppsAdapte
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         try {
             holder.mName.setText(data.get(position).getTitle());
-            Picasso.get().load(data.get(position).getImageUrl()).into(holder.mIcon);
+            Picasso.get().load(data.get(position).getImageUrl()).placeholder(R.drawable.ic_android).into(holder.mIcon);
             if (!Utils.isDarkTheme(holder.mMainCard.getContext())) {
                 holder.mMainCard.setCardBackgroundColor(Color.LTGRAY);
             }

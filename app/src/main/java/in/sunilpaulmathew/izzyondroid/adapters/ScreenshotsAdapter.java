@@ -36,7 +36,7 @@ public class ScreenshotsAdapter extends RecyclerView.Adapter<ScreenshotsAdapter.
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         try {
-            Picasso.get().load(data.get(position)).into(holder.mImage);
+            Picasso.get().load(data.get(position)).placeholder(R.mipmap.ic_launcher_foreground).into(holder.mImage);
         } catch (IndexOutOfBoundsException | NullPointerException ignored) {}
     }
 

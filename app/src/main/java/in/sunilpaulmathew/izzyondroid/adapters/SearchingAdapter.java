@@ -38,8 +38,12 @@ public class SearchingAdapter extends RecyclerView.Adapter<SearchingAdapter.View
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         try {
             holder.mName.setText(data.get(position).getTitle());
-            holder.mSummary.setText(data.get(position).getSummary());
-            Picasso.get().load(data.get(position).getImageUrl()).into(holder.mIcon);
+            if (data.get(position).getSummary() != null) {
+                holder.mSummary.setText(data.get(position).getSummary());
+            } else {
+                holder.mSummary.setVisibility(View.GONE);
+            }
+            Picasso.get().load(data.get(position).getImageUrl()).placeholder(R.drawable.ic_android).into(holder.mIcon);
         } catch (IndexOutOfBoundsException | NullPointerException ignored) {}
     }
 
