@@ -46,6 +46,7 @@ public class MainActivity extends AppCompatActivity {
 
                     @Override
                     public void onPreExecute() {
+                        mBottomNav.setVisibility(View.GONE);
                         mProgressLayout.setVisibility(View.VISIBLE);
                         mProgressText.setText(getString(Common.isUpdateTime(MainActivity.this) ?
                                 R.string.updating : R.string.loading));
@@ -62,6 +63,7 @@ public class MainActivity extends AppCompatActivity {
                             Utils.saveLong("ucTimeStamp", System.currentTimeMillis(), MainActivity.this);
                         }
                         mProgressLayout.setVisibility(View.GONE);
+                        mBottomNav.setVisibility(View.VISIBLE);
                         mBottomNav.setOnNavigationItemSelectedListener(navListener);
                         if (savedInstanceState == null) {
                             getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container,
