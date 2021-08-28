@@ -6,6 +6,7 @@ import android.content.Intent;
 
 import org.json.JSONArray;
 
+import java.io.File;
 import java.text.SimpleDateFormat;
 
 import in.sunilpaulmathew.izzyondroid.R;
@@ -35,8 +36,20 @@ public class Common {
         return false;
     }
 
+    public static File getIndexFile(Context context) {
+        return new File(context.getCacheDir(), "index.json");
+    }
+
     public static JSONArray getScreenShots() {
         return mScreenShots;
+    }
+
+    public static long getUCTimeStamp(Context context) {
+        return Utils.getLong("ucTimeStamp", 0, context);
+    }
+
+    public static int getInterval(Context context) {
+        return Utils.getInt("updateInterval", 24, context) * 60 * 60 * 1000;
     }
 
     public static String getAddedTime() {

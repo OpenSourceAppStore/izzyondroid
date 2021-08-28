@@ -1,6 +1,7 @@
 package in.sunilpaulmathew.izzyondroid;
 
 import android.annotation.SuppressLint;
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 
@@ -9,10 +10,12 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
+import in.sunilpaulmathew.izzyondroid.activities.WelcomeActivity;
 import in.sunilpaulmathew.izzyondroid.fragments.CategoriesFragment;
 import in.sunilpaulmathew.izzyondroid.fragments.InstalledFragment;
 import in.sunilpaulmathew.izzyondroid.fragments.LatestFragment;
 import in.sunilpaulmathew.izzyondroid.fragments.SettingsFragment;
+import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.PackageData;
 import in.sunilpaulmathew.izzyondroid.utils.Utils;
 
@@ -29,14 +32,20 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        new PackageData().initialize(this);
+        if (Common.getIndexFile(this).exists()) {
+            new PackageData().initialize(this);
 
-        BottomNavigationView mBottomNav = findViewById(R.id.bottom_navigation);
-        mBottomNav.setOnNavigationItemSelectedListener(navListener);
+            BottomNavigationView mBottomNav = findViewById(R.id.bottom_navigation);
+            mBottomNav.setOnNavigationItemSelectedListener(navListener);
 
-        if (savedInstanceState == null) {
-            getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container,
-                    new LatestFragment()).commit();
+            if (savedInstanceState == null) {
+                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container,
+                        new LatestFragment()).commit();
+            }
+        } else {
+            Intent intent = new Intent(this, WelcomeActivity.class);
+            startActivity(intent);
+            finish();
         }
 
     }

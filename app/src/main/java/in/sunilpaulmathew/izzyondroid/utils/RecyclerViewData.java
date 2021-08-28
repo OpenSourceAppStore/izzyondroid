@@ -3,14 +3,12 @@ package in.sunilpaulmathew.izzyondroid.utils;
 import android.app.Activity;
 import android.content.Context;
 import android.content.res.Configuration;
-import android.os.AsyncTask;
 import android.os.Build;
 import android.view.View;
 import android.widget.LinearLayout;
 
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -95,23 +93,22 @@ public class RecyclerViewData {
     }
 
     public static void loadCategories(String category, LinearLayout layout, RecyclerView recyclerView, Activity activity) {
-        new AsyncTask<Void, Void, Void>() {
-            private File mIndexFile;
+        new AsyncTasks() {
+
             @Override
-            protected void onPreExecute() {
+            public void onPreExecute() {
                 layout.setVisibility(View.VISIBLE);
-                mIndexFile = new File(activity.getCacheDir(), "index.json");
             }
+
             @Override
-            protected Void doInBackground(Void... voids) {
+            public void doInBackground() {
                 if (PackageData.getJSONObject() == null) {
-                    PackageData.setJSONObject(Utils.read(mIndexFile.getAbsolutePath()));
+                    PackageData.setJSONObject(Utils.read(Common.getIndexFile(activity).getAbsolutePath()));
                 }
-                return null;
             }
+
             @Override
-            protected void onPostExecute(Void aVoid) {
-                super.onPostExecute(aVoid);
+            public void onPostExecute() {
                 recyclerView.setAdapter(new CategoryAppsAdapter(RecyclerViewData.getCategories(category)));
                 layout.setVisibility(View.GONE);
             }
@@ -119,23 +116,22 @@ public class RecyclerViewData {
     }
 
     public static void loadInstalledApps(LinearLayout layout, RecyclerView recyclerView, Activity activity) {
-        new AsyncTask<Void, Void, Void>() {
-            private File mIndexFile;
+        new AsyncTasks() {
+
             @Override
-            protected void onPreExecute() {
+            public void onPreExecute() {
                 layout.setVisibility(View.VISIBLE);
-                mIndexFile = new File(activity.getCacheDir(), "index.json");
             }
+
             @Override
-            protected Void doInBackground(Void... voids) {
+            public void doInBackground() {
                 if (PackageData.getJSONObject() == null) {
-                    PackageData.setJSONObject(Utils.read(mIndexFile.getAbsolutePath()));
+                    PackageData.setJSONObject(Utils.read(Common.getIndexFile(activity).getAbsolutePath()));
                 }
-                return null;
             }
+
             @Override
-            protected void onPostExecute(Void aVoid) {
-                super.onPostExecute(aVoid);
+            public void onPostExecute() {
                 recyclerView.setAdapter(new LatestAppsAdapter(RecyclerViewData.getInstalled(activity)));
                 layout.setVisibility(View.GONE);
             }
@@ -143,23 +139,22 @@ public class RecyclerViewData {
     }
 
     public static void loadLatestApps(LinearLayout layout, RecyclerView recyclerView, Activity activity) {
-        new AsyncTask<Void, Void, Void>() {
-            private File mIndexFile;
+        new AsyncTasks() {
+
             @Override
-            protected void onPreExecute() {
+            public void onPreExecute() {
                 layout.setVisibility(View.VISIBLE);
-                mIndexFile = new File(activity.getCacheDir(), "index.json");
             }
+
             @Override
-            protected Void doInBackground(Void... voids) {
+            public void doInBackground() {
                 if (PackageData.getJSONObject() == null) {
-                    PackageData.setJSONObject(Utils.read(mIndexFile.getAbsolutePath()));
+                    PackageData.setJSONObject(Utils.read(Common.getIndexFile(activity).getAbsolutePath()));
                 }
-                return null;
             }
+
             @Override
-            protected void onPostExecute(Void aVoid) {
-                super.onPostExecute(aVoid);
+            public void onPostExecute() {
                 recyclerView.setAdapter(new LatestAppsAdapter(RecyclerViewData.getLatest(activity)));
                 layout.setVisibility(View.GONE);
             }

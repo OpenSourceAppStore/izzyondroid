@@ -10,7 +10,6 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageInstaller;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.Drawable;
-import android.os.AsyncTask;
 import android.view.View;
 import android.widget.LinearLayout;
 
@@ -149,10 +148,10 @@ public class Installer {
     }
 
     public static void installAPK(File APK, Activity activity) {
-        new AsyncTask<Void, Void, Void>() {
+        new AsyncTasks() {
+
             @Override
-            protected void onPreExecute() {
-                super.onPreExecute();
+            public void onPreExecute() {
                 Utils.saveString("installationStatus", "waiting", activity);
                 Intent installIntent = new Intent(activity, InstallerActivity.class);
                 installIntent.putExtra(InstallerActivity.PATH_INTENT, APK.getAbsolutePath());
@@ -160,7 +159,7 @@ public class Installer {
             }
 
             @Override
-            protected Void doInBackground(Void... voids) {
+            public void doInBackground() {
                 int sessionId;
                 final InstallParams installParams = makeInstallParams(APK.length());
                 sessionId = runInstallCreate(installParams, activity);
@@ -168,22 +167,20 @@ public class Installer {
                     runInstallWrite(APK.length(), sessionId, APK.getName(), APK.getAbsolutePath(), activity);
                 } catch (NullPointerException ignored) {}
                 doCommitSession(sessionId, activity);
-                return null;
             }
 
             @Override
-            protected void onPostExecute(Void aVoid) {
-                super.onPostExecute(aVoid);
+            public void onPostExecute() {
             }
         }.execute();
     }
 
     public static void installPackage(LinearLayout progress, LinearLayout buttons, MaterialTextView status,
                                       String url, File path, Activity activity) {
-        new AsyncTask<Void, Void, Void>() {
+        new AsyncTasks() {
+
             @Override
-            protected void onPreExecute() {
-                super.onPreExecute();
+            public void onPreExecute() {
                 Common.isDownloading(true);
                 status.setText(activity.getString(R.string.downloading, Common.getAppName()));
                 buttons.setVisibility(View.GONE);
@@ -192,8 +189,9 @@ public class Installer {
                     path.delete();
                 }
             }
+
             @Override
-            protected Void doInBackground(Void... voids) {
+            public void doInBackground() {
                 try (InputStream input = new URL(url).openStream();
                      OutputStream output = new FileOutputStream(path)) {
                     byte[] data = new byte[4096];
@@ -203,11 +201,10 @@ public class Installer {
                     }
                 } catch (Exception ignored) {
                 }
-                return null;
             }
+
             @Override
-            protected void onPostExecute(Void aVoid) {
-                super.onPostExecute(aVoid);
+            public void onPostExecute() {
                 if (path.exists()) {
                     Installer.installAPK(path, activity);
                     activity.finish();

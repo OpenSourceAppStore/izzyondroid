@@ -40,6 +40,8 @@
         <activity android:name=".activities.PackageViewActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
+        <activity android:name=".activities.WelcomeActivity" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="in.sunilpaulmathew.izzyondroid.provider"

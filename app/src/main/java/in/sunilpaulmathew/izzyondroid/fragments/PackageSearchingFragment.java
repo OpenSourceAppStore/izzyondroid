@@ -1,6 +1,5 @@
 package in.sunilpaulmathew.izzyondroid.fragments;
 
-import android.os.AsyncTask;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -19,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.adapters.SearchingAdapter;
+import in.sunilpaulmathew.izzyondroid.utils.AsyncTasks;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.RecyclerViewData;
 
@@ -85,23 +85,21 @@ public class PackageSearchingFragment extends Fragment {
     }
 
     private static void loadUI(LinearLayout linearLayout, RecyclerView recyclerView) {
-        new AsyncTask<Void, Void, Void>() {
+        new AsyncTasks() {
+
             @Override
-            protected void onPreExecute() {
-                super.onPreExecute();
+            public void onPreExecute() {
                 linearLayout.setVisibility(View.VISIBLE);
                 recyclerView.setVisibility(View.GONE);
             }
 
             @Override
-            protected Void doInBackground(Void... voids) {
+            public void doInBackground() {
                 mRecycleViewAdapter = new SearchingAdapter(RecyclerViewData.getSearchData());
-                return null;
             }
 
             @Override
-            protected void onPostExecute(Void aVoid) {
-                super.onPostExecute(aVoid);
+            public void onPostExecute() {
                 recyclerView.setAdapter(mRecycleViewAdapter);
                 linearLayout.setVisibility(View.GONE);
                 recyclerView.setVisibility(View.VISIBLE);

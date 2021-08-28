@@ -1,7 +1,6 @@
 package in.sunilpaulmathew.izzyondroid.utils;
 
 import android.content.Context;
-import android.os.AsyncTask;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -265,39 +264,41 @@ public class PackageData {
         return sb.toString();
     }
 
+    public static void acquireRepoData(Context context) {
+        try (InputStream is = new URL("https://gitlab.com/IzzyOnDroid/iodrepo_binary_transparency_log/-/raw/master/repo/index-v1.json?inline=false").openStream()) {
+            BufferedReader rd = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
+            String jsonText = readAll(rd);
+            mJSONObject = new JSONObject(jsonText);
+            Utils.create(mJSONObject.toString(), new File(context.getCacheDir(), "index.json"));
+        } catch (JSONException | IOException ignored) {
+        }
+    }
+
     public static void setJSONObject(String jsonData) {
         try {
             mJSONObject = new JSONObject(jsonData);
-        } catch (JSONException ignored) {
+        } catch (JSONException | NullPointerException ignored) {
         }
     }
 
     private static void parseJSON(Context context) {
-        new AsyncTask<Void, Void, Void>() {
-            private long ucTimeStamp;
-            private int interval;
-            protected void onPreExecute() {
-                ucTimeStamp = Utils.getLong("ucTimeStamp", 0, context);
-                interval = Utils.getInt("updateInterval", 24, context) * 60 * 60 * 1000;
-            }
+        new AsyncTasks() {
+
             @Override
-            protected Void doInBackground(Void... voids) {
-                if (System.currentTimeMillis() > ucTimeStamp + interval) {
-                    try (InputStream is = new URL("https://gitlab.com/IzzyOnDroid/iodrepo_binary_transparency_log/-/raw/master/repo/index-v1.json?inline=false").openStream()) {
-                        BufferedReader rd = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
-                        String jsonText = readAll(rd);
-                        mJSONObject = new JSONObject(jsonText);
-                    } catch (JSONException | IOException ignored) {
-                    }
+            public void onPreExecute() {
+            }
+
+            @Override
+            public void doInBackground() {
+                if (System.currentTimeMillis() > Common.getUCTimeStamp(context) + Common.getInterval(context)) {
+                    acquireRepoData(context);
                 }
-                return null;
             }
+
             @Override
-            protected void onPostExecute(Void aVoid) {
-                super.onPostExecute(aVoid);
+            public void onPostExecute() {
                 if (getJSONObject() != null) {
                     Utils.saveLong("ucTimeStamp", System.currentTimeMillis(), context);
-                    Utils.create(getJSONObject().toString(), new File(context.getCacheDir(), "index.json"));
                 }
             }
         }.execute();
