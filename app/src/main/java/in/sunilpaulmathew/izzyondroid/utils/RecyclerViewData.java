@@ -31,7 +31,7 @@ public class RecyclerViewData {
 
     public static List<RecyclerViewItems> getCategories(String category) {
         List<RecyclerViewItems> mData = new ArrayList<>();
-        for (RecyclerViewItems item : PackageData.getRawData()) {
+        for (RecyclerViewItems item : Common.getRawRawDate()) {
             if (PackageData.isCategoryApp(category, PackageData.getCategories(item.getRawData().toString()))) {
                 mData.add(item);
             }
@@ -42,7 +42,7 @@ public class RecyclerViewData {
     public static List<RecyclerViewItems> getLatest(Context context) {
         List<RecyclerViewItems> mData = new ArrayList<>();
         long timeFrame = Utils.getLong("latestTimeFrame", 240, context);
-        for (RecyclerViewItems item : PackageData.getRawData()) {
+        for (RecyclerViewItems item : Common.getRawRawDate()) {
             if (System.currentTimeMillis() < timeFrame * 60 * 60 * 1000 + item.getLastUpdated()) {
                 mData.add(item);
             }
@@ -52,7 +52,7 @@ public class RecyclerViewData {
 
     public static List<RecyclerViewItems> getInstalled(Activity activity) {
         List<RecyclerViewItems> mData = new ArrayList<>();
-        for (RecyclerViewItems item : PackageData.getRawData()) {
+        for (RecyclerViewItems item : Common.getRawRawDate()) {
             if (Utils.isPackageInstalled(item.getPackageName(), activity)) {
                 mData.add(item);
             }
@@ -62,7 +62,7 @@ public class RecyclerViewData {
 
     public static List<RecyclerViewItems> getSearchData() {
         List<RecyclerViewItems> mData = new ArrayList<>();
-        for (RecyclerViewItems item : PackageData.getRawData()) {
+        for (RecyclerViewItems item : Common.getRawRawDate()) {
             if (Common.getSearchText() != null) {
                 if (Common.isTextMatched(item.getTitle())) {
                     mData.add(item);
@@ -102,8 +102,8 @@ public class RecyclerViewData {
 
             @Override
             public void doInBackground() {
-                if (PackageData.getJSONObject() == null) {
-                    PackageData.setJSONObject(Utils.read(Common.getIndexFile(activity).getAbsolutePath()));
+                if (Common.getJSONObject() == null) {
+                    Common.setJSONObject(Utils.read(Common.getIndexFile(activity).getAbsolutePath()));
                 }
             }
 
@@ -125,8 +125,8 @@ public class RecyclerViewData {
 
             @Override
             public void doInBackground() {
-                if (PackageData.getJSONObject() == null) {
-                    PackageData.setJSONObject(Utils.read(Common.getIndexFile(activity).getAbsolutePath()));
+                if (Common.getJSONObject() == null) {
+                    Common.setJSONObject(Utils.read(Common.getIndexFile(activity).getAbsolutePath()));
                 }
             }
 
@@ -148,8 +148,8 @@ public class RecyclerViewData {
 
             @Override
             public void doInBackground() {
-                if (PackageData.getJSONObject() == null) {
-                    PackageData.setJSONObject(Utils.read(Common.getIndexFile(activity).getAbsolutePath()));
+                if (Common.getJSONObject() == null) {
+                    Common.setJSONObject(Utils.read(Common.getIndexFile(activity).getAbsolutePath()));
                 }
             }
 

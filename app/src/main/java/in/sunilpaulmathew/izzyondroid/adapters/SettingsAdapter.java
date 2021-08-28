@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ProgressBar;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatDelegate;
@@ -17,6 +18,7 @@ import com.google.android.material.textview.MaterialTextView;
 import java.util.List;
 
 import in.sunilpaulmathew.izzyondroid.R;
+import in.sunilpaulmathew.izzyondroid.utils.AsyncTasks;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.PackageData;
 import in.sunilpaulmathew.izzyondroid.utils.SettingsMenuItems;
@@ -57,6 +59,7 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
     public static class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
         private final AppCompatImageView mIcon;
         private final MaterialTextView mName, mSummary;
+        private final ProgressBar mProgress;
 
         public ViewHolder(View view) {
             super(view);
@@ -64,6 +67,7 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
             this.mIcon = view.findViewById(R.id.icon);
             this.mName = view.findViewById(R.id.title);
             this.mSummary = view.findViewById(R.id.description);
+            this.mProgress = view.findViewById(R.id.progress);
         }
 
         @SuppressLint("StringFormatMatches")
@@ -96,31 +100,31 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
                         switch (i) {
                             case 0:
                                 Utils.saveInt("updateInterval", 0, view.getContext());
-                                this.mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "0"));
+                                mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "0"));
                                 break;
                             case 1:
                                 Utils.saveInt("updateInterval", 1, view.getContext());
-                                this.mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "1"));
+                                mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "1"));
                                 break;
                             case 2:
                                 Utils.saveInt("updateInterval", 3, view.getContext());
-                                this.mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "3"));
+                                mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "3"));
                                 break;
                             case 3:
                                 Utils.saveInt("updateInterval", 6, view.getContext());
-                                this.mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "6"));
+                                mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "6"));
                                 break;
                             case 4:
                                 Utils.saveInt("updateInterval", 12, view.getContext());
-                                this.mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "12"));
+                                mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "12"));
                                 break;
                             case 5:
                                 Utils.saveInt("updateInterval", 24, view.getContext());
-                                this.mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "24"));
+                                mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "24"));
                                 break;
                             case 6:
                                 Utils.saveInt("updateInterval", 48, view.getContext());
-                                this.mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "48"));
+                                mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "48"));
                                 break;
                         }
                     }).setOnDismissListener(dialogInterface -> {
@@ -132,35 +136,57 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
                         switch (i) {
                             case 0:
                                 Utils.saveLong("latestTimeFrame", 24, view.getContext());
-                                this.mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "24"));
+                                mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "24"));
                                 break;
                             case 1:
                                 Utils.saveLong("latestTimeFrame", 48, view.getContext());
-                                this.mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "48"));
+                                mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "48"));
                                 break;
                             case 2:
                                 Utils.saveLong("latestTimeFrame", 72, view.getContext());
-                                this.mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "72"));
+                                mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "72"));
                                 break;
                             case 3:
                                 Utils.saveLong("latestTimeFrame", 96, view.getContext());
-                                this.mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "96"));
+                                mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "96"));
                                 break;
                             case 4:
                                 Utils.saveLong("latestTimeFrame", 120, view.getContext());
-                                this.mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "120"));
+                                mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "120"));
                                 break;
                             case 5:
                                 Utils.saveLong("latestTimeFrame", 240, view.getContext());
-                                this.mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "240"));
+                                mSummary.setText(view.getContext().getString(R.string.update_check_interval_summary, "240"));
                                 break;
                         }
                     }).setOnDismissListener(dialogInterface -> {
                     }).show();
                     break;
                 case 3:
-                    new PackageData().initialize(view.getContext());
-                    this.mSummary.setText(view.getContext().getString(R.string.refresh_repo_summary, Common.getAdjustedDate(Utils.getLong("ucTimeStamp", 0, view.getContext()))));
+                    new AsyncTasks() {
+                        @Override
+                        public void onPreExecute() {
+                            mName.setVisibility(View.GONE);
+                            mSummary.setVisibility(View.GONE);
+                            mProgress.setVisibility(View.VISIBLE);
+                        }
+
+                        @Override
+                        public void doInBackground() {
+                            PackageData.acquireRepoData(view.getContext());
+                        }
+
+                        @Override
+                        public void onPostExecute() {
+                            if (Common.getJSONObject() != null) {
+                                Utils.saveLong("ucTimeStamp", System.currentTimeMillis(), view.getContext());
+                                mSummary.setText(view.getContext().getString(R.string.refresh_repo_summary, Common.getAdjustedDate(Utils.getLong("ucTimeStamp", 0, view.getContext()))));
+                                mProgress.setVisibility(View.GONE);
+                                mName.setVisibility(View.VISIBLE);
+                                mSummary.setVisibility(View.VISIBLE);
+                            }
+                        }
+                    }.execute();
                     break;
                 case 4:
                     Utils.launchURL("https://gitlab.com/sunilpaulmathew/izzyondroid", (Activity) view.getContext());

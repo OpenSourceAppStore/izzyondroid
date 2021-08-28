@@ -5,9 +5,12 @@ import android.content.Context;
 import android.content.Intent;
 
 import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.io.File;
 import java.text.SimpleDateFormat;
+import java.util.List;
 
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.activities.PackageViewActivity;
@@ -19,6 +22,8 @@ public class Common {
 
     private static boolean mDownloading;
     private static JSONArray mScreenShots;
+    private static JSONObject mJSONObject = null;
+    private static List<RecyclerViewItems> mRawDate = null;
     private static long mAdded, mLastUpdated;
     private static String mAppName, mAppDescription, mAppIconURL, mAppSource, mAppSummary, mAuthorName,
             mAuthorEmail, mAuthorWeb, mDonations, mLicence, mPackageName, mSearchText, mVersionCode;
@@ -36,12 +41,24 @@ public class Common {
         return false;
     }
 
+    public static boolean isUpdateTime(Context context) {
+        return System.currentTimeMillis() > Common.getUCTimeStamp(context) + Common.getInterval(context);
+    }
+
     public static File getIndexFile(Context context) {
         return new File(context.getCacheDir(), "index.json");
     }
 
     public static JSONArray getScreenShots() {
         return mScreenShots;
+    }
+
+    public static JSONObject getJSONObject() {
+        return mJSONObject;
+    }
+
+    public static List<RecyclerViewItems> getRawRawDate() {
+        return mRawDate;
     }
 
     public static long getUCTimeStamp(Context context) {
@@ -164,6 +181,13 @@ public class Common {
         mScreenShots = screenShots;
     }
 
+    public static void setJSONObject(String jsonData) {
+        try {
+            mJSONObject = new JSONObject(jsonData);
+        } catch (JSONException | NullPointerException ignored) {
+        }
+    }
+
     private static void setAppIconURL(String appIconURL) {
         mAppIconURL = appIconURL;
     }
@@ -206,6 +230,10 @@ public class Common {
 
     private static void setPackageName(String packageName) {
         mPackageName = packageName;
+    }
+
+    public static void setRawData(List<RecyclerViewItems> data) {
+        mRawDate = data;
     }
 
     public static void setSearchText(String searchText) {

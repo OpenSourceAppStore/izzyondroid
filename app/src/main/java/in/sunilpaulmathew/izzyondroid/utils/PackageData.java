@@ -7,7 +7,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.BufferedReader;
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -22,11 +21,6 @@ import java.util.Objects;
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
  */
 public class PackageData {
-
-    private static JSONObject mJSONObject = null;
-
-    public PackageData() {
-    }
 
     public static List<RecyclerViewItems> getRawData() {
         JSONArray mPhoneScreenshots = null;
@@ -85,14 +79,10 @@ public class PackageData {
         return false;
     }
 
-    public static JSONObject getJSONObject() {
-        return mJSONObject;
-    }
-
     private static JSONArray getApps() {
-        if (mJSONObject != null) {
+        if (Common.getJSONObject() != null) {
             try {
-                return mJSONObject.getJSONArray("apps");
+                return Common.getJSONObject().getJSONArray("apps");
             } catch (JSONException ignored) {
             }
         }
@@ -265,47 +255,19 @@ public class PackageData {
     }
 
     public static void acquireRepoData(Context context) {
-        try (InputStream is = new URL("https://gitlab.com/IzzyOnDroid/iodrepo_binary_transparency_log/-/raw/master/repo/index-v1.json?inline=false").openStream()) {
-            BufferedReader rd = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
-            String jsonText = readAll(rd);
-            mJSONObject = new JSONObject(jsonText);
-            Utils.create(mJSONObject.toString(), new File(context.getCacheDir(), "index.json"));
-        } catch (JSONException | IOException ignored) {
+        if (Common.isUpdateTime(context)) {
+            try (InputStream is = new URL("https://gitlab.com/IzzyOnDroid/iodrepo_binary_transparency_log/-/raw/master/repo/index-v1.json?inline=false").openStream()) {
+                BufferedReader rd = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
+                String jsonText = readAll(rd);
+                Common.setJSONObject(jsonText);
+                Utils.create(Common.getJSONObject().toString(), Common.getIndexFile(context));
+                Common.setRawData(getRawData());
+            } catch (IOException ignored) {
+            }
+        } else {
+            Common.setJSONObject(Utils.read(Common.getIndexFile(context).getAbsolutePath()));
+            Common.setRawData(getRawData());
         }
-    }
-
-    public static void setJSONObject(String jsonData) {
-        try {
-            mJSONObject = new JSONObject(jsonData);
-        } catch (JSONException | NullPointerException ignored) {
-        }
-    }
-
-    private static void parseJSON(Context context) {
-        new AsyncTasks() {
-
-            @Override
-            public void onPreExecute() {
-            }
-
-            @Override
-            public void doInBackground() {
-                if (System.currentTimeMillis() > Common.getUCTimeStamp(context) + Common.getInterval(context)) {
-                    acquireRepoData(context);
-                }
-            }
-
-            @Override
-            public void onPostExecute() {
-                if (getJSONObject() != null) {
-                    Utils.saveLong("ucTimeStamp", System.currentTimeMillis(), context);
-                }
-            }
-        }.execute();
-    }
-
-    public void initialize(Context context) {
-        parseJSON(context);
     }
 
 }

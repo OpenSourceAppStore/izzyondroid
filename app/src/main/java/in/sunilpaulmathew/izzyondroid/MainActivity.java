@@ -4,17 +4,21 @@ import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
+import android.view.View;
+import android.widget.LinearLayout;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.textview.MaterialTextView;
 
 import in.sunilpaulmathew.izzyondroid.activities.WelcomeActivity;
 import in.sunilpaulmathew.izzyondroid.fragments.CategoriesFragment;
 import in.sunilpaulmathew.izzyondroid.fragments.InstalledFragment;
 import in.sunilpaulmathew.izzyondroid.fragments.LatestFragment;
 import in.sunilpaulmathew.izzyondroid.fragments.SettingsFragment;
+import in.sunilpaulmathew.izzyondroid.utils.AsyncTasks;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.PackageData;
 import in.sunilpaulmathew.izzyondroid.utils.Utils;
@@ -32,15 +36,45 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        BottomNavigationView mBottomNav = findViewById(R.id.bottom_navigation);
+        LinearLayout mProgressLayout = findViewById(R.id.progress_layout);
+        MaterialTextView mProgressText = findViewById(R.id.progress_text);
+
         if (Common.getIndexFile(this).exists()) {
-            new PackageData().initialize(this);
+            if (Common.getRawRawDate() == null) {
+                new AsyncTasks() {
 
-            BottomNavigationView mBottomNav = findViewById(R.id.bottom_navigation);
-            mBottomNav.setOnNavigationItemSelectedListener(navListener);
+                    @Override
+                    public void onPreExecute() {
+                        mProgressLayout.setVisibility(View.VISIBLE);
+                        mProgressText.setText(getString(Common.isUpdateTime(MainActivity.this) ?
+                                R.string.updating : R.string.loading));
+                    }
 
-            if (savedInstanceState == null) {
-                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container,
-                        new LatestFragment()).commit();
+                    @Override
+                    public void doInBackground() {
+                        PackageData.acquireRepoData(MainActivity.this);
+                    }
+
+                    @Override
+                    public void onPostExecute() {
+                        if (Common.isUpdateTime(MainActivity.this) && Common.getJSONObject() != null) {
+                            Utils.saveLong("ucTimeStamp", System.currentTimeMillis(), MainActivity.this);
+                        }
+                        mProgressLayout.setVisibility(View.GONE);
+                        mBottomNav.setOnNavigationItemSelectedListener(navListener);
+                        if (savedInstanceState == null) {
+                            getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container,
+                                    new LatestFragment()).commit();
+                        }
+                    }
+                }.execute();
+            } else {
+                mBottomNav.setOnNavigationItemSelectedListener(navListener);
+                if (savedInstanceState == null) {
+                    getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container,
+                            new LatestFragment()).commit();
+                }
             }
         } else {
             Intent intent = new Intent(this, WelcomeActivity.class);
