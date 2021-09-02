@@ -32,6 +32,7 @@ import java.util.List;
 
 import in.sunilpaulmathew.izzyondroid.BuildConfig;
 import in.sunilpaulmathew.izzyondroid.R;
+import in.sunilpaulmathew.izzyondroid.activities.DeveloperActivity;
 import in.sunilpaulmathew.izzyondroid.activities.PackageSearchingActivity;
 import in.sunilpaulmathew.izzyondroid.adapters.DetailsAdapter;
 import in.sunilpaulmathew.izzyondroid.adapters.ScreenshotsAdapter;
@@ -61,6 +62,7 @@ public class PackageViewFragment extends Fragment {
         AppCompatImageView mAppImage = mRootView.findViewById(R.id.app_image);
         FrameLayout mAboutFrame = mRootView.findViewById(R.id.about_frame);
         FrameLayout mScreenshotFrame = mRootView.findViewById(R.id.screenshot_frame);
+        LinearLayout mDeveloperPage = mRootView.findViewById(R.id.developer_page);
         LinearLayout mProgressLayout = mRootView.findViewById(R.id.progress_layout);
         mButtonsLayout = mRootView.findViewById(R.id.button_layout);
         MaterialCardView mScreenshotCard = mRootView.findViewById(R.id.card_screenshots);
@@ -187,6 +189,12 @@ public class PackageViewFragment extends Fragment {
                 mRecyclerView.setVisibility(View.GONE);
                 mMinimizeScreenshot.setRotation(0);
             }
+        });
+
+        mDeveloperPage.setOnClickListener(v -> {
+            Intent developerPage = new Intent(requireActivity(), DeveloperActivity.class);
+            startActivity(developerPage);
+            requireActivity().finish();
         });
 
         mBack.setOnClickListener(v -> {

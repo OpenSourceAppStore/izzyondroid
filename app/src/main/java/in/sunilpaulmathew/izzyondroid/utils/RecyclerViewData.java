@@ -39,6 +39,18 @@ public class RecyclerViewData {
         return mData;
     }
 
+    public static List<RecyclerViewItems> getDeveloperApps() {
+        List<RecyclerViewItems> mData = new ArrayList<>();
+        try {
+            for (RecyclerViewItems item : Common.getRawRawDate()) {
+                if (item.getAuthorName().equals(Common.getAuthorName())) {
+                    mData.add(item);
+                }
+            }
+        } catch (NullPointerException ignored) {}
+        return mData;
+    }
+
     public static List<RecyclerViewItems> getLatest(Context context) {
         List<RecyclerViewItems> mData = new ArrayList<>();
         long timeFrame = Utils.getLong("latestTimeFrame", 240, context);
@@ -110,6 +122,29 @@ public class RecyclerViewData {
             @Override
             public void onPostExecute() {
                 recyclerView.setAdapter(new CategoryAppsAdapter(RecyclerViewData.getCategories(category)));
+                layout.setVisibility(View.GONE);
+            }
+        }.execute();
+    }
+
+    public static void loadDeveloperApps(LinearLayout layout, RecyclerView recyclerView, Activity activity) {
+        new AsyncTasks() {
+
+            @Override
+            public void onPreExecute() {
+                layout.setVisibility(View.VISIBLE);
+            }
+
+            @Override
+            public void doInBackground() {
+                if (Common.getJSONObject() == null) {
+                    Common.setJSONObject(Utils.read(Common.getIndexFile(activity).getAbsolutePath()));
+                }
+            }
+
+            @Override
+            public void onPostExecute() {
+                recyclerView.setAdapter(new CategoryAppsAdapter(RecyclerViewData.getDeveloperApps()));
                 layout.setVisibility(View.GONE);
             }
         }.execute();

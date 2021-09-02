@@ -48,6 +48,7 @@
         </FrameLayout>
 
         <LinearLayout
+            android:id="@+id/developer_page"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/colorBlack"
@@ -60,6 +61,7 @@
                 android:layout_width="75dp"
                 android:layout_height="75dp"
                 android:layout_gravity="center"
+                android:clickable="false"
                 android:padding="5dp" />
 
             <LinearLayout
@@ -76,8 +78,9 @@
                     android:textColor="@color/colorAccent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="start"
-                    android:gravity="start"
+                    android:clickable="false"
                     android:textStyle="bold"
+                    android:gravity="start"
                     android:textSize="23sp" />
 
                 <com.google.android.material.textview.MaterialTextView
@@ -85,8 +88,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textColor="@color/colorWhite"
-                    android:textIsSelectable="true"
                     android:layout_gravity="start"
+                    android:clickable="false"
                     android:gravity="start"
                     android:textSize="15sp" />
             </LinearLayout>

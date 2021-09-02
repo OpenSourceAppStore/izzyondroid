@@ -5,6 +5,7 @@
     <string name="app_info">App Info</string>
     <string name="app_summary">An unofficial client for IzzyOnDroid F-Droid Repository! (More info: https://apt.izzysoft.de/fdroid/repo)</string>
     <string name="app_theme">App Theme</string>
+    <string name="apps_by_developer">Applications by %s</string>
     <string name="author_email">Author Email</string>
     <string name="author_web">Author Website</string>
     <string name="auto">Auto</string>
