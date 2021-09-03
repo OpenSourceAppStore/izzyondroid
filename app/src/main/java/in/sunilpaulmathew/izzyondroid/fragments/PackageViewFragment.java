@@ -103,10 +103,6 @@ public class PackageViewFragment extends Fragment {
             mDescriptionCard.setVisibility(View.GONE);
         }
 
-        if (Common.getScreenshots().size() == 0) {
-            mScreenshotCard.setVisibility(View.GONE);
-        }
-
         if (Utils.isPackageInstalled(Common.getPackageName(), requireActivity())) {
             if (Installer.getVersionCode(Common.getPackageName(), requireActivity()) < Integer.parseInt(Common.getVersionCode())) {
                 mButtonOneTxt.setText(R.string.update);
