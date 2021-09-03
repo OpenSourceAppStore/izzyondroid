@@ -30,7 +30,9 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
+import in.sunilpaulmathew.izzyondroid.BuildConfig;
 import in.sunilpaulmathew.izzyondroid.R;
+import in.sunilpaulmathew.izzyondroid.activities.PackageSearchingActivity;
 import in.sunilpaulmathew.izzyondroid.adapters.DetailsAdapter;
 import in.sunilpaulmathew.izzyondroid.adapters.ScreenshotsAdapter;
 import in.sunilpaulmathew.izzyondroid.utils.AppDetailsItems;
@@ -51,8 +53,11 @@ public class PackageViewFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View mRootView = inflater.inflate(R.layout.fragment_package_view, container, false);
 
+        AppCompatImageButton mBack = mRootView.findViewById(R.id.back);
         AppCompatImageButton mMinimizeDescription = mRootView.findViewById(R.id.minimize_description);
         AppCompatImageButton mMinimizeScreenshot = mRootView.findViewById(R.id.minimize_screenshot);
+        AppCompatImageButton mSearch = mRootView.findViewById(R.id.search);
+        AppCompatImageButton mShare = mRootView.findViewById(R.id.share);
         AppCompatImageView mAppImage = mRootView.findViewById(R.id.app_image);
         FrameLayout mAboutFrame = mRootView.findViewById(R.id.about_frame);
         FrameLayout mScreenshotFrame = mRootView.findViewById(R.id.screenshot_frame);
@@ -145,6 +150,23 @@ public class PackageViewFragment extends Fragment {
                     "tmp.apk"), requireActivity()));
         }
 
+        mSearch.setOnClickListener(v -> {
+            Intent searching = new Intent(requireActivity(), PackageSearchingActivity.class);
+            startActivity(searching);
+            requireActivity().finish();
+        });
+
+        mShare.setOnClickListener(v -> {
+            Intent share_app = new Intent();
+            share_app.setAction(Intent.ACTION_SEND);
+            share_app.putExtra(Intent.EXTRA_SUBJECT, Common.getAppName());
+            share_app.putExtra(Intent.EXTRA_TEXT, "https://apt.izzysoft.de/fdroid/index/apk/" + Common.getPackageName()
+                    + "\n\n" + getString(R.string.share_message, BuildConfig.VERSION_NAME));
+            share_app.setType("text/plain");
+            Intent shareIntent = Intent.createChooser(share_app, getString(R.string.share_with));
+            startActivity(shareIntent);
+        });
+
         mAboutFrame.setOnClickListener(v -> {
             if (Common.isDownloading()) return;
             if (mAppDescription.getVisibility() == View.GONE) {
@@ -165,6 +187,11 @@ public class PackageViewFragment extends Fragment {
                 mRecyclerView.setVisibility(View.GONE);
                 mMinimizeScreenshot.setRotation(0);
             }
+        });
+
+        mBack.setOnClickListener(v -> {
+            if (Common.isDownloading()) return;
+            requireActivity().finish();
         });
 
         mCancel.setOnClickListener(v -> {
