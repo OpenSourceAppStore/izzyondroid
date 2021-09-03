@@ -10,6 +10,7 @@ import org.json.JSONObject;
 
 import java.io.File;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.List;
 
 import in.sunilpaulmathew.izzyondroid.R;
@@ -49,7 +50,7 @@ public class Common {
         return new File(context.getCacheDir(), "index.json");
     }
 
-    public static JSONArray getScreenShots() {
+    private static JSONArray getScreenShots() {
         return mScreenShots;
     }
 
@@ -59,6 +60,20 @@ public class Common {
 
     public static List<RecyclerViewItems> getRawRawDate() {
         return mRawDate;
+    }
+
+    public static List<String> getScreenshots() {
+        List<String> mScreenshots = new ArrayList<>();
+        if (getScreenShots() != null) {
+            for (int i = 0; i < getScreenShots().length(); i++) {
+                try {
+                    mScreenshots.add("https://apt.izzysoft.de/fdroid/repo/" + getPackageName() + "/en-US/phoneScreenshots/"
+                            + getScreenShots().getString(i));
+                } catch (JSONException ignored) {
+                }
+            }
+        }
+        return mScreenshots;
     }
 
     public static long getUCTimeStamp(Context context) {

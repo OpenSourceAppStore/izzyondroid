@@ -24,8 +24,6 @@ import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.textview.MaterialTextView;
 import com.squareup.picasso.Picasso;
 
-import org.json.JSONException;
-
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
@@ -81,7 +79,7 @@ public class PackageViewFragment extends Fragment {
         RecyclerView mRecyclerViewDetails = mRootView.findViewById(R.id.recycler_view_details);
 
         mRecyclerView.setLayoutManager(new LinearLayoutManager(requireActivity(), LinearLayoutManager.HORIZONTAL, false));
-        ScreenshotsAdapter mRecycleViewAdapter = new ScreenshotsAdapter(getScreenshots());
+        ScreenshotsAdapter mRecycleViewAdapter = new ScreenshotsAdapter(Common.getScreenshots());
         mRecyclerView.setAdapter(mRecycleViewAdapter);
 
         mRecyclerViewDetails.setLayoutManager(new LinearLayoutManager(requireActivity()));
@@ -105,7 +103,7 @@ public class PackageViewFragment extends Fragment {
             mDescriptionCard.setVisibility(View.GONE);
         }
 
-        if (getScreenshots().size() == 0) {
+        if (Common.getScreenshots().size() == 0) {
             mScreenshotCard.setVisibility(View.GONE);
         }
 
@@ -219,20 +217,6 @@ public class PackageViewFragment extends Fragment {
         });
 
         return mRootView;
-    }
-
-    public static List<String> getScreenshots() {
-        List<String> mScreenshots = new ArrayList<>();
-        if (Common.getScreenShots() != null) {
-            for (int i = 0; i < Common.getScreenShots().length(); i++) {
-                try {
-                    mScreenshots.add("https://apt.izzysoft.de/fdroid/repo/" + Common.getPackageName() + "/en-US/phoneScreenshots/"
-                            + Common.getScreenShots().getString(i));
-                } catch (JSONException ignored) {
-                }
-            }
-        }
-        return mScreenshots;
     }
 
     public List<AppDetailsItems> getDetails() {

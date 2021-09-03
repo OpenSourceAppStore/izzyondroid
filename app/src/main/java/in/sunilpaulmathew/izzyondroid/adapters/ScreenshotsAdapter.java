@@ -59,7 +59,6 @@ public class ScreenshotsAdapter extends RecyclerView.Adapter<ScreenshotsAdapter.
         public void onClick(View view) {
             if (Common.isDownloading()) return;
             Intent imageView = new Intent(view.getContext(), ImageViewActivity.class);
-            imageView.putExtra(ImageViewActivity.mURL, data.get(getAdapterPosition()));
             view.getContext().startActivity(imageView);
         }
     }
