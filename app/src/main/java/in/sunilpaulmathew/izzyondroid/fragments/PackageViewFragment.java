@@ -55,14 +55,17 @@ public class PackageViewFragment extends Fragment {
         AppCompatImageButton mBack = mRootView.findViewById(R.id.back);
         AppCompatImageButton mMinimizeDescription = mRootView.findViewById(R.id.minimize_description);
         AppCompatImageButton mMinimizeScreenshot = mRootView.findViewById(R.id.minimize_screenshot);
+        AppCompatImageButton mMinimizeWhatsNew = mRootView.findViewById(R.id.minimize_whatsnew);
         AppCompatImageButton mSearch = mRootView.findViewById(R.id.search);
         AppCompatImageButton mShare = mRootView.findViewById(R.id.share);
         AppCompatImageView mAppImage = mRootView.findViewById(R.id.app_image);
         FrameLayout mAboutFrame = mRootView.findViewById(R.id.about_frame);
+        FrameLayout mWhatsNewFrame = mRootView.findViewById(R.id.whatsnew_frame);
         FrameLayout mScreenshotFrame = mRootView.findViewById(R.id.screenshot_frame);
         LinearLayoutCompat mDeveloperPage = mRootView.findViewById(R.id.developer_page);
         LinearLayoutCompat mProgressLayout = mRootView.findViewById(R.id.progress_layout);
         mButtonsLayout = mRootView.findViewById(R.id.button_layout);
+        MaterialCardView mWhatsNewCard = mRootView.findViewById(R.id.card_whatsnew);
         MaterialCardView mScreenshotCard = mRootView.findViewById(R.id.card_screenshots);
         MaterialCardView mDescriptionCard = mRootView.findViewById(R.id.card_description);
         MaterialCardView mButtonOne = mRootView.findViewById(R.id.button_one);
@@ -72,6 +75,7 @@ public class PackageViewFragment extends Fragment {
         MaterialTextView mAuthorName = mRootView.findViewById(R.id.author_name);
         MaterialTextView mDownloadStatus = mRootView.findViewById(R.id.download_status);
         MaterialTextView mAppDescription = mRootView.findViewById(R.id.app_description);
+        MaterialTextView mWhatsNew = mRootView.findViewById(R.id.whats_new);
         MaterialTextView mButtonOneTxt = mRootView.findViewById(R.id.button_one_text);
         MaterialTextView mButtonTwoTxt = mRootView.findViewById(R.id.button_two_text);
         MaterialTextView mCancel = mRootView.findViewById(R.id.cancel);
@@ -94,6 +98,7 @@ public class PackageViewFragment extends Fragment {
         mAuthorName.setText(Common.getAuthorName());
 
         if (!Utils.isDarkTheme(requireActivity())) {
+            mWhatsNewCard.setCardBackgroundColor(Color.LTGRAY);
             mScreenshotCard.setCardBackgroundColor(Color.LTGRAY);
             mDescriptionCard.setCardBackgroundColor(Color.LTGRAY);
             mAppInfo.setCardBackgroundColor(Color.LTGRAY);
@@ -101,6 +106,12 @@ public class PackageViewFragment extends Fragment {
 
         if (Common.getAppSummary() == null && Common.getAppDescription() == null) {
             mDescriptionCard.setVisibility(View.GONE);
+        }
+
+        if (Common.getChangeLogs() != null) {
+            mWhatsNew.setText(Common.getChangeLogs());
+        } else {
+            mWhatsNewCard.setVisibility(View.GONE);
         }
 
         if (Utils.isPackageInstalled(Common.getPackageName(), requireActivity())) {
@@ -161,6 +172,17 @@ public class PackageViewFragment extends Fragment {
             share_app.setType("text/plain");
             Intent shareIntent = Intent.createChooser(share_app, getString(R.string.share_with));
             startActivity(shareIntent);
+        });
+
+        mWhatsNewFrame.setOnClickListener(v -> {
+            if (Common.isDownloading()) return;
+            if (mWhatsNew.getVisibility() == View.GONE) {
+                mWhatsNew.setVisibility(View.VISIBLE);
+                mMinimizeWhatsNew.setRotation(180);
+            } else {
+                mWhatsNew.setVisibility(View.GONE);
+                mMinimizeWhatsNew.setRotation(0);
+            }
         });
 
         mAboutFrame.setOnClickListener(v -> {

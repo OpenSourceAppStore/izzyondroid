@@ -28,7 +28,7 @@ public class Common {
     private static List<RecyclerViewItems> mRawDate = null;
     private static long mAdded, mLastUpdated;
     private static String mAppName, mAppDescription, mAppIconURL, mAppSource, mAppSummary, mAuthorName,
-            mAuthorEmail, mAuthorWeb, mDonations, mLicence, mPackageName, mSearchText, mVersionCode;
+            mAuthorEmail, mAuthorWeb, mChangeLogs, mDonations, mLicence, mPackageName, mSearchText, mVersionCode;
 
     public static boolean isDownloading() {
         return mDownloading;
@@ -149,6 +149,10 @@ public class Common {
         return getAdjustedDate(mLastUpdated);
     }
 
+    public static String getChangeLogs() {
+        return mChangeLogs;
+    }
+
     public static String getDonationLink() {
         return mDonations;
     }
@@ -181,6 +185,7 @@ public class Common {
         setScreenShots(item.getPhoneScreenshots());
         setAuthorEmail(item.getAuthorEmail());
         setAuthorWeb(item.getAuthorWeb());
+        setChangeLogs(item.getChangeLogs());
         setDonationLink(item.getDonationLink());
         setLicence(item.getLicence());
         setAddedTime(item.getAddedDate());
@@ -242,6 +247,10 @@ public class Common {
 
     private static void setAuthorWeb(String authorWeb) {
         mAuthorWeb = authorWeb;
+    }
+
+    private static void setChangeLogs(String changeLogs) {
+        mChangeLogs = changeLogs;
     }
 
     private static void setDonationLink(String donations) {

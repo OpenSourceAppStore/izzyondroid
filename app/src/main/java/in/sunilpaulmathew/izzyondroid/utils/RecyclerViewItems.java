@@ -13,10 +13,13 @@ public class RecyclerViewItems implements Serializable {
     private final JSONArray mPhoneScreenshots;
     private final JSONObject mRawData;
     private final long mAdded, mLastUpdated;
-    private final String mAuthorName, mAuthorEmail, mAuthorWeb, mDescription, mDonation, mLicence, mPackageName, mSource, mSummary, mTitle, mUrl, mVersion;
+    private final String mAuthorName, mAuthorEmail, mAuthorWeb, mDescription, mDonation, mLicence, mPackageName,
+            mSource, mSummary, mTitle, mUrl, mVersion, mWhatsNew;
 
-    public RecyclerViewItems(JSONObject rawData, String authorName, String authoremail, String authorweb, String description, String donation, String licence, long added, long lastUpdated, String packageName, String source,
-                             String summary, String title, String url, String version, JSONArray phoneScreenshots) {
+    public RecyclerViewItems(JSONObject rawData, String authorName, String authoremail, String authorweb,
+                             String description, String donation, String licence, long added, long lastUpdated,
+                             String packageName, String source, String summary, String title, String url, String version,
+                             String whatsNew, JSONArray phoneScreenshots) {
         this.mRawData = rawData;
         this.mAuthorName = authorName;
         this.mAuthorEmail = authoremail;
@@ -32,6 +35,7 @@ public class RecyclerViewItems implements Serializable {
         this.mTitle = title;
         this.mUrl = url;
         this.mVersion = version;
+        this.mWhatsNew = whatsNew;
         this.mPhoneScreenshots = phoneScreenshots;
     }
 
@@ -97,6 +101,10 @@ public class RecyclerViewItems implements Serializable {
 
     public String getVersionCode() {
         return mVersion;
+    }
+
+    public String getChangeLogs() {
+        return mWhatsNew;
     }
 
 }

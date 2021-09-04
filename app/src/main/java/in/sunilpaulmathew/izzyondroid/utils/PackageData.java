@@ -61,7 +61,9 @@ public class PackageData {
                             mTitle,
                             mImageUrl,
                             getSuggestedVersion(apps.toString()),
-                            mPhoneScreenshots));
+                            getChangeLogs(apps.toString()),
+                            mPhoneScreenshots)
+                    );
                 } catch (JSONException ignored) {
                 }
             }
@@ -149,6 +151,14 @@ public class PackageData {
     private static String getSummary(String string) {
         try {
             return new JSONObject(Objects.requireNonNull(getEnglish(string))).getString("summary");
+        } catch (JSONException ignored) {
+        }
+        return null;
+    }
+
+    private static String getChangeLogs(String string) {
+        try {
+            return new JSONObject(Objects.requireNonNull(getEnglish(string))).getString("whatsNew");
         } catch (JSONException ignored) {
         }
         return null;

@@ -61,4 +61,5 @@
     <string name="update_check_interval_summary">%s hour</string>
     <string name="updating">Updating…</string>
     <string name="welcome_message">Welcome to IzzyOnDroid, an unofficial client for IzzyOnDroid F-Droid Repository!</string>
+    <string name="whats_new">What\'s New</string>
 </resources>
