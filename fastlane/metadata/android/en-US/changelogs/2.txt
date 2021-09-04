@@ -1,0 +1,7 @@
+* Completely re-written Categories section.
+* Added Back, Search & Share buttons to package view.
+* Added option to show all apps by a developer.
+* Screenshots are now easily swipe and change between each other.
+* Added Whats' new (changelogs).
+* A lot more UI improvements.
+* Miscellaneous changes.
