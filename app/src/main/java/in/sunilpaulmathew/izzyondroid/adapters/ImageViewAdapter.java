@@ -1,6 +1,5 @@
 package in.sunilpaulmathew.izzyondroid.adapters;
 
-import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -19,10 +18,7 @@ import in.sunilpaulmathew.izzyondroid.utils.Common;
  */
 public class ImageViewAdapter extends PagerAdapter {
 
-    private final Context context;
-
-    public ImageViewAdapter(Context context) {
-        this.context = context;
+    public ImageViewAdapter() {
     }
 
     @Override
@@ -38,7 +34,7 @@ public class ImageViewAdapter extends PagerAdapter {
     @NonNull
     @Override
     public Object instantiateItem(ViewGroup container, int position) {
-        AppCompatImageView imageView = new AppCompatImageView(context);
+        AppCompatImageView imageView = new AppCompatImageView(container.getContext());
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
         Picasso.get().load(Common.getScreenshots().get(position)).placeholder(
                 R.mipmap.ic_launcher_foreground).into(imageView);
@@ -48,7 +44,7 @@ public class ImageViewAdapter extends PagerAdapter {
 
     @Override
     public void destroyItem(ViewGroup container, int position, @NonNull Object object) {
-        container.removeView((ImageView) object);
+        container.removeView((AppCompatImageView) object);
     }
 
 }

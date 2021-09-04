@@ -20,7 +20,7 @@ public class ImageViewActivity extends AppCompatActivity {
 
         ViewPager mViewPager = findViewById(R.id.view_pager);
 
-        ImageViewAdapter adapter = new ImageViewAdapter(this);
+        ImageViewAdapter adapter = new ImageViewAdapter();
         mViewPager.setAdapter(adapter);
     }
 
