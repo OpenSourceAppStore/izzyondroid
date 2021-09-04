@@ -68,7 +68,9 @@ public class CategoryAppsAdapter extends RecyclerView.Adapter<CategoryAppsAdapte
 
         @Override
         public void onClick(View view) {
-            Common.launchPackageView(data.get(getAdapterPosition()), view.getContext());
+            try {
+                Common.launchPackageView(data.get(getAdapterPosition()), view.getContext());
+            } catch (IndexOutOfBoundsException ignored) {}
         }
     }
 
