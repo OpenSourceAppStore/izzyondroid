@@ -14,7 +14,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.textview.MaterialTextView;
 
 import in.sunilpaulmathew.izzyondroid.activities.WelcomeActivity;
-import in.sunilpaulmathew.izzyondroid.fragments.CategoriesFragment;
+import in.sunilpaulmathew.izzyondroid.fragments.CategoryFragment;
 import in.sunilpaulmathew.izzyondroid.fragments.InstalledFragment;
 import in.sunilpaulmathew.izzyondroid.fragments.LatestFragment;
 import in.sunilpaulmathew.izzyondroid.fragments.SettingsFragment;
@@ -96,7 +96,7 @@ public class MainActivity extends AppCompatActivity {
                 selectedFragment = new LatestFragment();
                 break;
             case R.id.nav_categories:
-                selectedFragment = new CategoriesFragment();
+                selectedFragment = new CategoryFragment();
                 break;
             case R.id.nav_installed:
                 selectedFragment = new InstalledFragment();

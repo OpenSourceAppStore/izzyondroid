@@ -24,6 +24,7 @@ public class Common {
     private static boolean mDownloading;
     private static JSONArray mScreenShots;
     private static JSONObject mJSONObject = null;
+    private static int mTabPosition;
     private static List<RecyclerViewItems> mRawDate = null;
     private static long mAdded, mLastUpdated;
     private static String mAppName, mAppDescription, mAppIconURL, mAppSource, mAppSummary, mAuthorName,
@@ -56,6 +57,10 @@ public class Common {
 
     public static JSONObject getJSONObject() {
         return mJSONObject;
+    }
+
+    public static int getTabPosition() {
+        return mTabPosition;
     }
 
     public static List<RecyclerViewItems> getRawRawDate() {
@@ -253,6 +258,10 @@ public class Common {
 
     public static void setSearchText(String searchText) {
         mSearchText = searchText;
+    }
+
+    public static void setTabPosition(int position) {
+        mTabPosition = position;
     }
 
     private static void setVersionCode(String versionCode) {

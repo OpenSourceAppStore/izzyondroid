@@ -1,5 +1,6 @@
 package in.sunilpaulmathew.izzyondroid.utils;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.res.Configuration;
@@ -12,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 
+import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.adapters.CategoryAppsAdapter;
 import in.sunilpaulmathew.izzyondroid.adapters.LatestAppsAdapter;
 
@@ -33,7 +35,13 @@ public class RecyclerViewData {
         List<RecyclerViewItems> mData = new ArrayList<>();
         for (RecyclerViewItems item : Common.getRawRawDate()) {
             if (PackageData.isCategoryApp(category, PackageData.getCategories(item.getRawData().toString()))) {
-                mData.add(item);
+                if (Common.getSearchText() != null) {
+                    if (Common.isTextMatched(item.getTitle())) {
+                        mData.add(item);
+                    }
+                } else {
+                    mData.add(item);
+                }
             }
         }
         return mData;
@@ -86,21 +94,21 @@ public class RecyclerViewData {
         return mData;
     }
 
-    public static List<String> getCategories() {
-        List<String> mData = new ArrayList<>();
-        mData.add("System");
-        mData.add("Multimedia");
-        mData.add("Automation");
-        mData.add("Connectivity");
-        mData.add("Science & Education");
-        mData.add("Phone & SMS");
-        mData.add("Development");
-        mData.add("Security");
-        mData.add("Internet");
-        mData.add("Reading");
-        mData.add("Office");
-        mData.add("Games");
-        mData.add("Food");
+    @SuppressLint("UseCompatLoadingForDrawables")
+    public static List<CategoryMenuItems> getCategories(Context context) {
+        List<CategoryMenuItems> mData = new ArrayList<>();
+        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_system), context.getResources().getColor(R.color.colorAccent), "System"));
+        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_multimedia), context.getResources().getColor(R.color.colorRed), "Multimedia"));
+        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_connectivity), context.getResources().getColor(R.color.colorTeal), "Connectivity"));
+        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_science), context.getResources().getColor(R.color.colorBrown), "Science & Education"));
+        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_phone), context.getResources().getColor(R.color.colorBlueGrey), "Phone & SMS"));
+        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_development), context.getResources().getColor(R.color.colorPink), "Development"));
+        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_security), context.getResources().getColor(R.color.colorPurple), "Security"));
+        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_network), context.getResources().getColor(R.color.colorAccent), "Internet"));
+        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_reading), context.getResources().getColor(R.color.colorRed), "Reading"));
+        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_office), context.getResources().getColor(R.color.colorOrange), "Office"));
+        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_games), context.getResources().getColor(R.color.colorBrown), "Games"));
+        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_food), context.getResources().getColor(R.color.colorGreen), "Food"));
         return mData;
     }
 

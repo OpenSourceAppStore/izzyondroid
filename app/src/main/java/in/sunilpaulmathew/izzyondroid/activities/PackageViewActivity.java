@@ -17,7 +17,7 @@ public class PackageViewActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_package_tasks);
+        setContentView(R.layout.activity_launch_fragment);
 
         getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container,
                 new PackageViewFragment()).commit();

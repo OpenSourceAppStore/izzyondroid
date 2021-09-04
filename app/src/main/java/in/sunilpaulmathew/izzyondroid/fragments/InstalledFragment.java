@@ -21,7 +21,7 @@ public class InstalledFragment extends Fragment {
     @Nullable
     @Override
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View mRootView = inflater.inflate(R.layout.fragment_installed, container, false);
+        View mRootView = inflater.inflate(R.layout.fragment_main, container, false);
 
         LinearLayout mProgressLayout = mRootView.findViewById(R.id.progress_layout);
         RecyclerView mRecyclerView = mRootView.findViewById(R.id.recycler_view);

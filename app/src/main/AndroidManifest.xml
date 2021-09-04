@@ -29,6 +29,8 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".activities.CategoriesActivity" />
+
         <activity android:name=".activities.DeveloperActivity" />
 
         <activity android:name=".activities.ImageViewActivity" />
