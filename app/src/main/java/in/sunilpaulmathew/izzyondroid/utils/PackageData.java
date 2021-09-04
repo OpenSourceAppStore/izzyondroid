@@ -1,6 +1,7 @@
 package in.sunilpaulmathew.izzyondroid.utils;
 
 import android.content.Context;
+import android.os.Build;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -14,6 +15,7 @@ import java.io.Reader;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -64,6 +66,9 @@ public class PackageData {
                 }
             }
         } catch (NullPointerException ignored) {}
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            Collections.sort(mData, (lhs, rhs) -> Long.compare(rhs.getLastUpdated(), lhs.getLastUpdated()));
+        }
         return mData;
     }
 
