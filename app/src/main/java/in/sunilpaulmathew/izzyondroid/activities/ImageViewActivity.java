@@ -7,6 +7,7 @@ import androidx.viewpager.widget.ViewPager;
 
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.adapters.ImageViewAdapter;
+import in.sunilpaulmathew.izzyondroid.utils.Common;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -16,12 +17,13 @@ public class ImageViewActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_imageview);
+        setContentView(R.layout.viewpager_layout);
 
         ViewPager mViewPager = findViewById(R.id.view_pager);
 
-        ImageViewAdapter adapter = new ImageViewAdapter();
-        mViewPager.setAdapter(adapter);
+        ImageViewAdapter mAdapter = new ImageViewAdapter();
+        mViewPager.setAdapter(mAdapter);
+        mViewPager.setCurrentItem(Common.getScreenshotPosition());
     }
 
 }
