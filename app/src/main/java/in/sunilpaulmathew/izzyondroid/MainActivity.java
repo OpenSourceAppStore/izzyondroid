@@ -5,9 +5,9 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.View;
-import android.widget.LinearLayout;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -37,7 +37,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         BottomNavigationView mBottomNav = findViewById(R.id.bottom_navigation);
-        LinearLayout mProgressLayout = findViewById(R.id.progress_layout);
+        LinearLayoutCompat mProgressLayout = findViewById(R.id.progress_layout);
         MaterialTextView mProgressText = findViewById(R.id.progress_text);
 
         if (Common.getIndexFile(this).exists()) {

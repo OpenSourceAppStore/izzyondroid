@@ -6,12 +6,12 @@ import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatEditText;
 import androidx.appcompat.widget.AppCompatImageButton;
+import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -28,7 +28,7 @@ import in.sunilpaulmathew.izzyondroid.utils.RecyclerViewData;
 public class PackageSearchingFragment extends Fragment {
 
     private AppCompatEditText mSearchWord;
-    private LinearLayout mProgressLayout;
+    private LinearLayoutCompat mProgressLayout;
     private RecyclerView mRecyclerView;
     private static SearchingAdapter mRecycleViewAdapter;
 
@@ -84,7 +84,7 @@ public class PackageSearchingFragment extends Fragment {
         return mRootView;
     }
 
-    private static void loadUI(LinearLayout linearLayout, RecyclerView recyclerView) {
+    private static void loadUI(LinearLayoutCompat linearLayout, RecyclerView recyclerView) {
         new AsyncTasks() {
 
             @Override

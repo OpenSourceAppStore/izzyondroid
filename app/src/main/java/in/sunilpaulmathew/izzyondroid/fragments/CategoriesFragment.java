@@ -8,12 +8,12 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
-import android.widget.LinearLayout;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatEditText;
 import androidx.appcompat.widget.AppCompatImageButton;
+import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -40,7 +40,7 @@ public class CategoriesFragment extends Fragment {
         AppCompatImageButton mSearch = mRootView.findViewById(R.id.search);
         mSearchWord = mRootView.findViewById(R.id.search_word);
         MaterialTextView mTitle = mRootView.findViewById(R.id.title);
-        LinearLayout mProgressLayout = mRootView.findViewById(R.id.progress_layout);
+        LinearLayoutCompat mProgressLayout = mRootView.findViewById(R.id.progress_layout);
         RecyclerView mRecyclerView = mRootView.findViewById(R.id.recycler_view);
 
         mTitle.setText(RecyclerViewData.getCategories(requireActivity()).get(Common.getTabPosition()).getTitle());

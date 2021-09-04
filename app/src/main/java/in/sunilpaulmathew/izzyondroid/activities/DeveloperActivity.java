@@ -1,10 +1,10 @@
 package in.sunilpaulmathew.izzyondroid.activities;
 
 import android.os.Bundle;
-import android.widget.LinearLayout;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.AppCompatImageButton;
+import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -25,7 +25,7 @@ public class DeveloperActivity extends AppCompatActivity {
         setContentView(R.layout.activity_developer);
 
         AppCompatImageButton mBack = findViewById(R.id.back);
-        LinearLayout mProgressLayout = findViewById(R.id.progress_layout);
+        LinearLayoutCompat mProgressLayout = findViewById(R.id.progress_layout);
         MaterialTextView mTitle = findViewById(R.id.title);
         RecyclerView mRecyclerView = findViewById(R.id.recycler_view);
 

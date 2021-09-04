@@ -11,7 +11,8 @@ import android.content.pm.PackageInstaller;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.LinearLayout;
+
+import androidx.appcompat.widget.LinearLayoutCompat;
 
 import com.google.android.material.textview.MaterialTextView;
 
@@ -175,7 +176,7 @@ public class Installer {
         }.execute();
     }
 
-    public static void installPackage(LinearLayout progress, LinearLayout buttons, MaterialTextView status,
+    public static void installPackage(LinearLayoutCompat progress, LinearLayoutCompat buttons, MaterialTextView status,
                                       String url, File path, Activity activity) {
         new AsyncTasks() {
 

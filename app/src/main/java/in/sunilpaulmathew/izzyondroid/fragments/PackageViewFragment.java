@@ -10,12 +10,12 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatImageButton;
 import androidx.appcompat.widget.AppCompatImageView;
+import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -44,7 +44,7 @@ import in.sunilpaulmathew.izzyondroid.utils.Utils;
  */
 public class PackageViewFragment extends Fragment {
 
-    private LinearLayout mButtonsLayout;
+    private LinearLayoutCompat mButtonsLayout;
 
     @SuppressLint("SetTextI18n")
     @Nullable
@@ -60,8 +60,8 @@ public class PackageViewFragment extends Fragment {
         AppCompatImageView mAppImage = mRootView.findViewById(R.id.app_image);
         FrameLayout mAboutFrame = mRootView.findViewById(R.id.about_frame);
         FrameLayout mScreenshotFrame = mRootView.findViewById(R.id.screenshot_frame);
-        LinearLayout mDeveloperPage = mRootView.findViewById(R.id.developer_page);
-        LinearLayout mProgressLayout = mRootView.findViewById(R.id.progress_layout);
+        LinearLayoutCompat mDeveloperPage = mRootView.findViewById(R.id.developer_page);
+        LinearLayoutCompat mProgressLayout = mRootView.findViewById(R.id.progress_layout);
         mButtonsLayout = mRootView.findViewById(R.id.button_layout);
         MaterialCardView mScreenshotCard = mRootView.findViewById(R.id.card_screenshots);
         MaterialCardView mDescriptionCard = mRootView.findViewById(R.id.card_description);

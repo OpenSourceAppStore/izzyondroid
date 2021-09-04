@@ -1,4 +1,4 @@
-<LinearLayout
+<androidx.appcompat.widget.LinearLayoutCompat
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -19,7 +19,7 @@
             android:src="@drawable/ic_back"
             android:background="@null" />
 
-        <LinearLayout
+        <androidx.appcompat.widget.LinearLayoutCompat
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="40dp"
@@ -49,7 +49,7 @@
                 android:inputType="text"
                 android:padding="10dp"
                 android:maxLines="1" />
-        </LinearLayout>
+        </androidx.appcompat.widget.LinearLayoutCompat>
 
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/search"
@@ -64,4 +64,4 @@
     <include layout="@layout/progress_layout" />
 
     <include layout="@layout/recyclerview_layout" />
-</LinearLayout>
+</androidx.appcompat.widget.LinearLayoutCompat>

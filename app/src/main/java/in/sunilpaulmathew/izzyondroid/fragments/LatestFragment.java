@@ -5,9 +5,9 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -28,7 +28,7 @@ public class LatestFragment extends Fragment {
         View mRootView = inflater.inflate(R.layout.fragment_latest, container, false);
 
         FloatingActionButton mFAB = mRootView.findViewById(R.id.fab);
-        LinearLayout mProgressLayout = mRootView.findViewById(R.id.progress_layout);
+        LinearLayoutCompat mProgressLayout = mRootView.findViewById(R.id.progress_layout);
         RecyclerView mRecyclerView = mRootView.findViewById(R.id.recycler_view);
         mRecyclerView.setLayoutManager(new GridLayoutManager(requireActivity(), RecyclerViewData.getSpanCount(4, 2, requireActivity())));
         RecyclerViewData.loadLatestApps(mProgressLayout, mRecyclerView, requireActivity());

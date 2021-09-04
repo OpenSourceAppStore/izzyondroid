@@ -6,8 +6,8 @@ import android.content.Context;
 import android.content.res.Configuration;
 import android.os.Build;
 import android.view.View;
-import android.widget.LinearLayout;
 
+import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
@@ -112,7 +112,7 @@ public class RecyclerViewData {
         return mData;
     }
 
-    public static void loadCategories(String category, LinearLayout layout, RecyclerView recyclerView, Activity activity) {
+    public static void loadCategories(String category, LinearLayoutCompat layout, RecyclerView recyclerView, Activity activity) {
         new AsyncTasks() {
 
             @Override
@@ -135,7 +135,7 @@ public class RecyclerViewData {
         }.execute();
     }
 
-    public static void loadDeveloperApps(LinearLayout layout, RecyclerView recyclerView, Activity activity) {
+    public static void loadDeveloperApps(LinearLayoutCompat layout, RecyclerView recyclerView, Activity activity) {
         new AsyncTasks() {
 
             @Override
@@ -158,7 +158,7 @@ public class RecyclerViewData {
         }.execute();
     }
 
-    public static void loadInstalledApps(LinearLayout layout, RecyclerView recyclerView, Activity activity) {
+    public static void loadInstalledApps(LinearLayoutCompat layout, RecyclerView recyclerView, Activity activity) {
         new AsyncTasks() {
 
             @Override
@@ -181,7 +181,7 @@ public class RecyclerViewData {
         }.execute();
     }
 
-    public static void loadLatestApps(LinearLayout layout, RecyclerView recyclerView, Activity activity) {
+    public static void loadLatestApps(LinearLayoutCompat layout, RecyclerView recyclerView, Activity activity) {
         new AsyncTasks() {
 
             @Override

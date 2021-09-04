@@ -47,6 +47,7 @@
         <entry key="..\:/Users/HP/AndroidStudioProjects/app/izzyondroid/app/src/main/res/layout/fragment_imageview.xml" value="0.18385416666666668" />
         <entry key="..\:/Users/HP/AndroidStudioProjects/app/izzyondroid/app/src/main/res/layout/fragment_installed.xml" value="0.18385416666666668" />
         <entry key="..\:/Users/HP/AndroidStudioProjects/app/izzyondroid/app/src/main/res/layout/fragment_latest.xml" value="0.1" />
+        <entry key="..\:/Users/HP/AndroidStudioProjects/app/izzyondroid/app/src/main/res/layout/fragment_main.xml" value="0.18385416666666668" />
         <entry key="..\:/Users/HP/AndroidStudioProjects/app/izzyondroid/app/src/main/res/layout/fragment_package_search.xml" value="0.1" />
         <entry key="..\:/Users/HP/AndroidStudioProjects/app/izzyondroid/app/src/main/res/layout/fragment_package_view.xml" value="0.1" />
         <entry key="..\:/Users/HP/AndroidStudioProjects/app/izzyondroid/app/src/main/res/layout/fragment_settings.xml" value="0.1" />
@@ -59,6 +60,7 @@
         <entry key="..\:/Users/HP/AndroidStudioProjects/app/izzyondroid/app/src/main/res/layout/rv_screenshots.xml" value="0.1" />
         <entry key="..\:/Users/HP/AndroidStudioProjects/app/izzyondroid/app/src/main/res/layout/rv_searching.xml" value="0.1" />
         <entry key="..\:/Users/HP/AndroidStudioProjects/app/izzyondroid/app/src/main/res/layout/rv_settings.xml" value="0.13020833333333334" />
+        <entry key="..\:/Users/HP/AndroidStudioProjects/app/izzyondroid/app/src/main/res/layout/viewpager_layout.xml" value="0.25416666666666665" />
         <entry key="..\:/Users/HP/AndroidStudioProjects/lib/IzzyOnDroid/app/src/main/res/layout/activity_main.xml" value="0.24010416666666667" />
         <entry key="..\:/Users/HP/AndroidStudioProjects/lib/IzzyOnDroid/app/src/main/res/layout/activity_package_view.xml" value="0.1" />
         <entry key="..\:/Users/HP/AndroidStudioProjects/lib/IzzyOnDroid/app/src/main/res/layout/recycle_view.xml" value="0.13020833333333334" />
