@@ -26,6 +26,6 @@ android {
 
 dependencies {
     implementation 'com.google.android.material:material:1.4.0'
-    implementation 'com.github.sunilpaulmathew:sCommon:8eba277907'
+    implementation 'com.github.sunilpaulmathew:sCommon:36c059dab2'
     implementation 'com.squareup.picasso:picasso:2.71828'
 }
