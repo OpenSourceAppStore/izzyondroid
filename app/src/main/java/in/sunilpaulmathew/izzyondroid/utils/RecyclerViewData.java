@@ -1,6 +1,5 @@
 package in.sunilpaulmathew.izzyondroid.utils;
 
-import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.res.Configuration;
@@ -16,6 +15,9 @@ import java.util.List;
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.adapters.CategoryAppsAdapter;
 import in.sunilpaulmathew.izzyondroid.adapters.LatestAppsAdapter;
+import in.sunilpaulmathew.sCommon.Utils.sExecutor;
+import in.sunilpaulmathew.sCommon.Utils.sPackageUtils;
+import in.sunilpaulmathew.sCommon.Utils.sUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -61,7 +63,7 @@ public class RecyclerViewData {
 
     public static List<RecyclerViewItems> getLatest(Context context) {
         List<RecyclerViewItems> mData = new ArrayList<>();
-        long timeFrame = Utils.getLong("latestTimeFrame", 240, context);
+        long timeFrame = sUtils.getLong("latestTimeFrame", 240, context);
         for (RecyclerViewItems item : Common.getRawRawDate()) {
             if (System.currentTimeMillis() < timeFrame * 60 * 60 * 1000 + item.getLastUpdated()) {
                 mData.add(item);
@@ -73,7 +75,7 @@ public class RecyclerViewData {
     public static List<RecyclerViewItems> getInstalled(Activity activity) {
         List<RecyclerViewItems> mData = new ArrayList<>();
         for (RecyclerViewItems item : Common.getRawRawDate()) {
-            if (Utils.isPackageInstalled(item.getPackageName(), activity)) {
+            if (sPackageUtils.isPackageInstalled(item.getPackageName(), activity)) {
                 mData.add(item);
             }
         }
@@ -94,26 +96,25 @@ public class RecyclerViewData {
         return mData;
     }
 
-    @SuppressLint("UseCompatLoadingForDrawables")
     public static List<CategoryMenuItems> getCategories(Context context) {
         List<CategoryMenuItems> mData = new ArrayList<>();
-        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_system), context.getResources().getColor(R.color.colorAccent), "System"));
-        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_multimedia), context.getResources().getColor(R.color.colorRed), "Multimedia"));
-        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_connectivity), context.getResources().getColor(R.color.colorTeal), "Connectivity"));
-        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_science), context.getResources().getColor(R.color.colorBrown), "Science & Education"));
-        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_phone), context.getResources().getColor(R.color.colorBlueGrey), "Phone & SMS"));
-        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_development), context.getResources().getColor(R.color.colorPink), "Development"));
-        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_security), context.getResources().getColor(R.color.colorPurple), "Security"));
-        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_network), context.getResources().getColor(R.color.colorAccent), "Internet"));
-        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_reading), context.getResources().getColor(R.color.colorRed), "Reading"));
-        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_office), context.getResources().getColor(R.color.colorOrange), "Office"));
-        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_games), context.getResources().getColor(R.color.colorBrown), "Games"));
-        mData.add(new CategoryMenuItems(context.getResources().getDrawable(R.drawable.ic_food), context.getResources().getColor(R.color.colorGreen), "Food"));
+        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_system, context), sUtils.getColor(R.color.colorAccent, context), "System"));
+        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_multimedia, context), sUtils.getColor(R.color.colorRed, context), "Multimedia"));
+        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_connectivity, context), sUtils.getColor(R.color.colorTeal, context), "Connectivity"));
+        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_science, context), sUtils.getColor(R.color.colorBrown, context), "Science & Education"));
+        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_phone, context), sUtils.getColor(R.color.colorBlueGrey, context), "Phone & SMS"));
+        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_development, context), sUtils.getColor(R.color.colorPink, context), "Development"));
+        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_security, context), sUtils.getColor(R.color.colorPurple, context), "Security"));
+        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_network, context), sUtils.getColor(R.color.colorAccent, context), "Internet"));
+        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_reading, context), sUtils.getColor(R.color.colorRed, context), "Reading"));
+        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_office, context), sUtils.getColor(R.color.colorOrange, context), "Office"));
+        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_games, context), sUtils.getColor(R.color.colorBrown, context), "Games"));
+        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_food, context), sUtils.getColor(R.color.colorGreen, context), "Food"));
         return mData;
     }
 
     public static void loadCategories(String category, LinearLayoutCompat layout, RecyclerView recyclerView, Activity activity) {
-        new AsyncTasks() {
+        new sExecutor() {
 
             @Override
             public void onPreExecute() {
@@ -123,7 +124,7 @@ public class RecyclerViewData {
             @Override
             public void doInBackground() {
                 if (Common.getJSONObject() == null) {
-                    Common.setJSONObject(Utils.read(Common.getIndexFile(activity).getAbsolutePath()));
+                    Common.setJSONObject(sUtils.read(Common.getIndexFile(activity)));
                 }
             }
 
@@ -136,7 +137,7 @@ public class RecyclerViewData {
     }
 
     public static void loadDeveloperApps(LinearLayoutCompat layout, RecyclerView recyclerView, Activity activity) {
-        new AsyncTasks() {
+        new sExecutor() {
 
             @Override
             public void onPreExecute() {
@@ -146,7 +147,7 @@ public class RecyclerViewData {
             @Override
             public void doInBackground() {
                 if (Common.getJSONObject() == null) {
-                    Common.setJSONObject(Utils.read(Common.getIndexFile(activity).getAbsolutePath()));
+                    Common.setJSONObject(sUtils.read(Common.getIndexFile(activity)));
                 }
             }
 
@@ -159,7 +160,7 @@ public class RecyclerViewData {
     }
 
     public static void loadInstalledApps(LinearLayoutCompat layout, RecyclerView recyclerView, Activity activity) {
-        new AsyncTasks() {
+        new sExecutor() {
 
             @Override
             public void onPreExecute() {
@@ -169,7 +170,7 @@ public class RecyclerViewData {
             @Override
             public void doInBackground() {
                 if (Common.getJSONObject() == null) {
-                    Common.setJSONObject(Utils.read(Common.getIndexFile(activity).getAbsolutePath()));
+                    Common.setJSONObject(sUtils.read(Common.getIndexFile(activity)));
                 }
             }
 
@@ -182,7 +183,7 @@ public class RecyclerViewData {
     }
 
     public static void loadLatestApps(LinearLayoutCompat layout, RecyclerView recyclerView, Activity activity) {
-        new AsyncTasks() {
+        new sExecutor() {
 
             @Override
             public void onPreExecute() {
@@ -192,7 +193,7 @@ public class RecyclerViewData {
             @Override
             public void doInBackground() {
                 if (Common.getJSONObject() == null) {
-                    Common.setJSONObject(Utils.read(Common.getIndexFile(activity).getAbsolutePath()));
+                    Common.setJSONObject(sUtils.read(Common.getIndexFile(activity)));
                 }
             }
 

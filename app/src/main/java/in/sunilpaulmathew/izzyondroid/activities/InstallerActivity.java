@@ -15,8 +15,8 @@ import com.google.android.material.textview.MaterialTextView;
 
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
-import in.sunilpaulmathew.izzyondroid.utils.Installer;
-import in.sunilpaulmathew.izzyondroid.utils.Utils;
+import in.sunilpaulmathew.sCommon.Utils.sAPKUtils;
+import in.sunilpaulmathew.sCommon.Utils.sUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -41,8 +41,8 @@ public class InstallerActivity extends AppCompatActivity {
         mStatus = findViewById(R.id.status);
 
         String mPath = getIntent().getStringExtra(PATH_INTENT);
-        mTitle.setText(getString(R.string.installing, Installer.getAppName(mPath,this)));
-        mIcon.setImageDrawable(Installer.getAppIcon(mPath,this));
+        mTitle.setText(getString(R.string.installing, sAPKUtils.getAPKName(mPath,this)));
+        mIcon.setImageDrawable(sAPKUtils.getAPKIcon(mPath,this));
 
         mOpen.setOnClickListener(v -> {
             Intent launchIntent = getPackageManager().getLaunchIntentForPackage(Common.getPackageName());
@@ -65,7 +65,7 @@ public class InstallerActivity extends AppCompatActivity {
                     while (!isInterrupted()) {
                         Thread.sleep(500);
                         runOnUiThread(() -> {
-                            String installationStatus = Utils.getString("installationStatus", "waiting", activity);
+                            String installationStatus = sUtils.getString("installationStatus", "waiting", activity);
                             if (!installationStatus.equals("waiting")) {
                                 mStatus.setText(installationStatus);
                                 mProgress.setVisibility(View.GONE);
@@ -83,7 +83,7 @@ public class InstallerActivity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
-        if (Utils.getString("installationStatus", "waiting", this).equals("waiting")) {
+        if (sUtils.getString("installationStatus", "waiting", this).equals("waiting")) {
             return;
         }
         super.onBackPressed();

@@ -21,6 +21,7 @@ import in.sunilpaulmathew.izzyondroid.adapters.SettingsAdapter;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.SettingsMenuItems;
 import in.sunilpaulmathew.izzyondroid.utils.Utils;
+import in.sunilpaulmathew.sCommon.Utils.sUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -29,7 +30,7 @@ public class SettingsFragment extends Fragment {
 
     private final ArrayList <SettingsMenuItems> mData = new ArrayList<>();
 
-    @SuppressLint({"UseCompatLoadingForDrawables", "StringFormatMatches", "SetTextI18n"})
+    @SuppressLint("StringFormatMatches")
     @Nullable
     @Override
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -44,22 +45,22 @@ public class SettingsFragment extends Fragment {
         SettingsAdapter mRecycleViewAdapter = new SettingsAdapter(mData);
         mRecyclerView.setAdapter(mRecycleViewAdapter);
 
-        mData.add(new SettingsMenuItems(getResources().getDrawable(R.drawable.ic_theme), getString(R.string.app_theme),
+        mData.add(new SettingsMenuItems(sUtils.getDrawable(R.drawable.ic_theme, requireActivity()), getString(R.string.app_theme),
                 Utils.getAppTheme(requireActivity())));
-        mData.add(new SettingsMenuItems(getResources().getDrawable(R.drawable.ic_update), getString(R.string.update_check_interval),
-                getString(R.string.update_check_interval_summary, Utils.getInt("updateInterval", 24, requireActivity()))));
-        mData.add(new SettingsMenuItems(getResources().getDrawable(R.drawable.ic_update), getString(R.string.latest_timeframe),
-                getString(R.string.update_check_interval_summary, Utils.getLong("latestTimeFrame", 240, requireActivity()))));
-        mData.add(new SettingsMenuItems(getResources().getDrawable(R.drawable.ic_refresh), getString(R.string.refresh_repo),
-                getString(R.string.refresh_repo_summary, Common.getAdjustedDate(Utils.getLong("ucTimeStamp", 0, requireActivity())))));
-        mData.add(new SettingsMenuItems(getResources().getDrawable(R.drawable.ic_gitlab), getString(R.string.source_code),
+        mData.add(new SettingsMenuItems(sUtils.getDrawable(R.drawable.ic_update, requireActivity()), getString(R.string.update_check_interval),
+                getString(R.string.update_check_interval_summary, sUtils.getInt("updateInterval", 24, requireActivity()))));
+        mData.add(new SettingsMenuItems(sUtils.getDrawable(R.drawable.ic_update, requireActivity()), getString(R.string.latest_timeframe),
+                getString(R.string.update_check_interval_summary, sUtils.getLong("latestTimeFrame", 240, requireActivity()))));
+        mData.add(new SettingsMenuItems(sUtils.getDrawable(R.drawable.ic_refresh, requireActivity()), getString(R.string.refresh_repo),
+                getString(R.string.refresh_repo_summary, Common.getAdjustedDate(sUtils.getLong("ucTimeStamp", 0, requireActivity())))));
+        mData.add(new SettingsMenuItems(sUtils.getDrawable(R.drawable.ic_gitlab, requireActivity()), getString(R.string.source_code),
                 getString(R.string.source_code_summary)));
-        mData.add(new SettingsMenuItems(getResources().getDrawable(R.drawable.ic_donation), getString(R.string.donations),
+        mData.add(new SettingsMenuItems(sUtils.getDrawable(R.drawable.ic_donation, requireActivity()), getString(R.string.donations),
                 getString(R.string.donations_Summary)));
 
         mCopyright.setText(getString(R.string.copyright, "2021-2022, sunilpaulmathew"));
 
-        mIzzy.setOnClickListener(v -> Utils.launchURL("https://apt.izzysoft.de/fdroid/repo", requireActivity()));
+        mIzzy.setOnClickListener(v -> sUtils.launchUrl("https://apt.izzysoft.de/fdroid/repo", requireActivity()));
 
         return mRootView;
     }

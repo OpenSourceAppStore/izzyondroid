@@ -19,7 +19,7 @@ import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.activities.CategoriesActivity;
 import in.sunilpaulmathew.izzyondroid.utils.CategoryMenuItems;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
-import in.sunilpaulmathew.izzyondroid.utils.Utils;
+import in.sunilpaulmathew.sCommon.Utils.sUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -45,7 +45,7 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.ViewHo
             holder.mIcon.setImageDrawable(data.get(position).getIcon());
             holder.mName.setTextColor(data.get(position).getColor());
             holder.mIcon.setColorFilter(data.get(position).getColor());
-            if (!Utils.isDarkTheme(holder.mMainCard.getContext())) {
+            if (!sUtils.isDarkTheme(holder.mMainCard.getContext())) {
                 holder.mMainCard.setCardBackgroundColor(Color.LTGRAY);
             }
         } catch (IndexOutOfBoundsException | NullPointerException ignored) {}

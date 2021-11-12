@@ -19,6 +19,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
+import in.sunilpaulmathew.sCommon.Utils.sUtils;
+
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
  */
@@ -275,12 +277,12 @@ public class PackageData {
                 BufferedReader rd = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
                 String jsonText = readAll(rd);
                 Common.setJSONObject(jsonText);
-                Utils.create(Common.getJSONObject().toString(), Common.getIndexFile(context));
+                sUtils.create(Common.getJSONObject().toString(), Common.getIndexFile(context));
                 Common.setRawData(getRawData());
             } catch (IOException ignored) {
             }
         } else {
-            Common.setJSONObject(Utils.read(Common.getIndexFile(context).getAbsolutePath()));
+            Common.setJSONObject(sUtils.read(Common.getIndexFile(context)));
             Common.setRawData(getRawData());
         }
     }

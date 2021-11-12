@@ -18,9 +18,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.adapters.SearchingAdapter;
-import in.sunilpaulmathew.izzyondroid.utils.AsyncTasks;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.RecyclerViewData;
+import in.sunilpaulmathew.sCommon.Utils.sExecutor;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -85,7 +85,7 @@ public class PackageSearchingFragment extends Fragment {
     }
 
     private static void loadUI(LinearLayoutCompat linearLayout, RecyclerView recyclerView) {
-        new AsyncTasks() {
+        new sExecutor() {
 
             @Override
             public void onPreExecute() {

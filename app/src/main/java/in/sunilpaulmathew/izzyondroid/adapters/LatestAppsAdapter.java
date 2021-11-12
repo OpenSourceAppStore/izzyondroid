@@ -18,9 +18,9 @@ import java.util.List;
 
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
-import in.sunilpaulmathew.izzyondroid.utils.Installer;
 import in.sunilpaulmathew.izzyondroid.utils.RecyclerViewItems;
-import in.sunilpaulmathew.izzyondroid.utils.Utils;
+import in.sunilpaulmathew.sCommon.Utils.sPackageUtils;
+import in.sunilpaulmathew.sCommon.Utils.sUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -45,10 +45,10 @@ public class LatestAppsAdapter extends RecyclerView.Adapter<LatestAppsAdapter.Vi
             holder.mName.setText(data.get(position).getTitle());
             holder.mSummary.setText(data.get(position).getSummary());
             Picasso.get().load(data.get(position).getImageUrl()).placeholder(R.drawable.ic_android).into(holder.mIcon);
-            if (!Utils.isDarkTheme(holder.mMainCard.getContext())) {
+            if (!sUtils.isDarkTheme(holder.mMainCard.getContext())) {
                 holder.mMainCard.setCardBackgroundColor(Color.LTGRAY);
             }
-            if (Utils.isPackageInstalled(data.get(position).getPackageName(), holder.mMenuIcon.getContext()) && Installer.getVersionCode(
+            if (sPackageUtils.isPackageInstalled(data.get(position).getPackageName(), holder.mMenuIcon.getContext()) && sPackageUtils.getVersionCode(
                     data.get(position).getPackageName(), holder.mMenuIcon.getContext()) < Integer.parseInt(data.get(position).getVersionCode())) {
                 holder.mMenuIcon.setVisibility(View.VISIBLE);
             }

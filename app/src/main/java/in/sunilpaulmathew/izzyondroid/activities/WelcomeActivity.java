@@ -12,10 +12,10 @@ import com.google.android.material.textview.MaterialTextView;
 
 import in.sunilpaulmathew.izzyondroid.MainActivity;
 import in.sunilpaulmathew.izzyondroid.R;
-import in.sunilpaulmathew.izzyondroid.utils.AsyncTasks;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.PackageData;
-import in.sunilpaulmathew.izzyondroid.utils.Utils;
+import in.sunilpaulmathew.sCommon.Utils.sExecutor;
+import in.sunilpaulmathew.sCommon.Utils.sUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 28, 2021
@@ -33,7 +33,7 @@ public class WelcomeActivity extends AppCompatActivity {
         MaterialTextView mMainText = findViewById(R.id.main_text);
         mProgress = findViewById(R.id.progress);
 
-        mStartCard.setOnClickListener(v -> new AsyncTasks() {
+        mStartCard.setOnClickListener(v -> new sExecutor() {
 
             @Override
             public void onPreExecute() {
@@ -50,12 +50,12 @@ public class WelcomeActivity extends AppCompatActivity {
             @Override
             public void onPostExecute() {
                 if (Common.getJSONObject() != null) {
-                    Utils.saveLong("ucTimeStamp", System.currentTimeMillis(), WelcomeActivity.this);
+                    sUtils.saveLong("ucTimeStamp", System.currentTimeMillis(), WelcomeActivity.this);
                     Intent intent = new Intent(WelcomeActivity.this, MainActivity.class);
                     startActivity(intent);
                     finish();
                 } else {
-                    Utils.snackBar(mStartCard, getString(R.string.initializing_failed));
+                    sUtils.snackBar(mStartCard, getString(R.string.initializing_failed)).show();
                     mMainText.setText(getString(R.string.welcome_message));
                     mStartCard.setVisibility(View.VISIBLE);
                     mProgress.setVisibility(View.GONE);

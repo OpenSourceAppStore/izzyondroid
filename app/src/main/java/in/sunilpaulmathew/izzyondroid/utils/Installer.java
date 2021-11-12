@@ -3,13 +3,8 @@ package in.sunilpaulmathew.izzyondroid.utils;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.PendingIntent;
-import android.content.Context;
 import android.content.Intent;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageInfo;
 import android.content.pm.PackageInstaller;
-import android.content.pm.PackageManager;
-import android.graphics.drawable.Drawable;
 import android.view.View;
 
 import androidx.appcompat.widget.LinearLayoutCompat;
@@ -23,11 +18,12 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.URL;
-import java.util.Objects;
 
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.activities.InstallerActivity;
 import in.sunilpaulmathew.izzyondroid.services.InstallerService;
+import in.sunilpaulmathew.sCommon.Utils.sExecutor;
+import in.sunilpaulmathew.sCommon.Utils.sUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -36,30 +32,6 @@ public class Installer {
 
     private static class InstallParams {
         PackageInstaller.SessionParams sessionParams;
-    }
-
-    private static ApplicationInfo getAppInfo(String packageName, Context context) {
-        try {
-            return context.getPackageManager().getApplicationInfo(packageName, PackageManager.GET_META_DATA);
-        } catch (Exception ignored) {
-        }
-        return null;
-    }
-
-    public static CharSequence getAppName(String path, Context context) {
-        if (getPackageInfo(path, context) != null) {
-            return getPackageInfo(path, context).applicationInfo.loadLabel(context.getPackageManager());
-        } else {
-            return null;
-        }
-    }
-
-    public static Drawable getAppIcon(String path, Context context) {
-        if (getPackageInfo(path, context) != null) {
-            return getPackageInfo(path, context).applicationInfo.loadIcon(context.getPackageManager());
-        } else {
-            return null;
-        }
     }
 
     private static int runInstallCreate(InstallParams installParams, Activity activity) {
@@ -84,20 +56,8 @@ public class Installer {
         return sessionId;
     }
 
-    public static int getVersionCode(String packageName, Context context) {
-        return context.getPackageManager().getPackageArchiveInfo(getSourceDir(packageName, context), 0).versionCode;
-    }
-
-    private static PackageInfo getPackageInfo(String path, Context context) {
-        return context.getPackageManager().getPackageArchiveInfo(path, 0);
-    }
-
     private static PackageInstaller getPackageInstaller(Activity activity) {
         return activity.getPackageManager().getPackageInstaller();
-    }
-
-    public static String getSourceDir(String packageName, Context context) {
-        return Objects.requireNonNull(getAppInfo(packageName, context)).sourceDir;
     }
 
     private static void doCommitSession(int sessionId, Activity activity) {
@@ -149,11 +109,11 @@ public class Installer {
     }
 
     public static void installAPK(File APK, Activity activity) {
-        new AsyncTasks() {
+        new sExecutor() {
 
             @Override
             public void onPreExecute() {
-                Utils.saveString("installationStatus", "waiting", activity);
+                sUtils.saveString("installationStatus", "waiting", activity);
                 Intent installIntent = new Intent(activity, InstallerActivity.class);
                 installIntent.putExtra(InstallerActivity.PATH_INTENT, APK.getAbsolutePath());
                 activity.startActivity(installIntent);
@@ -178,7 +138,7 @@ public class Installer {
 
     public static void installPackage(LinearLayoutCompat progress, LinearLayoutCompat buttons, MaterialTextView status,
                                       String url, File path, Activity activity) {
-        new AsyncTasks() {
+        new sExecutor() {
 
             @Override
             public void onPreExecute() {
@@ -212,7 +172,7 @@ public class Installer {
                 } else {
                     progress.setVisibility(View.GONE);
                     buttons.setVisibility(View.VISIBLE);
-                    Utils.snackBar(activity.findViewById(android.R.id.content), activity.getString(R.string.download_failed));
+                    sUtils.snackBar(activity.findViewById(android.R.id.content), activity.getString(R.string.download_failed)).show();
                 }
                 Common.isDownloading(false);
             }

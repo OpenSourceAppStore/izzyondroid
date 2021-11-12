@@ -38,6 +38,8 @@ import in.sunilpaulmathew.izzyondroid.utils.AppDetailsItems;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.Installer;
 import in.sunilpaulmathew.izzyondroid.utils.Utils;
+import in.sunilpaulmathew.sCommon.Utils.sPackageUtils;
+import in.sunilpaulmathew.sCommon.Utils.sUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -97,7 +99,7 @@ public class PackageViewFragment extends Fragment {
         Picasso.get().load(Common.getAppIconURL()).into(mAppImage);
         mAuthorName.setText(Common.getAuthorName());
 
-        if (!Utils.isDarkTheme(requireActivity())) {
+        if (!sUtils.isDarkTheme(requireActivity())) {
             mWhatsNewCard.setCardBackgroundColor(Color.LTGRAY);
             mScreenshotCard.setCardBackgroundColor(Color.LTGRAY);
             mDescriptionCard.setCardBackgroundColor(Color.LTGRAY);
@@ -114,10 +116,10 @@ public class PackageViewFragment extends Fragment {
             mWhatsNewCard.setVisibility(View.GONE);
         }
 
-        if (Utils.isPackageInstalled(Common.getPackageName(), requireActivity())) {
-            if (Installer.getVersionCode(Common.getPackageName(), requireActivity()) < Integer.parseInt(Common.getVersionCode())) {
+        if (sPackageUtils.isPackageInstalled(Common.getPackageName(), requireActivity())) {
+            if (sPackageUtils.getVersionCode(Common.getPackageName(), requireActivity()) < Integer.parseInt(Common.getVersionCode())) {
                 mButtonOneTxt.setText(R.string.update);
-                mButtonOneTxt.setTextColor(getResources().getColor(R.color.colorAccent));
+                mButtonOneTxt.setTextColor(sUtils.getColor(R.color.colorAccent, requireActivity()));
             } else {
                 mButtonOneTxt.setText(R.string.open);
                 mButtonOneTxt.setTextColor(Color.GREEN);
@@ -128,7 +130,7 @@ public class PackageViewFragment extends Fragment {
             mButtonTwo.setVisibility(View.VISIBLE);
 
             mButtonOne.setOnClickListener(v -> {
-                if (Installer.getVersionCode(Common.getPackageName(), requireActivity()) < Integer.parseInt(Common.getVersionCode())) {
+                if (sPackageUtils.getVersionCode(Common.getPackageName(), requireActivity()) < Integer.parseInt(Common.getVersionCode())) {
                     Installer.installPackage(mProgressLayout, mButtonsLayout, mDownloadStatus, "https://apt.izzysoft.de/fdroid/repo/" +
                             Common.getPackageName() + "_" + Common.getVersionCode() + ".apk", new File(requireActivity().getExternalCacheDir(),
                             "tmp.apk"), requireActivity());
@@ -229,7 +231,7 @@ public class PackageViewFragment extends Fragment {
                 if (mButtonsLayout.getVisibility() == View.VISIBLE) {
                     requireActivity().finish();
                 } else {
-                    Utils.snackBar(requireActivity().findViewById(android.R.id.content), getString(R.string.downloading_progress));
+                    sUtils.snackBar(requireActivity().findViewById(android.R.id.content), getString(R.string.downloading_progress));
                 }
             }
         });

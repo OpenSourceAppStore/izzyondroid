@@ -18,10 +18,10 @@ import in.sunilpaulmathew.izzyondroid.fragments.CategoryFragment;
 import in.sunilpaulmathew.izzyondroid.fragments.InstalledFragment;
 import in.sunilpaulmathew.izzyondroid.fragments.LatestFragment;
 import in.sunilpaulmathew.izzyondroid.fragments.SettingsFragment;
-import in.sunilpaulmathew.izzyondroid.utils.AsyncTasks;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.PackageData;
-import in.sunilpaulmathew.izzyondroid.utils.Utils;
+import in.sunilpaulmathew.sCommon.Utils.sExecutor;
+import in.sunilpaulmathew.sCommon.Utils.sUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -32,7 +32,7 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        Utils.initializeAppTheme(this);
+        sUtils.initializeAppTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
@@ -42,7 +42,7 @@ public class MainActivity extends AppCompatActivity {
 
         if (Common.getIndexFile(this).exists()) {
             if (Common.getRawRawDate() == null) {
-                new AsyncTasks() {
+                new sExecutor() {
 
                     @Override
                     public void onPreExecute() {
@@ -60,11 +60,11 @@ public class MainActivity extends AppCompatActivity {
                     @Override
                     public void onPostExecute() {
                         if (Common.isUpdateTime(MainActivity.this) && Common.getJSONObject() != null) {
-                            Utils.saveLong("ucTimeStamp", System.currentTimeMillis(), MainActivity.this);
+                            sUtils.saveLong("ucTimeStamp", System.currentTimeMillis(), MainActivity.this);
                         }
                         mProgressLayout.setVisibility(View.GONE);
                         mBottomNav.setVisibility(View.VISIBLE);
-                        mBottomNav.setOnNavigationItemSelectedListener(navListener);
+                        mBottomNav.setOnItemSelectedListener(navListener);
                         if (savedInstanceState == null) {
                             getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container,
                                     new LatestFragment()).commit();
@@ -72,7 +72,7 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }.execute();
             } else {
-                mBottomNav.setOnNavigationItemSelectedListener(navListener);
+                mBottomNav.setOnItemSelectedListener(navListener);
                 if (savedInstanceState == null) {
                     getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container,
                             new LatestFragment()).commit();
@@ -87,7 +87,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @SuppressLint("NonConstantResourceId")
-    private final BottomNavigationView.OnNavigationItemSelectedListener navListener
+    private final BottomNavigationView.OnItemSelectedListener navListener
             = menuItem -> {
         Fragment selectedFragment = null;
 
@@ -119,7 +119,7 @@ public class MainActivity extends AppCompatActivity {
             mExit = false;
             super.onBackPressed();
         } else {
-            Utils.snackBar(findViewById(android.R.id.content), getString(R.string.press_back));
+            sUtils.snackBar(findViewById(android.R.id.content), getString(R.string.press_back)).show();
             mExit = true;
             new Handler().postDelayed(() -> mExit = false, 2000);
         }
