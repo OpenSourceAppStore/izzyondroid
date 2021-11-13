@@ -19,6 +19,7 @@ import java.util.List;
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.RecyclerViewItems;
+import in.sunilpaulmathew.sCommon.Utils.sAPKUtils;
 import in.sunilpaulmathew.sCommon.Utils.sPackageUtils;
 import in.sunilpaulmathew.sCommon.Utils.sUtils;
 
@@ -48,8 +49,8 @@ public class LatestAppsAdapter extends RecyclerView.Adapter<LatestAppsAdapter.Vi
             if (!sUtils.isDarkTheme(holder.mMainCard.getContext())) {
                 holder.mMainCard.setCardBackgroundColor(Color.LTGRAY);
             }
-            if (sPackageUtils.isPackageInstalled(data.get(position).getPackageName(), holder.mMenuIcon.getContext()) && sPackageUtils.getVersionCode(
-                    data.get(position).getPackageName(), holder.mMenuIcon.getContext()) < Integer.parseInt(data.get(position).getVersionCode())) {
+            if (sPackageUtils.isPackageInstalled(data.get(position).getPackageName(), holder.mMenuIcon.getContext()) && sAPKUtils.getVersionCode(
+                    sPackageUtils.getSourceDir(data.get(position).getPackageName(), holder.mMenuIcon.getContext()), holder.mMenuIcon.getContext()) < Integer.parseInt(data.get(position).getVersionCode())) {
                 holder.mMenuIcon.setVisibility(View.VISIBLE);
             }
         } catch (IndexOutOfBoundsException | NullPointerException ignored) {}

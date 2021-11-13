@@ -38,6 +38,7 @@ import in.sunilpaulmathew.izzyondroid.utils.AppDetailsItems;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.Installer;
 import in.sunilpaulmathew.izzyondroid.utils.Utils;
+import in.sunilpaulmathew.sCommon.Utils.sAPKUtils;
 import in.sunilpaulmathew.sCommon.Utils.sPackageUtils;
 import in.sunilpaulmathew.sCommon.Utils.sUtils;
 
@@ -117,7 +118,7 @@ public class PackageViewFragment extends Fragment {
         }
 
         if (sPackageUtils.isPackageInstalled(Common.getPackageName(), requireActivity())) {
-            if (sPackageUtils.getVersionCode(Common.getPackageName(), requireActivity()) < Integer.parseInt(Common.getVersionCode())) {
+            if (sAPKUtils.getVersionCode(sPackageUtils.getSourceDir(Common.getPackageName(), requireActivity()), requireActivity()) < Integer.parseInt(Common.getVersionCode())) {
                 mButtonOneTxt.setText(R.string.update);
                 mButtonOneTxt.setTextColor(sUtils.getColor(R.color.colorAccent, requireActivity()));
             } else {
@@ -130,7 +131,7 @@ public class PackageViewFragment extends Fragment {
             mButtonTwo.setVisibility(View.VISIBLE);
 
             mButtonOne.setOnClickListener(v -> {
-                if (sPackageUtils.getVersionCode(Common.getPackageName(), requireActivity()) < Integer.parseInt(Common.getVersionCode())) {
+                if (sAPKUtils.getVersionCode(sPackageUtils.getSourceDir(Common.getPackageName(), requireActivity()), requireActivity()) < Integer.parseInt(Common.getVersionCode())) {
                     Installer.installPackage(mProgressLayout, mButtonsLayout, mDownloadStatus, "https://apt.izzysoft.de/fdroid/repo/" +
                             Common.getPackageName() + "_" + Common.getVersionCode() + ".apk", new File(requireActivity().getExternalCacheDir(),
                             "tmp.apk"), requireActivity());
