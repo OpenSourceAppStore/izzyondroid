@@ -2,8 +2,6 @@ package in.sunilpaulmathew.izzyondroid.utils;
 
 import android.content.Context;
 
-import androidx.appcompat.app.AppCompatDelegate;
-
 import com.google.android.material.textview.MaterialTextView;
 
 import in.sunilpaulmathew.izzyondroid.R;
@@ -14,18 +12,6 @@ import in.sunilpaulmathew.sCommon.Utils.sUtils;
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on November 11, 2021
  */
 public class AppSettings {
-
-    private static int getThemePosition(Context context) {
-        int position = sUtils.getInt("appTheme", 0, context);
-        switch (position) {
-            case 2:
-                return 2;
-            case 1:
-                return 1;
-            default:
-                return 0;
-        }
-    }
 
     private static int getUpdateIntervalPosition(Context context) {
         int interval = sUtils.getInt("updateInterval", 24, context);
@@ -45,29 +31,6 @@ public class AppSettings {
             }
         }
         return 0;
-    }
-
-    public static sSingleChoiceDialog setAppTheme(Context context) {
-        return new sSingleChoiceDialog(R.drawable.ic_theme, context.getString(R.string.app_theme), getAppThemeOptions(context),
-                getThemePosition(context), context) {
-            @Override
-            public void onItemSelected(int position) {
-                switch (position) {
-                    case 0:
-                        sUtils.saveInt("appTheme", 0, context);
-                        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
-                        break;
-                    case 1:
-                        sUtils.saveInt("appTheme", 1, context);
-                        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-                        break;
-                    case 2:
-                        sUtils.saveInt("appTheme", 2, context);
-                        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-                        break;
-                }
-            }
-        };
     }
 
     public static sSingleChoiceDialog setUpdateInterval(MaterialTextView summary, Context context) {
@@ -141,14 +104,6 @@ public class AppSettings {
                         break;
                 }
             }
-        };
-    }
-
-    private static String[] getAppThemeOptions(Context context) {
-        return new String[] {
-                context.getString(R.string.auto),
-                context.getString(R.string.dark),
-                context.getString(R.string.light)
         };
     }
 

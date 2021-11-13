@@ -20,6 +20,7 @@ import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.PackageData;
 import in.sunilpaulmathew.izzyondroid.utils.SettingsMenuItems;
 import in.sunilpaulmathew.sCommon.Utils.sExecutor;
+import in.sunilpaulmathew.sCommon.Utils.sThemeUtils;
 import in.sunilpaulmathew.sCommon.Utils.sUtils;
 
 /*
@@ -72,7 +73,7 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
         public void onClick(View view) {
             switch (getAdapterPosition()) {
                 case 0:
-                    AppSettings.setAppTheme(view.getContext()).show();
+                    sThemeUtils.setAppTheme(view.getContext());
                     break;
                 case 1:
                     AppSettings.setUpdateInterval(mSummary, view.getContext()).show();
