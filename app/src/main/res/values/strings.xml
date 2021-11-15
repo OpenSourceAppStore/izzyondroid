@@ -7,15 +7,12 @@
     <string name="apps_by_developer">Applications by %s</string>
     <string name="author_email">Author Email</string>
     <string name="author_web">Author Website</string>
-    <string name="auto">Auto</string>
     <string name="cancel">Cancel</string>
     <string name="categories">Categories</string>
     <string name="click_here">Click here</string>
     <string name="copyright">Copyright: © %s</string>
-    <string name="dark">Dark</string>
     <string name="donations">Donations</string>
     <string name="donations_Summary">Support the developer of this app</string>
-    <string name="dismiss">Dismiss</string>
     <string name="downloading">Downloading %s…</string>
     <string name="downloading_progress">Downloading in progress! Please wait.</string>
     <string name="download_failed">Failed to download APK file! Please check your network correction and try again.</string>
@@ -30,7 +27,6 @@
     <string name="installed">Installed</string>
     <string name="installing">Installing %s…</string>
     <string name="licence">Licence</string>
-    <string name="light">Light</string>
     <string name="loading">Loading…</string>
     <string name="package_name">Package Name</string>
     <string name="press_back">Press \'BACK\' again to exit!</string>

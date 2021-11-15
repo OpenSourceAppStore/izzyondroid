@@ -20,7 +20,7 @@ import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.adapters.SettingsAdapter;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.SettingsMenuItems;
-import in.sunilpaulmathew.izzyondroid.utils.Utils;
+import in.sunilpaulmathew.sCommon.Utils.sThemeUtils;
 import in.sunilpaulmathew.sCommon.Utils.sUtils;
 
 /*
@@ -46,7 +46,7 @@ public class SettingsFragment extends Fragment {
         mRecyclerView.setAdapter(mRecycleViewAdapter);
 
         mData.add(new SettingsMenuItems(sUtils.getDrawable(R.drawable.ic_theme, requireActivity()), getString(R.string.app_theme),
-                Utils.getAppTheme(requireActivity())));
+                sThemeUtils.getAppTheme(requireActivity())));
         mData.add(new SettingsMenuItems(sUtils.getDrawable(R.drawable.ic_update, requireActivity()), getString(R.string.update_check_interval),
                 getString(R.string.update_check_interval_summary, sUtils.getInt("updateInterval", 24, requireActivity()))));
         mData.add(new SettingsMenuItems(sUtils.getDrawable(R.drawable.ic_update, requireActivity()), getString(R.string.latest_timeframe),

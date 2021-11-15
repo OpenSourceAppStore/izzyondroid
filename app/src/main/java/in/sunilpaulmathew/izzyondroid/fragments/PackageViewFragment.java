@@ -5,7 +5,9 @@ import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.text.Html;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -37,7 +39,6 @@ import in.sunilpaulmathew.izzyondroid.adapters.ScreenshotsAdapter;
 import in.sunilpaulmathew.izzyondroid.utils.AppDetailsItems;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.Installer;
-import in.sunilpaulmathew.izzyondroid.utils.Utils;
 import in.sunilpaulmathew.sCommon.Utils.sAPKUtils;
 import in.sunilpaulmathew.sCommon.Utils.sPackageUtils;
 import in.sunilpaulmathew.sCommon.Utils.sUtils;
@@ -95,7 +96,7 @@ public class PackageViewFragment extends Fragment {
 
         mAppTitle.setText(Common.getAppName());
         try {
-            mAppDescription.setText(Common.getAppSummary().toUpperCase() + "\n\n" + Utils.fromHtml(Common.getAppDescription()));
+            mAppDescription.setText(Common.getAppSummary().toUpperCase() + "\n\n" + fromHtml(Common.getAppDescription()));
         } catch (NullPointerException ignored) {}
         Picasso.get().load(Common.getAppIconURL()).into(mAppImage);
         mAuthorName.setText(Common.getAuthorName());
@@ -257,6 +258,14 @@ public class PackageViewFragment extends Fragment {
             mDetails.add(new AppDetailsItems(getString(R.string.donations), getString(R.string.donations_Summary), Common.getDonationLink()));
         }
         return mDetails;
+    }
+
+    private static CharSequence fromHtml(String text) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            return Html.fromHtml(text, Html.FROM_HTML_MODE_LEGACY);
+        } else {
+            return Html.fromHtml(text);
+        }
     }
 
     @Override
