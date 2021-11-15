@@ -1,0 +1,5 @@
+* Improved app installations.
+* App now target Android 12 (SDK 31).
+* Fixed bugs on searching.
+* Improved settings page.
+* Miscellaneous changes.
