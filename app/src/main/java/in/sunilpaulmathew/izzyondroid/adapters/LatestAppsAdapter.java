@@ -52,6 +52,8 @@ public class LatestAppsAdapter extends RecyclerView.Adapter<LatestAppsAdapter.Vi
             if (sPackageUtils.isPackageInstalled(data.get(position).getPackageName(), holder.mMenuIcon.getContext()) && sAPKUtils.getVersionCode(
                     sPackageUtils.getSourceDir(data.get(position).getPackageName(), holder.mMenuIcon.getContext()), holder.mMenuIcon.getContext()) < Integer.parseInt(data.get(position).getVersionCode())) {
                 holder.mMenuIcon.setVisibility(View.VISIBLE);
+            } else {
+                holder.mMenuIcon.setVisibility(View.GONE);
             }
         } catch (IndexOutOfBoundsException | NullPointerException ignored) {}
     }
