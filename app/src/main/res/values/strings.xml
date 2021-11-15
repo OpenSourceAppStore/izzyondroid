@@ -4,7 +4,6 @@
     <string name="about_app">About this app</string>
     <string name="app_info">App Info</string>
     <string name="app_summary">An unofficial client for IzzyOnDroid F-Droid Repository! (More info: https://apt.izzysoft.de/fdroid/repo)</string>
-    <string name="app_theme">App Theme</string>
     <string name="apps_by_developer">Applications by %s</string>
     <string name="author_email">Author Email</string>
     <string name="author_web">Author Website</string>
@@ -28,14 +27,6 @@
     <string name="initializing">Initializing…</string>
     <string name="initializing_failed">Failed to initialize IzzyOnDroid repo!</string>
     <string name="install">Install</string>
-    <string name="installation_status_aborted">Installation was cancelled by user</string>
-    <string name="installation_status_bad_apks">Invalid APK files selected</string>
-    <string name="installation_status_blocked">Installation was blocked</string>
-    <string name="installation_status_conflict">Unable to install the app because it conflicts with an already installed app with same package name</string>
-    <string name="installation_status_failed">Installation Failed!</string>
-    <string name="installation_status_incompatible">App is incompatible with this device</string>
-    <string name="installation_status_storage">Not enough storage space to install the app</string>
-    <string name="installation_status_success">Installation Completed Successfully!</string>
     <string name="installed">Installed</string>
     <string name="installing">Installing %s…</string>
     <string name="licence">Licence</string>
