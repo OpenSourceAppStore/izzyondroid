@@ -8,10 +8,12 @@ import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.LinearLayoutCompat;
-import androidx.fragment.app.Fragment;
+import androidx.viewpager.widget.ViewPager;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.textview.MaterialTextView;
+
+import java.util.Objects;
 
 import in.sunilpaulmathew.izzyondroid.activities.WelcomeActivity;
 import in.sunilpaulmathew.izzyondroid.fragments.CategoryFragment;
@@ -20,6 +22,7 @@ import in.sunilpaulmathew.izzyondroid.fragments.LatestFragment;
 import in.sunilpaulmathew.izzyondroid.fragments.SettingsFragment;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.PackageData;
+import in.sunilpaulmathew.sCommon.Adapters.sPagerAdapter;
 import in.sunilpaulmathew.sCommon.Utils.sExecutor;
 import in.sunilpaulmathew.sCommon.Utils.sThemeUtils;
 import in.sunilpaulmathew.sCommon.Utils.sUtils;
@@ -31,6 +34,7 @@ public class MainActivity extends AppCompatActivity {
 
     private static boolean mExit;
 
+    @SuppressLint("NonConstantResourceId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         sThemeUtils.initializeAppTheme(this);
@@ -40,6 +44,7 @@ public class MainActivity extends AppCompatActivity {
         BottomNavigationView mBottomNav = findViewById(R.id.bottom_navigation);
         LinearLayoutCompat mProgressLayout = findViewById(R.id.progress_layout);
         MaterialTextView mProgressText = findViewById(R.id.progress_text);
+        ViewPager mViewPager = findViewById(R.id.view_pager);
 
         if (Common.getIndexFile(this).exists()) {
             if (Common.getRawRawDate() == null) {
@@ -65,54 +70,69 @@ public class MainActivity extends AppCompatActivity {
                         }
                         mProgressLayout.setVisibility(View.GONE);
                         mBottomNav.setVisibility(View.VISIBLE);
-                        mBottomNav.setOnItemSelectedListener(navListener);
+                        mViewPager.setAdapter(getAdapter());
                         if (savedInstanceState == null) {
-                            getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container,
-                                    new LatestFragment()).commit();
+                            mViewPager.setCurrentItem(0);
                         }
                     }
                 }.execute();
             } else {
-                mBottomNav.setOnItemSelectedListener(navListener);
+                mViewPager.setAdapter(getAdapter());
                 if (savedInstanceState == null) {
-                    getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container,
-                            new LatestFragment()).commit();
+                    mViewPager.setCurrentItem(0);
                 }
             }
+
+            mBottomNav.setOnItemSelectedListener(
+                    menuItem -> {
+                        switch (menuItem.getItemId()) {
+                            case R.id.nav_latest:
+                                mViewPager.setCurrentItem(0);
+                                break;
+                            case R.id.nav_categories:
+                                mViewPager.setCurrentItem(1);
+                                break;
+                            case R.id.nav_installed:
+                                mViewPager.setCurrentItem(2);
+                                break;
+                            case R.id.nav_settings:
+                                mViewPager.setCurrentItem(3);
+                                break;
+                        }
+                        Objects.requireNonNull(mViewPager.getAdapter()).notifyDataSetChanged();
+                        return false;
+                    }
+            );
         } else {
             Intent intent = new Intent(this, WelcomeActivity.class);
             startActivity(intent);
             finish();
         }
 
+        mViewPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
+            @Override
+            public void onPageScrolled(final int i, final float v, final int i2) {
+            }
+            @Override
+            public void onPageSelected(int position) {
+                Objects.requireNonNull(mViewPager.getAdapter()).notifyDataSetChanged();
+            }
+
+            @Override
+            public void onPageScrollStateChanged(final int i) {
+            }
+        });
+
     }
 
-    @SuppressLint("NonConstantResourceId")
-    private final BottomNavigationView.OnItemSelectedListener navListener
-            = menuItem -> {
-        Fragment selectedFragment = null;
-
-        switch (menuItem.getItemId()) {
-            case R.id.nav_latest:
-                selectedFragment = new LatestFragment();
-                break;
-            case R.id.nav_categories:
-                selectedFragment = new CategoryFragment();
-                break;
-            case R.id.nav_installed:
-                selectedFragment = new InstalledFragment();
-                break;
-            case R.id.nav_settings:
-                selectedFragment = new SettingsFragment();
-                break;
-        }
-
-        assert selectedFragment != null;
-        getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container,
-                selectedFragment).commit();
-
-        return true;
-    };
+    private sPagerAdapter getAdapter() {
+        sPagerAdapter mAdapter = new sPagerAdapter(getSupportFragmentManager());
+        mAdapter.AddFragment(new LatestFragment(), null);
+        mAdapter.AddFragment(new CategoryFragment(), null);
+        mAdapter.AddFragment(new InstalledFragment(), null);
+        mAdapter.AddFragment(new SettingsFragment(), null);
+        return mAdapter;
+    }
 
     @Override
     public void onBackPressed() {
