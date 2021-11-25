@@ -18,8 +18,8 @@ import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.utils.AppSettings;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.PackageData;
-import in.sunilpaulmathew.izzyondroid.utils.SettingsMenuItems;
 import in.sunilpaulmathew.sCommon.Utils.sExecutor;
+import in.sunilpaulmathew.sCommon.Utils.sSerializableItems;
 import in.sunilpaulmathew.sCommon.Utils.sThemeUtils;
 import in.sunilpaulmathew.sCommon.Utils.sUtils;
 
@@ -28,8 +28,8 @@ import in.sunilpaulmathew.sCommon.Utils.sUtils;
  */
 public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHolder> {
 
-    private static List<SettingsMenuItems> data;
-    public SettingsAdapter(List<SettingsMenuItems> data){
+    private static List<sSerializableItems> data;
+    public SettingsAdapter(List<sSerializableItems> data){
         SettingsAdapter.data = data;
     }
 
@@ -43,8 +43,8 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         try {
-            holder.mName.setText(data.get(position).getTitle());
-            holder.mSummary.setText(data.get(position).getDescription());
+            holder.mName.setText(data.get(position).getTextOne());
+            holder.mSummary.setText(data.get(position).getTextTwo());
             holder.mIcon.setImageDrawable(data.get(position).getIcon());
             holder.mIcon.setColorFilter(sUtils.getColor(R.color.colorAccent, holder.mIcon.getContext()));
         } catch (IndexOutOfBoundsException | NullPointerException ignored) {}

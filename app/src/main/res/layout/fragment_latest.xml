@@ -6,7 +6,7 @@
 
     <include layout="@layout/progress_layout" />
 
-    <include layout="@layout/recyclerview_layout" />
+    <include layout="@layout/layout_recyclerview" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab"

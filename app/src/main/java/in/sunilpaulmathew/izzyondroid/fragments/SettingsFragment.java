@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.adapters.SettingsAdapter;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
-import in.sunilpaulmathew.izzyondroid.utils.SettingsMenuItems;
+import in.sunilpaulmathew.sCommon.Utils.sSerializableItems;
 import in.sunilpaulmathew.sCommon.Utils.sThemeUtils;
 import in.sunilpaulmathew.sCommon.Utils.sUtils;
 
@@ -28,9 +28,6 @@ import in.sunilpaulmathew.sCommon.Utils.sUtils;
  */
 public class SettingsFragment extends Fragment {
 
-    private final ArrayList <SettingsMenuItems> mData = new ArrayList<>();
-
-    @SuppressLint("StringFormatMatches")
     @Nullable
     @Override
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -42,27 +39,32 @@ public class SettingsFragment extends Fragment {
 
         mRecyclerView.setLayoutManager(new LinearLayoutManager(requireActivity()));
         mRecyclerView.addItemDecoration(new DividerItemDecoration(requireActivity(), DividerItemDecoration.VERTICAL));
-        SettingsAdapter mRecycleViewAdapter = new SettingsAdapter(mData);
+        SettingsAdapter mRecycleViewAdapter = new SettingsAdapter(getData());
         mRecyclerView.setAdapter(mRecycleViewAdapter);
-
-        mData.add(new SettingsMenuItems(sUtils.getDrawable(R.drawable.ic_theme, requireActivity()), getString(R.string.app_theme),
-                sThemeUtils.getAppTheme(requireActivity())));
-        mData.add(new SettingsMenuItems(sUtils.getDrawable(R.drawable.ic_update, requireActivity()), getString(R.string.update_check_interval),
-                getString(R.string.update_check_interval_summary, sUtils.getInt("updateInterval", 24, requireActivity()))));
-        mData.add(new SettingsMenuItems(sUtils.getDrawable(R.drawable.ic_update, requireActivity()), getString(R.string.latest_timeframe),
-                getString(R.string.update_check_interval_summary, sUtils.getLong("latestTimeFrame", 240, requireActivity()))));
-        mData.add(new SettingsMenuItems(sUtils.getDrawable(R.drawable.ic_refresh, requireActivity()), getString(R.string.refresh_repo),
-                getString(R.string.refresh_repo_summary, Common.getAdjustedDate(sUtils.getLong("ucTimeStamp", 0, requireActivity())))));
-        mData.add(new SettingsMenuItems(sUtils.getDrawable(R.drawable.ic_gitlab, requireActivity()), getString(R.string.source_code),
-                getString(R.string.source_code_summary)));
-        mData.add(new SettingsMenuItems(sUtils.getDrawable(R.drawable.ic_donation, requireActivity()), getString(R.string.donations),
-                getString(R.string.donations_Summary)));
 
         mCopyright.setText(getString(R.string.copyright, "2021-2022, sunilpaulmathew"));
 
         mIzzy.setOnClickListener(v -> sUtils.launchUrl("https://apt.izzysoft.de/fdroid/repo", requireActivity()));
 
         return mRootView;
+    }
+
+    @SuppressLint("StringFormatMatches")
+    private ArrayList <sSerializableItems> getData() {
+        ArrayList <sSerializableItems> mData = new ArrayList<>();
+        mData.add(new sSerializableItems(sUtils.getDrawable(R.drawable.ic_theme, requireActivity()), getString(R.string.app_theme),
+                sThemeUtils.getAppTheme(requireActivity()), null));
+        mData.add(new sSerializableItems(sUtils.getDrawable(R.drawable.ic_update, requireActivity()), getString(R.string.update_check_interval),
+                getString(R.string.update_check_interval_summary, sUtils.getInt("updateInterval", 24, requireActivity())), null));
+        mData.add(new sSerializableItems(sUtils.getDrawable(R.drawable.ic_update, requireActivity()), getString(R.string.latest_timeframe),
+                getString(R.string.update_check_interval_summary, sUtils.getLong("latestTimeFrame", 240, requireActivity())), null));
+        mData.add(new sSerializableItems(sUtils.getDrawable(R.drawable.ic_refresh, requireActivity()), getString(R.string.refresh_repo),
+                getString(R.string.refresh_repo_summary, Common.getAdjustedDate(sUtils.getLong("ucTimeStamp", 0, requireActivity()))), null));
+        mData.add(new sSerializableItems(sUtils.getDrawable(R.drawable.ic_gitlab, requireActivity()), getString(R.string.source_code),
+                getString(R.string.source_code_summary), null));
+        mData.add(new sSerializableItems(sUtils.getDrawable(R.drawable.ic_donation, requireActivity()), getString(R.string.donations),
+                getString(R.string.donations_Summary), null));
+        return mData;
     }
 
 }

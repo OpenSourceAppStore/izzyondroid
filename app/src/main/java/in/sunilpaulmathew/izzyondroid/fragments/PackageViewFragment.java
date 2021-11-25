@@ -36,11 +36,11 @@ import in.sunilpaulmathew.izzyondroid.activities.DeveloperActivity;
 import in.sunilpaulmathew.izzyondroid.activities.PackageSearchingActivity;
 import in.sunilpaulmathew.izzyondroid.adapters.DetailsAdapter;
 import in.sunilpaulmathew.izzyondroid.adapters.ScreenshotsAdapter;
-import in.sunilpaulmathew.izzyondroid.utils.AppDetailsItems;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.Installer;
 import in.sunilpaulmathew.sCommon.Utils.sAPKUtils;
 import in.sunilpaulmathew.sCommon.Utils.sPackageUtils;
+import in.sunilpaulmathew.sCommon.Utils.sSerializableItems;
 import in.sunilpaulmathew.sCommon.Utils.sUtils;
 
 /*
@@ -241,21 +241,21 @@ public class PackageViewFragment extends Fragment {
         return mRootView;
     }
 
-    public List<AppDetailsItems> getDetails() {
-        List<AppDetailsItems> mDetails = new ArrayList<>();
-        mDetails.add(new AppDetailsItems(getString(R.string.package_name), Common.getPackageName(), null));
+    public List<sSerializableItems> getDetails() {
+        List<sSerializableItems> mDetails = new ArrayList<>();
+        mDetails.add(new sSerializableItems(null, getString(R.string.package_name), Common.getPackageName(), null));
         if (Common.getAuthorWeb() != null) {
-            mDetails.add(new AppDetailsItems(getString(R.string.author_web), Common.getAuthorWeb(), Common.getAuthorWeb()));
+            mDetails.add(new sSerializableItems(null, getString(R.string.author_web), Common.getAuthorWeb(), Common.getAuthorWeb()));
         }
         if (Common.getAuthorEmail() != null) {
-            mDetails.add(new AppDetailsItems(getString(R.string.author_email), Common.getAuthorEmail(), "mailto:" + Common.getAuthorEmail()));
+            mDetails.add(new sSerializableItems(null, getString(R.string.author_email), Common.getAuthorEmail(), "mailto:" + Common.getAuthorEmail()));
         }
-        mDetails.add(new AppDetailsItems(getString(R.string.source_code), Common.getAppSource(requireActivity()), Common.getAppSourceUrl()));
-        mDetails.add(new AppDetailsItems(getString(R.string.released), Common.getAddedTime(), null));
-        mDetails.add(new AppDetailsItems(getString(R.string.updated), Common.getLastUpdated(), null));
-        mDetails.add(new AppDetailsItems(getString(R.string.licence), Common.getLicence(), null));
+        mDetails.add(new sSerializableItems(null, getString(R.string.source_code), Common.getAppSource(requireActivity()), Common.getAppSourceUrl()));
+        mDetails.add(new sSerializableItems(null, getString(R.string.released), Common.getAddedTime(), null));
+        mDetails.add(new sSerializableItems(null, getString(R.string.updated), Common.getLastUpdated(), null));
+        mDetails.add(new sSerializableItems(null, getString(R.string.licence), Common.getLicence(), null));
         if (Common.getDonationLink() != null) {
-            mDetails.add(new AppDetailsItems(getString(R.string.donations), getString(R.string.donations_Summary), Common.getDonationLink()));
+            mDetails.add(new sSerializableItems(null, getString(R.string.donations), getString(R.string.donations_Summary), Common.getDonationLink()));
         }
         return mDetails;
     }

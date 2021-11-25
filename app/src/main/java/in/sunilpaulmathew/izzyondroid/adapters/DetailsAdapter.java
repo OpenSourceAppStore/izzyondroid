@@ -13,8 +13,8 @@ import com.google.android.material.textview.MaterialTextView;
 import java.util.List;
 
 import in.sunilpaulmathew.izzyondroid.R;
-import in.sunilpaulmathew.izzyondroid.utils.AppDetailsItems;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
+import in.sunilpaulmathew.sCommon.Utils.sSerializableItems;
 import in.sunilpaulmathew.sCommon.Utils.sUtils;
 
 /*
@@ -22,8 +22,8 @@ import in.sunilpaulmathew.sCommon.Utils.sUtils;
  */
 public class DetailsAdapter extends RecyclerView.Adapter<DetailsAdapter.ViewHolder> {
 
-    private static List<AppDetailsItems> data;
-    public DetailsAdapter(List<AppDetailsItems> data){
+    private static List<sSerializableItems> data;
+    public DetailsAdapter(List<sSerializableItems> data){
         DetailsAdapter.data = data;
     }
 
@@ -37,8 +37,8 @@ public class DetailsAdapter extends RecyclerView.Adapter<DetailsAdapter.ViewHold
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         try {
-            holder.mTitle.setText(data.get(position).getTitle());
-            holder.mSummary.setText(data.get(position).getSummary());
+            holder.mTitle.setText(data.get(position).getTextOne());
+            holder.mSummary.setText(data.get(position).getTextTwo());
         } catch (IndexOutOfBoundsException | NullPointerException ignored) {}
     }
 
@@ -60,8 +60,8 @@ public class DetailsAdapter extends RecyclerView.Adapter<DetailsAdapter.ViewHold
         @Override
         public void onClick(View view) {
             if (Common.isDownloading()) return;
-            if (data.get(getAdapterPosition()).getURL() != null) {
-                sUtils.launchUrl(data.get(getAdapterPosition()).getURL(), (Activity) view.getContext());
+            if (data.get(getAdapterPosition()).getTextThree() != null) {
+                sUtils.launchUrl(data.get(getAdapterPosition()).getTextThree(), (Activity) view.getContext());
             }
         }
     }
