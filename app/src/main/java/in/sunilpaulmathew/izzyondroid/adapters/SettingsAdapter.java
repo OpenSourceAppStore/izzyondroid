@@ -21,6 +21,7 @@ import in.sunilpaulmathew.izzyondroid.utils.PackageData;
 import in.sunilpaulmathew.sCommon.Utils.sExecutor;
 import in.sunilpaulmathew.sCommon.Utils.sSerializableItems;
 import in.sunilpaulmathew.sCommon.Utils.sThemeUtils;
+import in.sunilpaulmathew.sCommon.Utils.sTranslatorUtils;
 import in.sunilpaulmathew.sCommon.Utils.sUtils;
 
 /*
@@ -71,6 +72,10 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
 
         @Override
         public void onClick(View view) {
+            if (data.get(getAdapterPosition()).getTextThree() != null) {
+                sUtils.launchUrl(data.get(getAdapterPosition()).getTextThree(), (Activity) view.getContext());
+                return;
+            }
             switch (getAdapterPosition()) {
                 case 0:
                     sThemeUtils.setAppTheme(view.getContext());
@@ -107,11 +112,9 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
                         }
                     }.execute();
                     break;
-                case 4:
-                    sUtils.launchUrl("https://gitlab.com/sunilpaulmathew/izzyondroid", (Activity) view.getContext());
-                    break;
                 case 5:
-                    sUtils.launchUrl("https://www.paypal.me/menacherry", (Activity) view.getContext());
+                    new sTranslatorUtils(view.getContext().getString(R.string.app_name), "https://gitlab.com/sunilpaulmathew/izzyondroid/-/blob/master/app/src/main/res/values/strings.xml",
+                            (Activity) view.getContext()).show();
                     break;
             }
         }

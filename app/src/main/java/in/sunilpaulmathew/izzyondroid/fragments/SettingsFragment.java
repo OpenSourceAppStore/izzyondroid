@@ -61,9 +61,11 @@ public class SettingsFragment extends Fragment {
         mData.add(new sSerializableItems(sUtils.getDrawable(R.drawable.ic_refresh, requireActivity()), getString(R.string.refresh_repo),
                 getString(R.string.refresh_repo_summary, Common.getAdjustedDate(sUtils.getLong("ucTimeStamp", 0, requireActivity()))), null));
         mData.add(new sSerializableItems(sUtils.getDrawable(R.drawable.ic_gitlab, requireActivity()), getString(R.string.source_code),
-                getString(R.string.source_code_summary), null));
+                getString(R.string.source_code_summary), "https://gitlab.com/sunilpaulmathew/izzyondroid"));
+        mData.add(new sSerializableItems(sUtils.getDrawable(R.drawable.ic_translate, requireActivity()), getString(R.string.translations),
+                getString(R.string.translations), null));
         mData.add(new sSerializableItems(sUtils.getDrawable(R.drawable.ic_donation, requireActivity()), getString(R.string.donations),
-                getString(R.string.donations_Summary), null));
+                getString(R.string.donations_Summary), "https://www.paypal.me/menacherry"));
         return mData;
     }
 
