@@ -16,6 +16,7 @@ import com.google.android.material.textview.MaterialTextView;
 
 import java.util.ArrayList;
 
+import in.sunilpaulmathew.izzyondroid.BuildConfig;
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.adapters.SettingsAdapter;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
@@ -34,6 +35,7 @@ public class SettingsFragment extends Fragment {
         View mRootView = inflater.inflate(R.layout.fragment_settings, container, false);
 
         MaterialTextView mCopyright = mRootView.findViewById(R.id.copyright);
+        MaterialTextView mVersion = mRootView.findViewById(R.id.version);
         MaterialTextView mIzzy = mRootView.findViewById(R.id.izzy_credit);
         RecyclerView mRecyclerView = mRootView.findViewById(R.id.recycler_view);
 
@@ -43,6 +45,7 @@ public class SettingsFragment extends Fragment {
         mRecyclerView.setAdapter(mRecycleViewAdapter);
 
         mCopyright.setText(getString(R.string.copyright, "2021-2022, sunilpaulmathew"));
+        mVersion.setText(getString(R.string.version, BuildConfig.VERSION_NAME));
 
         mIzzy.setOnClickListener(v -> sUtils.launchUrl("https://apt.izzysoft.de/fdroid/repo", requireActivity()));
 
