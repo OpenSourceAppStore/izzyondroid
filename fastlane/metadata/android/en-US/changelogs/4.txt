@@ -1,0 +1,4 @@
+* Swipe change pages on main UI.
+* Improved layouts.
+* Added translation request.
+* Miscellaneous changes.
