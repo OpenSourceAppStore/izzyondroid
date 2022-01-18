@@ -23,6 +23,7 @@ import in.sunilpaulmathew.izzyondroid.fragments.SettingsFragment;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.PackageData;
 import in.sunilpaulmathew.sCommon.Adapters.sPagerAdapter;
+import in.sunilpaulmathew.sCommon.Utils.sCrashReporterUtils;
 import in.sunilpaulmathew.sCommon.Utils.sExecutor;
 import in.sunilpaulmathew.sCommon.Utils.sThemeUtils;
 import in.sunilpaulmathew.sCommon.Utils.sUtils;
@@ -40,6 +41,8 @@ public class MainActivity extends AppCompatActivity {
         sThemeUtils.initializeAppTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        new sCrashReporterUtils(sUtils.getColor(R.color.colorAccent, this), 20, this).initialize();
 
         BottomNavigationView mBottomNav = findViewById(R.id.bottom_navigation);
         LinearLayoutCompat mProgressLayout = findViewById(R.id.progress_layout);
