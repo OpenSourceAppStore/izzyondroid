@@ -1,0 +1,4 @@
+* Fixed installer crashing on Android 12 (S).
+* Introduced crash reporting.
+* Updated build tools and dependencies.
+* Miscellaneous changes.
