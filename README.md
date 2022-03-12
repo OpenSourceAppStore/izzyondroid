@@ -7,6 +7,9 @@
 ### An unofficial client for [IzzyOnDroid](https://apt.izzysoft.de/fdroid/repo) F-Droid Repository!
 
 ## Download
+[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
+alt="Get it on F-Droid"
+height="80">](https://f-droid.org/packages/in.sunilpaulmathew.izzyondroid)
 [<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png"
 alt=""
 height="80">](https://apt.izzysoft.de/fdroid/index/apk/in.sunilpaulmathew.izzyondroid)
