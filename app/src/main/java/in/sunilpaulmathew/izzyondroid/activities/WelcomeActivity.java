@@ -12,6 +12,7 @@ import com.google.android.material.textview.MaterialTextView;
 
 import in.sunilpaulmathew.izzyondroid.MainActivity;
 import in.sunilpaulmathew.izzyondroid.R;
+import in.sunilpaulmathew.izzyondroid.utils.AppSettings;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.PackageData;
 import in.sunilpaulmathew.sCommon.Utils.sExecutor;
@@ -51,6 +52,7 @@ public class WelcomeActivity extends AppCompatActivity {
             public void onPostExecute() {
                 if (Common.getJSONObject() != null) {
                     sUtils.saveLong("ucTimeStamp", System.currentTimeMillis(), WelcomeActivity.this);
+                    AppSettings.configureUpdateCheck(WelcomeActivity.this);
                     Intent intent = new Intent(WelcomeActivity.this, MainActivity.class);
                     startActivity(intent);
                     finish();

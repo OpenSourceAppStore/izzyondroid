@@ -43,6 +43,8 @@
     <string name="start">Start</string>
     <string name="uninstall">Uninstall</string>
     <string name="update">Update</string>
+    <string name="update_available">Update(s) Available</string>
+    <string name="update_available_message">Updates are available for the following apps\n\n%s\nTap here to open \"Installed\" apps page.</string>
     <string name="updated">Updated</string>
     <string name="update_check_interval">Update Interval</string>
     <string name="update_check_interval_summary">%s hour</string>

@@ -104,6 +104,7 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
                         public void onPostExecute() {
                             if (Common.getJSONObject() != null) {
                                 sUtils.saveLong("ucTimeStamp", System.currentTimeMillis(), view.getContext());
+                                AppSettings.configureUpdateCheck(view.getContext());
                                 mSummary.setText(view.getContext().getString(R.string.refresh_repo_summary, Common.getAdjustedDate(sUtils.getLong("ucTimeStamp", 0, view.getContext()))));
                                 mProgress.setVisibility(View.GONE);
                                 mName.setVisibility(View.VISIBLE);

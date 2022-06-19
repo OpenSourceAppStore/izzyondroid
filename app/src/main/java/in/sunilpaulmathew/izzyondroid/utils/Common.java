@@ -28,6 +28,7 @@ public class Common {
     private static int mScreenshotPosition, mTabPosition;
     private static List<RecyclerViewItems> mRawDate = null;
     private static long mAdded, mLastUpdated;
+    private static final String mUPDATE_STATUS = "unavailable";
     private static String mAppName, mAppDescription, mAppIconURL, mAppSource, mAppSummary, mAuthorName,
             mAuthorEmail, mAuthorWeb, mChangeLogs, mDonations, mLicence, mPackageName, mSearchText, mVersionCode;
 
@@ -168,6 +169,10 @@ public class Common {
 
     public static String getSearchText() {
         return mSearchText;
+    }
+
+    public static String getUpdateStatus() {
+        return mUPDATE_STATUS;
     }
 
     public static String getVersionCode() {

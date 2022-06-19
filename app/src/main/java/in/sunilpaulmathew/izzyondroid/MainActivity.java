@@ -20,6 +20,7 @@ import in.sunilpaulmathew.izzyondroid.fragments.CategoryFragment;
 import in.sunilpaulmathew.izzyondroid.fragments.InstalledFragment;
 import in.sunilpaulmathew.izzyondroid.fragments.LatestFragment;
 import in.sunilpaulmathew.izzyondroid.fragments.SettingsFragment;
+import in.sunilpaulmathew.izzyondroid.utils.AppSettings;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.PackageData;
 import in.sunilpaulmathew.sCommon.Adapters.sPagerAdapter;
@@ -70,6 +71,7 @@ public class MainActivity extends AppCompatActivity {
                     public void onPostExecute() {
                         if (Common.isUpdateTime(MainActivity.this) && Common.getJSONObject() != null) {
                             sUtils.saveLong("ucTimeStamp", System.currentTimeMillis(), MainActivity.this);
+                            AppSettings.configureUpdateCheck(MainActivity.this);
                         }
                         mProgressLayout.setVisibility(View.GONE);
                         mBottomNav.setVisibility(View.VISIBLE);
@@ -81,7 +83,10 @@ public class MainActivity extends AppCompatActivity {
                 }.execute();
             } else {
                 mViewPager.setAdapter(getAdapter());
-                if (savedInstanceState == null) {
+                String mUpdateStatus = getIntent().getStringExtra(Common.getUpdateStatus());
+                if (mUpdateStatus != null && mUpdateStatus.equals("UPDATE_AVAILABLE")) {
+                    mViewPager.setCurrentItem(2);
+                } else if (savedInstanceState == null) {
                     mViewPager.setCurrentItem(0);
                 }
             }

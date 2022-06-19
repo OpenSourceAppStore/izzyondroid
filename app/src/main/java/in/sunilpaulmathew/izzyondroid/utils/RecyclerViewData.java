@@ -72,10 +72,10 @@ public class RecyclerViewData {
         return mData;
     }
 
-    public static List<RecyclerViewItems> getInstalled(Activity activity) {
+    public static List<RecyclerViewItems> getInstalled(Context context) {
         List<RecyclerViewItems> mData = new ArrayList<>();
         for (RecyclerViewItems item : Common.getRawRawDate()) {
-            if (sPackageUtils.isPackageInstalled(item.getPackageName(), activity)) {
+            if (sPackageUtils.isPackageInstalled(item.getPackageName(), context)) {
                 mData.add(item);
             }
         }
