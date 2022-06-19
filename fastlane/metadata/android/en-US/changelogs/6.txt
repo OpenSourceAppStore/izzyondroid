@@ -1,0 +1,3 @@
+* Introduced update notification.
+* Updated build tools and dependencies.
+* Miscellaneous changes.

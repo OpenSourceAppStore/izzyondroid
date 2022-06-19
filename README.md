@@ -2,7 +2,7 @@
 
 <p style="text-align: center"><img src="https://gitlab.com/sunilpaulmathew/izzyondroid/-/raw/master/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="" width="250" height="450" /> <img src="https://gitlab.com/sunilpaulmathew/izzyondroid/-/raw/master/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" alt="" width="250" height="450" /> <img src="https://gitlab.com/sunilpaulmathew/izzyondroid/-/raw/master/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png" alt="" width="250" height="450" /></p>
 
-[![](https://img.shields.io/badge/IzzyOnDroid-v0.5-green)](https://apt.izzysoft.de/fdroid/index/apk/in.sunilpaulmathew.izzyondroid)
+[![](https://img.shields.io/badge/IzzyOnDroid-v0.6-green)](https://apt.izzysoft.de/fdroid/index/apk/in.sunilpaulmathew.izzyondroid)
 
 ### An unofficial client for [IzzyOnDroid](https://apt.izzysoft.de/fdroid/repo) F-Droid Repository!
 
@@ -18,6 +18,7 @@ height="80">](https://apt.izzysoft.de/fdroid/index/apk/in.sunilpaulmathew.izzyon
 * An elegantly designed user interface.
 * Option to categorise applications.
 * Includes an in-built APK installer.
+* Update notifications with configurable time intervals.
 * An auto-dark/light theme.
 * A lot more.
 
