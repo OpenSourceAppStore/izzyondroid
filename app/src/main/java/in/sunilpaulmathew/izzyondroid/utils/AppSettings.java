@@ -163,6 +163,7 @@ public class AppSettings {
         Intent mIntent = new Intent(context, UpdateReceiver.class);
         @SuppressLint("UnspecifiedImmutableFlag")
         PendingIntent mPendingIntent = PendingIntent.getBroadcast(context, 0, mIntent, PendingIntent.FLAG_IMMUTABLE);
+        sUtils.saveLong("ucTimeStamp", System.currentTimeMillis(), context);
         mAlarmManager.setExact(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + Common.getInterval(context) + 60000, mPendingIntent);
     }
 

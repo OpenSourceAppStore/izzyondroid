@@ -198,6 +198,7 @@ public class PackageData {
                 Common.setRawData(getRawData());
             } catch (IOException ignored) {
             }
+            AppSettings.configureUpdateCheck(context);
         } else {
             Common.setJSONObject(sUtils.read(Common.getIndexFile(context)));
             Common.setRawData(getRawData());

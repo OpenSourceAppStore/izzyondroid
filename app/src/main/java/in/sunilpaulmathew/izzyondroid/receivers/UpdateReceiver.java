@@ -19,7 +19,6 @@ import in.sunilpaulmathew.izzyondroid.utils.AppSettings;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.PackageData;
 import in.sunilpaulmathew.sCommon.Utils.sExecutor;
-import in.sunilpaulmathew.sCommon.Utils.sUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on June 18, 2022
@@ -39,10 +38,6 @@ public class UpdateReceiver extends BroadcastReceiver {
             @Override
             public void doInBackground() {
                 PackageData.acquireRepoData(context);
-                if (Common.isUpdateTime(context) && Common.getJSONObject() != null) {
-                    sUtils.saveLong("ucTimeStamp", System.currentTimeMillis(), context);
-                    AppSettings.configureUpdateCheck(context);
-                }
             }
 
             @Override
