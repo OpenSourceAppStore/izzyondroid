@@ -20,6 +20,7 @@ import in.sunilpaulmathew.izzyondroid.fragments.CategoryFragment;
 import in.sunilpaulmathew.izzyondroid.fragments.InstalledFragment;
 import in.sunilpaulmathew.izzyondroid.fragments.LatestFragment;
 import in.sunilpaulmathew.izzyondroid.fragments.SettingsFragment;
+import in.sunilpaulmathew.izzyondroid.utils.AppSettings;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.PackageData;
 import in.sunilpaulmathew.sCommon.Adapters.sPagerAdapter;
@@ -63,7 +64,7 @@ public class MainActivity extends AppCompatActivity {
 
                     @Override
                     public void doInBackground() {
-                        PackageData.acquireRepoData(MainActivity.this);
+                        PackageData.acquireRepoData(false, MainActivity.this);
                     }
 
                     @Override
@@ -74,6 +75,7 @@ public class MainActivity extends AppCompatActivity {
                         if (savedInstanceState == null) {
                             mViewPager.setCurrentItem(0);
                         }
+                        AppSettings.showUpdateNotification(MainActivity.this);
                     }
                 }.execute();
             } else {

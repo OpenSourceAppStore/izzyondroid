@@ -188,8 +188,8 @@ public class PackageData {
         return sb.toString();
     }
 
-    public static void acquireRepoData(Context context) {
-        if (Common.isUpdateTime(context)) {
+    public static void acquireRepoData(boolean manualUpdate, Context context) {
+        if (manualUpdate || Common.isUpdateTime(context)) {
             try (InputStream is = new URL("https://gitlab.com/IzzyOnDroid/iodrepo_binary_transparency_log/-/raw/master/repo/index-v1.json?inline=false").openStream()) {
                 BufferedReader rd = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
                 String jsonText = readAll(rd);

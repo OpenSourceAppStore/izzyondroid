@@ -44,7 +44,7 @@ public class WelcomeActivity extends AppCompatActivity {
 
             @Override
             public void doInBackground() {
-                PackageData.acquireRepoData(WelcomeActivity.this);
+                PackageData.acquireRepoData(true, WelcomeActivity.this);
             }
 
             @Override

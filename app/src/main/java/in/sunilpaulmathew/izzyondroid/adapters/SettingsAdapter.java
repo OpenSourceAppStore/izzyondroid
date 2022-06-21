@@ -97,7 +97,7 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
 
                         @Override
                         public void doInBackground() {
-                            PackageData.acquireRepoData(view.getContext());
+                            PackageData.acquireRepoData(true, view.getContext());
                         }
 
                         @Override
@@ -107,6 +107,7 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
                                 mProgress.setVisibility(View.GONE);
                                 mName.setVisibility(View.VISIBLE);
                                 mSummary.setVisibility(View.VISIBLE);
+                                AppSettings.showUpdateNotification(view.getContext());
                             }
                         }
                     }.execute();

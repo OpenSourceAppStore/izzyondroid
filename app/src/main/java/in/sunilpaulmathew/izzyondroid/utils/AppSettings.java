@@ -2,15 +2,24 @@ package in.sunilpaulmathew.izzyondroid.utils;
 
 import android.annotation.SuppressLint;
 import android.app.AlarmManager;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.media.RingtoneManager;
+import android.net.Uri;
+import android.os.Build;
+
+import androidx.core.app.NotificationCompat;
 
 import com.google.android.material.textview.MaterialTextView;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import in.sunilpaulmathew.izzyondroid.MainActivity;
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.receivers.UpdateReceiver;
 import in.sunilpaulmathew.sCommon.Utils.sAPKUtils;
@@ -22,17 +31,6 @@ import in.sunilpaulmathew.sCommon.Utils.sUtils;
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on November 11, 2021
  */
 public class AppSettings {
-
-    public static List<String> isUpdateAvailable(Context context) {
-        List<String> mAppsList = new ArrayList<>();
-        for (RecyclerViewItems item : RecyclerViewData.getInstalled(context)) {
-            if (Integer.parseInt(item.getVersionCode()) > sAPKUtils.getVersionCode(
-                    sPackageUtils.getSourceDir(item.getPackageName(), context), context)) {
-                mAppsList.add(item.getTitle());
-            }
-        }
-        return mAppsList;
-    }
 
     private static int getUpdateIntervalPosition(Context context) {
         int interval = sUtils.getInt("updateInterval", 24, context);
@@ -165,6 +163,50 @@ public class AppSettings {
         PendingIntent mPendingIntent = PendingIntent.getBroadcast(context, 0, mIntent, PendingIntent.FLAG_IMMUTABLE);
         sUtils.saveLong("ucTimeStamp", System.currentTimeMillis(), context);
         mAlarmManager.setExact(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + Common.getInterval(context) + 60000, mPendingIntent);
+    }
+
+    public static void showUpdateNotification(Context context) {
+        List<String> mAppsList = new ArrayList<>();
+        for (RecyclerViewItems item : RecyclerViewData.getInstalled(context)) {
+            if (Integer.parseInt(item.getVersionCode()) > sAPKUtils.getVersionCode(
+                    sPackageUtils.getSourceDir(item.getPackageName(), context), context)) {
+                mAppsList.add(item.getTitle());
+            }
+        }
+        if (mAppsList.size() > 0) {
+            StringBuilder sb = new StringBuilder();
+            for (String apps : mAppsList) {
+                sb.append("- ").append(apps).append("\n");
+            }
+            Uri mAlarmSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
+            Intent mIntent = new Intent(context, MainActivity.class);
+            mIntent.putExtra(Common.getUpdateStatus(), "UPDATE_AVAILABLE");
+            mIntent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            PendingIntent mPendingIntent = PendingIntent.getActivity(context, 0, mIntent, PendingIntent.FLAG_IMMUTABLE);
+            NotificationChannel mNotificationChannel = null;
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                mNotificationChannel = new NotificationChannel("channel", context.getString(R.string.app_name), NotificationManager.IMPORTANCE_HIGH);
+            }
+            NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(context, "channel");
+            Notification mNotification = mBuilder.setContentTitle(context.getString(R.string.update_available))
+                    .setContentText(context.getString(R.string.update_available_message, sb))
+                    .setPriority(Notification.PRIORITY_HIGH)
+                    .setSmallIcon(R.drawable.ic_update)
+                    .setStyle(new NotificationCompat.BigTextStyle())
+                    .setContentIntent(mPendingIntent)
+                    .setOnlyAlertOnce(true)
+                    .setSound(mAlarmSound)
+                    .setAutoCancel(true)
+                    .build();
+
+            NotificationManager notificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                notificationManager.createNotificationChannel(mNotificationChannel);
+            }
+            try {
+                notificationManager.notify(0, mNotification);
+            } catch (NullPointerException ignored) {}
+        }
     }
 
 }
