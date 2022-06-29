@@ -18,6 +18,7 @@
     <string name="download_failed">Failed to download APK file! Please check your network correction and try again.</string>
     <string name="github">GitHub</string>
     <string name="gitlab">GitLab</string>
+    <string name="ignore_updates">Ignore updates</string>
     <string name="latest">Latest</string>
     <string name="latest_timeframe">Time Frame (Latest)</string>
     <string name="open">Open</string>

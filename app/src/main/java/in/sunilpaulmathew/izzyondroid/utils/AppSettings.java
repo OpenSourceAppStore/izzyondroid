@@ -16,6 +16,7 @@ import androidx.core.app.NotificationCompat;
 
 import com.google.android.material.textview.MaterialTextView;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -168,7 +169,8 @@ public class AppSettings {
     public static void showUpdateNotification(Context context) {
         List<String> mAppsList = new ArrayList<>();
         for (RecyclerViewItems item : RecyclerViewData.getInstalled(context)) {
-            if (Integer.parseInt(item.getVersionCode()) > sAPKUtils.getVersionCode(
+            if (!sUtils.exist(new File(context.getExternalFilesDir("ignoreList"), item.getPackageName())) &&
+                    Integer.parseInt(item.getVersionCode()) > sAPKUtils.getVersionCode(
                     sPackageUtils.getSourceDir(item.getPackageName(), context), context)) {
                 mAppsList.add(item.getTitle());
             }

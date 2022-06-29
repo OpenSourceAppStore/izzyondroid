@@ -9,9 +9,11 @@ import android.os.Build;
 import android.os.Bundle;
 import android.text.Html;
 import android.view.LayoutInflater;
+import android.view.Menu;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.PopupMenu;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
@@ -61,6 +63,7 @@ public class PackageViewFragment extends Fragment {
         AppCompatImageButton mMinimizeScreenshot = mRootView.findViewById(R.id.minimize_screenshot);
         AppCompatImageButton mMinimizeWhatsNew = mRootView.findViewById(R.id.minimize_whatsnew);
         AppCompatImageButton mSearch = mRootView.findViewById(R.id.search);
+        AppCompatImageButton mSettings = mRootView.findViewById(R.id.settings);
         AppCompatImageButton mShare = mRootView.findViewById(R.id.share);
         AppCompatImageView mAppImage = mRootView.findViewById(R.id.app_image);
         FrameLayout mAboutFrame = mRootView.findViewById(R.id.about_frame);
@@ -119,6 +122,7 @@ public class PackageViewFragment extends Fragment {
         }
 
         if (sPackageUtils.isPackageInstalled(Common.getPackageName(), requireActivity())) {
+            mSettings.setVisibility(View.VISIBLE);
             if (sAPKUtils.getVersionCode(sPackageUtils.getSourceDir(Common.getPackageName(), requireActivity()), requireActivity()) < Integer.parseInt(Common.getVersionCode())) {
                 mButtonOneTxt.setText(R.string.update);
                 mButtonOneTxt.setTextColor(sUtils.getColor(R.color.colorAccent, requireActivity()));
@@ -150,6 +154,25 @@ public class PackageViewFragment extends Fragment {
                 remove.putExtra(Intent.EXTRA_RETURN_RESULT, true);
                 remove.setData(Uri.parse("package:" + Common.getPackageName()));
                 startActivityForResult(remove, 0);
+            });
+
+            mSettings.setOnClickListener(v -> {
+                File mIgnoreFile = new File(requireActivity().getExternalFilesDir("ignoreList"), Common.getPackageName());
+                PopupMenu popupMenu = new PopupMenu(requireActivity(), mSettings);
+                Menu menu = popupMenu.getMenu();
+                menu.add(Menu.NONE, 0, Menu.NONE, getString(R.string.ignore_updates)).setCheckable(true).setChecked(
+                        sUtils.exist(mIgnoreFile));
+                popupMenu.setOnMenuItemClickListener(item -> {
+                    if (item.getItemId() == 0) {
+                        if (sUtils.exist(mIgnoreFile)) {
+                            sUtils.delete(mIgnoreFile);
+                        } else {
+                            sUtils.create(Common.getPackageName(), mIgnoreFile);
+                        }
+                    }
+                    return false;
+                });
+                popupMenu.show();
             });
         } else {
             mButtonOneTxt.setText(R.string.install);
