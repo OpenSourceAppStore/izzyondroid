@@ -1,2 +1,0 @@
-* Improved update notification service.
-* Miscellaneous changes.
