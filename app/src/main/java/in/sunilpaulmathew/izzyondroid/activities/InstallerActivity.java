@@ -1,6 +1,5 @@
 package in.sunilpaulmathew.izzyondroid.activities;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -12,6 +11,8 @@ import androidx.appcompat.widget.AppCompatImageButton;
 
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.textview.MaterialTextView;
+
+import java.lang.ref.WeakReference;
 
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
@@ -54,31 +55,38 @@ public class InstallerActivity extends AppCompatActivity {
 
         mCancel.setOnClickListener(v -> onBackPressed());
 
-        refreshStatus(this);
+        Thread mRefreshThread = new RefreshThread(this);
+        mRefreshThread.start();
     }
 
-    public void refreshStatus(Activity activity) {
-        new Thread() {
-            @Override
-            public void run() {
-                try {
-                    while (!isInterrupted()) {
-                        Thread.sleep(500);
-                        runOnUiThread(() -> {
-                            String installationStatus = sUtils.getString("installationStatus", "waiting", activity);
-                            if (!installationStatus.equals("waiting")) {
-                                mStatus.setText(installationStatus);
-                                mProgress.setVisibility(View.GONE);
-                                mCancel.setVisibility(View.VISIBLE);
-                                if (installationStatus.equals(getString(R.string.installation_status_success))) {
-                                    mOpen.setVisibility(View.VISIBLE);
-                                }
-                            }
-                        });
+    private class RefreshThread extends Thread {
+        WeakReference<InstallerActivity> mInstallerActivityRef;
+        RefreshThread(InstallerActivity activity) {
+            mInstallerActivityRef = new WeakReference<>(activity);
+        }
+        @Override
+        public void run() {
+            try {
+                while (!isInterrupted()) {
+                    Thread.sleep(250);
+                    final InstallerActivity activity = mInstallerActivityRef.get();
+                    if(activity == null){
+                        break;
                     }
-                } catch (InterruptedException ignored) {}
-            }
-        }.start();
+                    activity.runOnUiThread(() -> {
+                        String installationStatus = sUtils.getString("installationStatus", "waiting", activity);
+                        if (!installationStatus.equals("waiting")) {
+                            mStatus.setText(installationStatus);
+                            mProgress.setVisibility(View.GONE);
+                            mCancel.setVisibility(View.VISIBLE);
+                            if (installationStatus.equals(getString(R.string.installation_status_success))) {
+                                mOpen.setVisibility(View.VISIBLE);
+                            }
+                        }
+                    });
+                }
+            } catch (InterruptedException ignored) {}
+        }
     }
 
     @Override
