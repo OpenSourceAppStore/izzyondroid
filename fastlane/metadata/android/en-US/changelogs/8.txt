@@ -1,2 +1,0 @@
-* New option to ignore update notifications for specific apps.
-* Miscellaneous changes.

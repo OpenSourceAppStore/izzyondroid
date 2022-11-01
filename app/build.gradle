@@ -10,8 +10,8 @@ android {
         applicationId "in.sunilpaulmathew.izzyondroid"
         minSdkVersion 23
         targetSdkVersion 33
-        versionCode 8
-        versionName "v0.8"
+        versionCode 9
+        versionName "v0.9"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
