@@ -45,17 +45,25 @@ public class Installer {
 
             @Override
             public void doInBackground() {
-                int sessionId;
-                final sInstallerParams installParams = sInstallerUtils.makeInstallParams(APK.length());
-                sessionId = sInstallerUtils.runInstallCreate(installParams, activity);
-                try {
-                    sInstallerUtils.runInstallWrite(APK.length(), sessionId, APK.getName(), APK.getAbsolutePath(), activity);
-                } catch (NullPointerException ignored) {}
-                sInstallerUtils.doCommitSession(sessionId, getCallbackIntent(activity), activity);
+                if (ShizukuInstaller.isShizukuInstallation()) {
+                    ShizukuInstaller.installAPK(APK, activity);
+                } else {
+                    int sessionId;
+                    final sInstallerParams installParams = sInstallerUtils.makeInstallParams(APK.length());
+                    sessionId = sInstallerUtils.runInstallCreate(installParams, activity);
+                    try {
+                        sInstallerUtils.runInstallWrite(APK.length(), sessionId, APK.getName(), APK.getAbsolutePath(), activity);
+                    } catch (NullPointerException ignored) {
+                    }
+                    sInstallerUtils.doCommitSession(sessionId, getCallbackIntent(activity), activity);
+                }
             }
 
             @Override
             public void onPostExecute() {
+                if (ShizukuInstaller.isShizukuInstallation()) {
+                    ShizukuInstaller.destroyProcess();
+                }
             }
         }.execute();
     }
@@ -91,7 +99,7 @@ public class Installer {
             @Override
             public void onPostExecute() {
                 if (path.exists()) {
-                    Installer.installAPK(path, activity);
+                    installAPK(path, activity);
                     activity.finish();
                 } else {
                     progress.setVisibility(View.GONE);

@@ -2,6 +2,7 @@ package in.sunilpaulmathew.izzyondroid;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.View;
@@ -11,6 +12,7 @@ import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.viewpager.widget.ViewPager;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textview.MaterialTextView;
 
 import java.util.Objects;
@@ -28,6 +30,7 @@ import in.sunilpaulmathew.sCommon.Utils.sCrashReporterUtils;
 import in.sunilpaulmathew.sCommon.Utils.sExecutor;
 import in.sunilpaulmathew.sCommon.Utils.sThemeUtils;
 import in.sunilpaulmathew.sCommon.Utils.sUtils;
+import rikka.shizuku.Shizuku;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -127,6 +130,19 @@ public class MainActivity extends AppCompatActivity {
             public void onPageScrollStateChanged(final int i) {
             }
         });
+        if (Shizuku.pingBinder() && Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED
+                && sUtils.getBoolean("request_shizuku", true, this)) {
+            new MaterialAlertDialogBuilder(this)
+                    .setCancelable(false)
+                    .setIcon(R.mipmap.ic_launcher)
+                    .setTitle(getString(R.string.app_name))
+                    .setMessage(getString(R.string.shizuku_permission_message))
+                    .setNegativeButton(getString(R.string.never_show), (dialogInterface, i) -> sUtils.saveBoolean(
+                            "request_shizuku", false, this))
+                    .setPositiveButton(getString(R.string.request_permission), (dialogInterface, i) -> Shizuku
+                            .requestPermission(0)
+                    ).show();
+        }
 
     }
 

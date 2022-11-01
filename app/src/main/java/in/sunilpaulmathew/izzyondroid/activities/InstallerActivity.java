@@ -79,7 +79,8 @@ public class InstallerActivity extends AppCompatActivity {
                             mStatus.setText(installationStatus);
                             mProgress.setVisibility(View.GONE);
                             mCancel.setVisibility(View.VISIBLE);
-                            if (installationStatus.equals(getString(R.string.installation_status_success))) {
+                            if (installationStatus.equals(getString(R.string.installation_status_success))
+                                    || installationStatus.startsWith("Success")) {
                                 mOpen.setVisibility(View.VISIBLE);
                             }
                         }
