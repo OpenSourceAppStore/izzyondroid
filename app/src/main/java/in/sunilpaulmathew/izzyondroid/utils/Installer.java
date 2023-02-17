@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.view.View;
+import android.widget.ProgressBar;
 
 import androidx.appcompat.widget.LinearLayoutCompat;
 
@@ -11,9 +12,10 @@ import com.google.android.material.textview.MaterialTextView;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.net.URL;
+import java.net.URLConnection;
 
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.activities.InstallerActivity;
@@ -68,8 +70,8 @@ public class Installer {
         }.execute();
     }
 
-    public static void installPackage(LinearLayoutCompat progress, LinearLayoutCompat buttons, MaterialTextView status,
-                                      String url, File path, Activity activity) {
+    public static void installPackage(LinearLayoutCompat progress, LinearLayoutCompat buttons, ProgressBar progressBar,
+                                      MaterialTextView status, String url, File path, Activity activity) {
         new sExecutor() {
 
             @Override
@@ -85,15 +87,19 @@ public class Installer {
 
             @Override
             public void doInBackground() {
-                try (InputStream input = new URL(url).openStream();
-                     OutputStream output = new FileOutputStream(path)) {
+                try (FileOutputStream output = new FileOutputStream(path)) {
+                    URL apkURL = new URL(url);
+                    URLConnection connection = apkURL.openConnection();
+                    connection.connect();
+                    progressBar.setMax(connection.getContentLength());
+                    InputStream input = apkURL.openStream();
                     byte[] data = new byte[4096];
                     int count;
                     while ((count = input.read(data)) != -1) {
                         output.write(data, 0, count);
+                        progressBar.setProgress((int) path.length());
                     }
-                } catch (Exception ignored) {
-                }
+                } catch (IOException ignored) {}
             }
 
             @Override

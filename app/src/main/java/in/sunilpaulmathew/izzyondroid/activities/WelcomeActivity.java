@@ -40,11 +40,12 @@ public class WelcomeActivity extends AppCompatActivity {
                 mMainText.setText(getString(R.string.initializing));
                 mStartCard.setVisibility(View.GONE);
                 mProgress.setVisibility(View.VISIBLE);
+                mProgress.setIndeterminate(false);
             }
 
             @Override
             public void doInBackground() {
-                PackageData.acquireRepoData(true, WelcomeActivity.this);
+                PackageData.acquireRepoData(true, mMainText, mProgress, WelcomeActivity.this);
             }
 
             @Override
@@ -58,6 +59,7 @@ public class WelcomeActivity extends AppCompatActivity {
                     mMainText.setText(getString(R.string.welcome_message));
                     mStartCard.setVisibility(View.VISIBLE);
                     mProgress.setVisibility(View.GONE);
+                    mProgress.setIndeterminate(true);
                 }
             }
         }.execute());

@@ -8,12 +8,12 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.ProgressBar;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatEditText;
 import androidx.appcompat.widget.AppCompatImageButton;
-import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -40,13 +40,13 @@ public class CategoriesFragment extends Fragment {
         AppCompatImageButton mSearch = mRootView.findViewById(R.id.search);
         mSearchWord = mRootView.findViewById(R.id.search_word);
         MaterialTextView mTitle = mRootView.findViewById(R.id.title);
-        LinearLayoutCompat mProgressLayout = mRootView.findViewById(R.id.progress_layout);
+        ProgressBar mProgress = mRootView.findViewById(R.id.progress);
         RecyclerView mRecyclerView = mRootView.findViewById(R.id.recycler_view);
 
         mTitle.setText(RecyclerViewData.getCategories(requireActivity()).get(Common.getTabPosition()).getTitle());
 
         mRecyclerView.setLayoutManager(new GridLayoutManager(requireActivity(), RecyclerViewData.getSpanCount(6, 3, requireActivity())));
-        RecyclerViewData.loadCategories(RecyclerViewData.getCategories(requireActivity()).get(Common.getTabPosition()).getTitle(), mProgressLayout, mRecyclerView, requireActivity());
+        RecyclerViewData.loadCategories(RecyclerViewData.getCategories(requireActivity()).get(Common.getTabPosition()).getTitle(), mProgress, mRecyclerView, requireActivity());
 
         mSearch.setOnClickListener(v -> {
             if (mSearchWord.getVisibility() == View.VISIBLE) {
@@ -72,7 +72,7 @@ public class CategoriesFragment extends Fragment {
             @Override
             public void afterTextChanged(Editable s) {
                 Common.setSearchText(s.toString().toLowerCase());
-                RecyclerViewData.loadCategories(RecyclerViewData.getCategories(requireActivity()).get(Common.getTabPosition()).getTitle(), mProgressLayout, mRecyclerView, requireActivity());
+                RecyclerViewData.loadCategories(RecyclerViewData.getCategories(requireActivity()).get(Common.getTabPosition()).getTitle(), mProgress, mRecyclerView, requireActivity());
             }
         });
 
@@ -87,7 +87,7 @@ public class CategoriesFragment extends Fragment {
                 if (Common.getSearchText() != null && !Common.getSearchText().isEmpty()) {
                     Common.setSearchText(null);
                     mSearchWord.setText(null);
-                    RecyclerViewData.loadCategories(RecyclerViewData.getCategories(requireActivity()).get(Common.getTabPosition()).getTitle(), mProgressLayout, mRecyclerView, requireActivity());
+                    RecyclerViewData.loadCategories(RecyclerViewData.getCategories(requireActivity()).get(Common.getTabPosition()).getTitle(), mProgress, mRecyclerView, requireActivity());
                 } if (mSearchWord.getVisibility() == View.VISIBLE) {
                     mSearchWord.setVisibility(View.GONE);
                     mTitle.setVisibility(View.VISIBLE);

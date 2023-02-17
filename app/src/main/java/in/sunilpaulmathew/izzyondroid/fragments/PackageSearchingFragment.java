@@ -6,12 +6,12 @@ import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ProgressBar;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatEditText;
 import androidx.appcompat.widget.AppCompatImageButton;
-import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -28,7 +28,7 @@ import in.sunilpaulmathew.sCommon.Utils.sExecutor;
 public class PackageSearchingFragment extends Fragment {
 
     private AppCompatEditText mSearchWord;
-    private LinearLayoutCompat mProgressLayout;
+    private ProgressBar mProgress;
     private RecyclerView mRecyclerView;
     private static SearchingAdapter mRecycleViewAdapter;
 
@@ -39,11 +39,11 @@ public class PackageSearchingFragment extends Fragment {
 
         AppCompatImageButton mBack = mRootView.findViewById(R.id.back);
         mSearchWord = mRootView.findViewById(R.id.search_word);
-        mProgressLayout = mRootView.findViewById(R.id.progress_layout);
+        mProgress = mRootView.findViewById(R.id.progress);
         mRecyclerView = mRootView.findViewById(R.id.recycler_view);
         mRecyclerView.setLayoutManager(new GridLayoutManager(requireActivity(), 1));
 
-        loadUI(mProgressLayout, mRecyclerView);
+        loadUI(mProgress, mRecyclerView);
 
         mSearchWord.requestFocus();
 
@@ -59,7 +59,7 @@ public class PackageSearchingFragment extends Fragment {
             @Override
             public void afterTextChanged(Editable s) {
                 Common.setSearchText(s.toString().toLowerCase());
-                loadUI(mProgressLayout, mRecyclerView);
+                loadUI(mProgress, mRecyclerView);
             }
         });
 
@@ -74,7 +74,7 @@ public class PackageSearchingFragment extends Fragment {
                 if (Common.getSearchText() != null && !Common.getSearchText().isEmpty()) {
                     Common.setSearchText(null);
                     mSearchWord.setText(null);
-                    loadUI(mProgressLayout, mRecyclerView);
+                    loadUI(mProgress, mRecyclerView);
                 } else {
                     requireActivity().finish();
                 }
@@ -84,12 +84,12 @@ public class PackageSearchingFragment extends Fragment {
         return mRootView;
     }
 
-    private static void loadUI(LinearLayoutCompat linearLayout, RecyclerView recyclerView) {
+    private static void loadUI(ProgressBar progressBar, RecyclerView recyclerView) {
         new sExecutor() {
 
             @Override
             public void onPreExecute() {
-                linearLayout.setVisibility(View.VISIBLE);
+                progressBar.setVisibility(View.VISIBLE);
                 recyclerView.setVisibility(View.GONE);
             }
 
@@ -101,7 +101,7 @@ public class PackageSearchingFragment extends Fragment {
             @Override
             public void onPostExecute() {
                 recyclerView.setAdapter(mRecycleViewAdapter);
-                linearLayout.setVisibility(View.GONE);
+                progressBar.setVisibility(View.GONE);
                 recyclerView.setVisibility(View.VISIBLE);
             }
         }.execute();

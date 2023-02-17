@@ -5,8 +5,8 @@ import android.content.Context;
 import android.content.res.Configuration;
 import android.os.Build;
 import android.view.View;
+import android.widget.ProgressBar;
 
-import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
@@ -113,12 +113,12 @@ public class RecyclerViewData {
         return mData;
     }
 
-    public static void loadCategories(String category, LinearLayoutCompat layout, RecyclerView recyclerView, Activity activity) {
+    public static void loadCategories(String category, ProgressBar progressBar, RecyclerView recyclerView, Activity activity) {
         new sExecutor() {
 
             @Override
             public void onPreExecute() {
-                layout.setVisibility(View.VISIBLE);
+                progressBar.setVisibility(View.VISIBLE);
             }
 
             @Override
@@ -131,17 +131,17 @@ public class RecyclerViewData {
             @Override
             public void onPostExecute() {
                 recyclerView.setAdapter(new CategoryAppsAdapter(RecyclerViewData.getCategories(category)));
-                layout.setVisibility(View.GONE);
+                progressBar.setVisibility(View.GONE);
             }
         }.execute();
     }
 
-    public static void loadDeveloperApps(LinearLayoutCompat layout, RecyclerView recyclerView, Activity activity) {
+    public static void loadDeveloperApps(ProgressBar progressBar, RecyclerView recyclerView, Activity activity) {
         new sExecutor() {
 
             @Override
             public void onPreExecute() {
-                layout.setVisibility(View.VISIBLE);
+                progressBar.setVisibility(View.VISIBLE);
             }
 
             @Override
@@ -154,17 +154,17 @@ public class RecyclerViewData {
             @Override
             public void onPostExecute() {
                 recyclerView.setAdapter(new CategoryAppsAdapter(RecyclerViewData.getDeveloperApps()));
-                layout.setVisibility(View.GONE);
+                progressBar.setVisibility(View.GONE);
             }
         }.execute();
     }
 
-    public static void loadInstalledApps(LinearLayoutCompat layout, RecyclerView recyclerView, Activity activity) {
+    public static void loadInstalledApps(ProgressBar progressBar, RecyclerView recyclerView, Activity activity) {
         new sExecutor() {
 
             @Override
             public void onPreExecute() {
-                layout.setVisibility(View.VISIBLE);
+                progressBar.setVisibility(View.VISIBLE);
             }
 
             @Override
@@ -177,17 +177,17 @@ public class RecyclerViewData {
             @Override
             public void onPostExecute() {
                 recyclerView.setAdapter(new LatestAppsAdapter(RecyclerViewData.getInstalled(activity)));
-                layout.setVisibility(View.GONE);
+                progressBar.setVisibility(View.GONE);
             }
         }.execute();
     }
 
-    public static void loadLatestApps(LinearLayoutCompat layout, RecyclerView recyclerView, Activity activity) {
+    public static void loadLatestApps(ProgressBar progressBar, RecyclerView recyclerView, Activity activity) {
         new sExecutor() {
 
             @Override
             public void onPreExecute() {
-                layout.setVisibility(View.VISIBLE);
+                progressBar.setVisibility(View.VISIBLE);
             }
 
             @Override
@@ -200,7 +200,7 @@ public class RecyclerViewData {
             @Override
             public void onPostExecute() {
                 recyclerView.setAdapter(new LatestAppsAdapter(RecyclerViewData.getLatest(activity)));
-                layout.setVisibility(View.GONE);
+                progressBar.setVisibility(View.GONE);
             }
         }.execute();
     }

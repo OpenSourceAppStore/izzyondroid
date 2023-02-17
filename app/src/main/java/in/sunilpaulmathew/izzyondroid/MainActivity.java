@@ -6,6 +6,7 @@ import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.View;
+import android.widget.ProgressBar;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.LinearLayoutCompat;
@@ -51,6 +52,7 @@ public class MainActivity extends AppCompatActivity {
         BottomNavigationView mBottomNav = findViewById(R.id.bottom_navigation);
         LinearLayoutCompat mProgressLayout = findViewById(R.id.progress_layout);
         MaterialTextView mProgressText = findViewById(R.id.progress_text);
+        ProgressBar mProgressBar = findViewById(R.id.progress);
         ViewPager mViewPager = findViewById(R.id.view_pager);
 
         if (Common.getIndexFile(this).exists()) {
@@ -60,6 +62,7 @@ public class MainActivity extends AppCompatActivity {
                     @Override
                     public void onPreExecute() {
                         mBottomNav.setVisibility(View.GONE);
+                        mProgressBar.setIndeterminate(false);
                         mProgressLayout.setVisibility(View.VISIBLE);
                         mProgressText.setText(getString(Common.isUpdateTime(MainActivity.this) ?
                                 R.string.updating : R.string.loading));
@@ -67,12 +70,13 @@ public class MainActivity extends AppCompatActivity {
 
                     @Override
                     public void doInBackground() {
-                        PackageData.acquireRepoData(false, MainActivity.this);
+                        PackageData.acquireRepoData(false, null, mProgressBar, MainActivity.this);
                     }
 
                     @Override
                     public void onPostExecute() {
                         mProgressLayout.setVisibility(View.GONE);
+                        mProgressBar.setIndeterminate(true);
                         mBottomNav.setVisibility(View.VISIBLE);
                         mViewPager.setAdapter(getAdapter());
                         if (savedInstanceState == null) {

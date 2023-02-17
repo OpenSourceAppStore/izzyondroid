@@ -14,6 +14,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.PopupMenu;
+import android.widget.ProgressBar;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
@@ -86,6 +87,7 @@ public class PackageViewFragment extends Fragment {
         MaterialTextView mButtonOneTxt = mRootView.findViewById(R.id.button_one_text);
         MaterialTextView mButtonTwoTxt = mRootView.findViewById(R.id.button_two_text);
         MaterialTextView mCancel = mRootView.findViewById(R.id.cancel);
+        ProgressBar mProgress = mRootView.findViewById(R.id.progress);
         RecyclerView mRecyclerView = mRootView.findViewById(R.id.recycler_view);
         RecyclerView mRecyclerViewDetails = mRootView.findViewById(R.id.recycler_view_details);
 
@@ -137,7 +139,7 @@ public class PackageViewFragment extends Fragment {
 
             mButtonOne.setOnClickListener(v -> {
                 if (sAPKUtils.getVersionCode(sPackageUtils.getSourceDir(Common.getPackageName(), requireActivity()), requireActivity()) < Integer.parseInt(Common.getVersionCode())) {
-                    Installer.installPackage(mProgressLayout, mButtonsLayout, mDownloadStatus, "https://apt.izzysoft.de/fdroid/repo/" +
+                    Installer.installPackage(mProgressLayout, mButtonsLayout, mProgress, mDownloadStatus, "https://apt.izzysoft.de/fdroid/repo/" +
                             Common.getPackageName() + "_" + Common.getVersionCode() + ".apk", new File(requireActivity().getExternalCacheDir(),
                             "tmp.apk"), requireActivity());
                 } else {
@@ -179,7 +181,7 @@ public class PackageViewFragment extends Fragment {
             mButtonOneTxt.setTextColor(Color.GREEN);
             mButtonOne.setVisibility(View.VISIBLE);
 
-            mButtonOne.setOnClickListener(v -> Installer.installPackage(mProgressLayout, mButtonsLayout, mDownloadStatus, "https://apt.izzysoft.de/fdroid/repo/" +
+            mButtonOne.setOnClickListener(v -> Installer.installPackage(mProgressLayout, mButtonsLayout, mProgress, mDownloadStatus, "https://apt.izzysoft.de/fdroid/repo/" +
                     Common.getPackageName() + "_" + Common.getVersionCode() + ".apk", new File(requireActivity().getExternalCacheDir(),
                     "tmp.apk"), requireActivity()));
         }

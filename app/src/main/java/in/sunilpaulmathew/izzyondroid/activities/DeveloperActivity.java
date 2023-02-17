@@ -1,10 +1,10 @@
 package in.sunilpaulmathew.izzyondroid.activities;
 
 import android.os.Bundle;
+import android.widget.ProgressBar;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.AppCompatImageButton;
-import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -25,14 +25,14 @@ public class DeveloperActivity extends AppCompatActivity {
         setContentView(R.layout.activity_developer);
 
         AppCompatImageButton mBack = findViewById(R.id.back);
-        LinearLayoutCompat mProgressLayout = findViewById(R.id.progress_layout);
+        ProgressBar mProgress = findViewById(R.id.progress);
         MaterialTextView mTitle = findViewById(R.id.title);
         RecyclerView mRecyclerView = findViewById(R.id.recycler_view);
 
         mTitle.setText(getString(R.string.apps_by_developer, Common.getAuthorName()));
 
         mRecyclerView.setLayoutManager(new GridLayoutManager(this, RecyclerViewData.getSpanCount(6, 3, this)));
-        RecyclerViewData.loadDeveloperApps(mProgressLayout, mRecyclerView, this);
+        RecyclerViewData.loadDeveloperApps(mProgress, mRecyclerView, this);
 
         mBack.setOnClickListener(v -> finish());
     }

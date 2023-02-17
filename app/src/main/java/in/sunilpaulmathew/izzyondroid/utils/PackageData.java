@@ -2,23 +2,27 @@ package in.sunilpaulmathew.izzyondroid.utils;
 
 import android.content.Context;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.ProgressBar;
+
+import com.google.android.material.textview.MaterialTextView;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.BufferedReader;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.Reader;
 import java.net.URL;
-import java.nio.charset.StandardCharsets;
+import java.net.URLConnection;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
+import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.sCommon.Utils.sJSONUtils;
 import in.sunilpaulmathew.sCommon.Utils.sUtils;
 
@@ -27,7 +31,7 @@ import in.sunilpaulmathew.sCommon.Utils.sUtils;
  */
 public class PackageData {
 
-    public static List<RecyclerViewItems> getRawData() {
+    public static List<RecyclerViewItems> getRawData(ProgressBar progressBar) {
         JSONArray mPhoneScreenshots = null;
         List<RecyclerViewItems> mData = new ArrayList<>();
         String mTitle, mImageUrl;
@@ -68,6 +72,14 @@ public class PackageData {
                             mPhoneScreenshots)
                     );
                 } catch (JSONException ignored) {
+                }
+                if (progressBar != null) {
+                    progressBar.setMax(getApps().length());
+                    if (progressBar.getProgress() < getApps().length()) {
+                        progressBar.setProgress(progressBar.getProgress() + 1);
+                    } else {
+                        progressBar.setProgress(0);
+                    }
                 }
             }
         } catch (NullPointerException ignored) {}
@@ -179,29 +191,35 @@ public class PackageData {
         return sJSONUtils.getString(sJSONUtils.getJSONObject(getEnglish(string)), "name");
     }
 
-    private static String readAll(Reader rd) throws IOException {
-        StringBuilder sb = new StringBuilder();
-        int cp;
-        while ((cp = rd.read()) != -1) {
-            sb.append((char) cp);
-        }
-        return sb.toString();
-    }
-
-    public static void acquireRepoData(boolean manualUpdate, Context context) {
+    public static void acquireRepoData(boolean manualUpdate, MaterialTextView textView, ProgressBar progressBar, Context context) {
         if (manualUpdate || Common.isUpdateTime(context)) {
-            try (InputStream is = new URL("https://gitlab.com/IzzyOnDroid/iodrepo_binary_transparency_log/-/raw/master/repo/index-v1.json?inline=false").openStream()) {
-                BufferedReader rd = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
-                String jsonText = readAll(rd);
-                Common.setJSONObject(jsonText);
-                sUtils.create(Common.getJSONObject().toString(), Common.getIndexFile(context));
-                Common.setRawData(getRawData());
+            try (FileOutputStream output = new FileOutputStream(Common.getIndexFile(context))) {
+                URL repoURL = new URL("https://gitlab.com/IzzyOnDroid/iodrepo_binary_transparency_log/-/raw/master/repo/index-v1.json?inline=false");
+                URLConnection connection = repoURL.openConnection();
+                connection.connect();
+                if (progressBar != null) {
+                    progressBar.setMax(connection.getContentLength());
+                }
+                InputStream inputStream = repoURL.openStream();
+                byte[] data = new byte[4096];
+                int count;
+                while ((count = inputStream.read(data)) != -1) {
+                    output.write(data, 0, count);
+                    if (progressBar != null) {
+                        progressBar.setProgress((int) Common.getIndexFile(context).length());
+                    }
+                }
+                Common.setJSONObject(sUtils.read(Common.getIndexFile(context)));
+                if (textView != null) {
+                    new Handler(Looper.getMainLooper()).post(() -> textView.setText(context.getString(R.string.loading)));
+                }
+                Common.setRawData(getRawData(progressBar));
             } catch (IOException ignored) {
             }
             AppSettings.configureUpdateCheck(context);
         } else {
             Common.setJSONObject(sUtils.read(Common.getIndexFile(context)));
-            Common.setRawData(getRawData());
+            Common.setRawData(getRawData(progressBar));
         }
     }
 

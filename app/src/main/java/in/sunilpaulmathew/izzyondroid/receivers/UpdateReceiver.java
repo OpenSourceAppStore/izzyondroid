@@ -25,7 +25,7 @@ public class UpdateReceiver extends BroadcastReceiver {
 
             @Override
             public void doInBackground() {
-                PackageData.acquireRepoData(false, context);
+                PackageData.acquireRepoData(false, null, null, context);
             }
 
             @Override

@@ -91,13 +91,13 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
                         @Override
                         public void onPreExecute() {
                             mName.setVisibility(View.GONE);
-                            mSummary.setVisibility(View.GONE);
+                            mSummary.setText(view.getContext().getString(R.string.refreshing));
                             mProgress.setVisibility(View.VISIBLE);
                         }
 
                         @Override
                         public void doInBackground() {
-                            PackageData.acquireRepoData(true, view.getContext());
+                            PackageData.acquireRepoData(true, mSummary, mProgress, view.getContext());
                         }
 
                         @Override
@@ -105,6 +105,7 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
                             if (Common.getJSONObject() != null) {
                                 mSummary.setText(view.getContext().getString(R.string.refresh_repo_summary, Common.getAdjustedDate(sUtils.getLong("ucTimeStamp", 0, view.getContext()))));
                                 mProgress.setVisibility(View.GONE);
+                                mProgress.setIndeterminate(true);
                                 mName.setVisibility(View.VISIBLE);
                                 mSummary.setVisibility(View.VISIBLE);
                                 AppSettings.showUpdateNotification(view.getContext());

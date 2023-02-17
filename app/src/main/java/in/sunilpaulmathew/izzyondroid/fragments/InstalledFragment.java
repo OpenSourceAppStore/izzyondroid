@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ProgressBar;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.LinearLayoutCompat;
@@ -23,10 +24,10 @@ public class InstalledFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View mRootView = inflater.inflate(R.layout.fragment_main, container, false);
 
-        LinearLayoutCompat mProgressLayout = mRootView.findViewById(R.id.progress_layout);
+        ProgressBar mProgress = mRootView.findViewById(R.id.progress);
         RecyclerView mRecyclerView = mRootView.findViewById(R.id.recycler_view);
         mRecyclerView.setLayoutManager(new GridLayoutManager(requireActivity(), RecyclerViewData.getSpanCount(4, 2, requireActivity())));
-        RecyclerViewData.loadInstalledApps(mProgressLayout, mRecyclerView, requireActivity());
+        RecyclerViewData.loadInstalledApps(mProgress, mRecyclerView, requireActivity());
 
         return mRootView;
     }

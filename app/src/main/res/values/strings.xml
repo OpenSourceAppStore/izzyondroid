@@ -34,6 +34,7 @@
     <string name="press_back">Press \'BACK\' again to exit!</string>
     <string name="refresh_repo">Refresh Repo</string>
     <string name="refresh_repo_summary">Last refreshed at %s</string>
+    <string name="refreshing">Refreshing…</string>
     <string name="released">Released</string>
     <string name="request_permission">Request Permission</string>
     <string name="screenshots">Screenshots</string>
