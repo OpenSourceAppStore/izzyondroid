@@ -1,8 +1,12 @@
 package in.sunilpaulmathew.izzyondroid.utils;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.view.inputmethod.InputMethodManager;
+
+import androidx.appcompat.widget.AppCompatEditText;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -26,7 +30,7 @@ public class Common {
     private static JSONArray mScreenShots;
     private static JSONObject mJSONObject = null;
     private static int mScreenshotPosition, mTabPosition;
-    private static List<RecyclerViewItems> mRawDate = null;
+    private static List<RecyclerViewItems> mRawData = null;
     private static long mAdded, mLastUpdated;
     private static final String mUPDATE_STATUS = "unavailable";
     private static String mAppName, mAppDescription, mAppIconURL, mAppSource, mAppSummary, mAuthorName,
@@ -69,8 +73,8 @@ public class Common {
         return mTabPosition;
     }
 
-    public static List<RecyclerViewItems> getRawRawDate() {
-        return mRawDate;
+    public static List<RecyclerViewItems> getRawData() {
+        return mRawData;
     }
 
     public static List<String> getScreenshots() {
@@ -272,7 +276,7 @@ public class Common {
     }
 
     public static void setRawData(List<RecyclerViewItems> data) {
-        mRawDate = data;
+        mRawData = data;
     }
 
     public static void setScreenshotPosition(int position) {
@@ -289,6 +293,17 @@ public class Common {
 
     private static void setVersionCode(String versionCode) {
         mVersionCode = versionCode;
+    }
+
+    public static void toggleKeyboard(AppCompatEditText searchWord, int mode, Context context) {
+        InputMethodManager imm = (InputMethodManager) context.getSystemService(Activity.INPUT_METHOD_SERVICE);
+        if (mode == 1) {
+            if (searchWord.requestFocus()) {
+                imm.showSoftInput(searchWord, InputMethodManager.SHOW_IMPLICIT);
+            }
+        } else {
+            imm.hideSoftInputFromWindow(searchWord.getWindowToken(), 0);
+        }
     }
 
 }

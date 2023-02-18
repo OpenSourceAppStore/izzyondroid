@@ -17,6 +17,8 @@ import android.widget.PopupMenu;
 import android.widget.ProgressBar;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatImageButton;
 import androidx.appcompat.widget.AppCompatImageView;
@@ -40,7 +42,7 @@ import in.sunilpaulmathew.izzyondroid.activities.PackageSearchingActivity;
 import in.sunilpaulmathew.izzyondroid.adapters.DetailsAdapter;
 import in.sunilpaulmathew.izzyondroid.adapters.ScreenshotsAdapter;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
-import in.sunilpaulmathew.izzyondroid.utils.Installer;
+import in.sunilpaulmathew.izzyondroid.utils.tasks.APKDownloadingTask;
 import in.sunilpaulmathew.sCommon.Utils.sAPKUtils;
 import in.sunilpaulmathew.sCommon.Utils.sPackageUtils;
 import in.sunilpaulmathew.sCommon.Utils.sSerializableItems;
@@ -139,9 +141,9 @@ public class PackageViewFragment extends Fragment {
 
             mButtonOne.setOnClickListener(v -> {
                 if (sAPKUtils.getVersionCode(sPackageUtils.getSourceDir(Common.getPackageName(), requireActivity()), requireActivity()) < Integer.parseInt(Common.getVersionCode())) {
-                    Installer.installPackage(mProgressLayout, mButtonsLayout, mProgress, mDownloadStatus, "https://apt.izzysoft.de/fdroid/repo/" +
+                    new APKDownloadingTask(mProgressLayout, mButtonsLayout, mProgress, mDownloadStatus, "https://apt.izzysoft.de/fdroid/repo/" +
                             Common.getPackageName() + "_" + Common.getVersionCode() + ".apk", new File(requireActivity().getExternalCacheDir(),
-                            "tmp.apk"), requireActivity());
+                            "tmp.apk"), requireActivity()).execute();
                 } else {
                     Intent launchIntent = requireActivity().getPackageManager().getLaunchIntentForPackage(Common.getPackageName());
                     if (launchIntent != null) {
@@ -155,7 +157,7 @@ public class PackageViewFragment extends Fragment {
                 Intent remove = new Intent(Intent.ACTION_DELETE);
                 remove.putExtra(Intent.EXTRA_RETURN_RESULT, true);
                 remove.setData(Uri.parse("package:" + Common.getPackageName()));
-                startActivityForResult(remove, 0);
+                removeApp.launch(remove);
             });
 
             mSettings.setOnClickListener(v -> {
@@ -181,9 +183,9 @@ public class PackageViewFragment extends Fragment {
             mButtonOneTxt.setTextColor(Color.GREEN);
             mButtonOne.setVisibility(View.VISIBLE);
 
-            mButtonOne.setOnClickListener(v -> Installer.installPackage(mProgressLayout, mButtonsLayout, mProgress, mDownloadStatus, "https://apt.izzysoft.de/fdroid/repo/" +
-                    Common.getPackageName() + "_" + Common.getVersionCode() + ".apk", new File(requireActivity().getExternalCacheDir(),
-                    "tmp.apk"), requireActivity()));
+            mButtonOne.setOnClickListener(v -> new APKDownloadingTask(mProgressLayout, mButtonsLayout, mProgress, mDownloadStatus,
+                    "https://apt.izzysoft.de/fdroid/repo/" + Common.getPackageName() + "_" + Common.getVersionCode() + ".apk", new File(
+                            requireActivity().getExternalCacheDir(), "tmp.apk"), requireActivity()).execute());
         }
 
         mSearch.setOnClickListener(v -> {
@@ -293,13 +295,13 @@ public class PackageViewFragment extends Fragment {
         }
     }
 
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-
-        if (requestCode == 0 && data != null && resultCode == Activity.RESULT_OK) {
-            requireActivity().recreate();
-        }
-    }
+    ActivityResultLauncher<Intent> removeApp = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == Activity.RESULT_OK) {
+                    requireActivity().recreate();
+                }
+            }
+    );
 
 }

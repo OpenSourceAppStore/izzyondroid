@@ -7,13 +7,13 @@ import android.view.ViewGroup;
 import android.widget.ProgressBar;
 
 import androidx.annotation.Nullable;
-import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.utils.RecyclerViewData;
+import in.sunilpaulmathew.izzyondroid.utils.tasks.InstalledAppsLoadingTask;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -27,7 +27,7 @@ public class InstalledFragment extends Fragment {
         ProgressBar mProgress = mRootView.findViewById(R.id.progress);
         RecyclerView mRecyclerView = mRootView.findViewById(R.id.recycler_view);
         mRecyclerView.setLayoutManager(new GridLayoutManager(requireActivity(), RecyclerViewData.getSpanCount(4, 2, requireActivity())));
-        RecyclerViewData.loadInstalledApps(mProgress, mRecyclerView, requireActivity());
+        new InstalledAppsLoadingTask(mProgress, mRecyclerView, requireActivity()).execute();
 
         return mRootView;
     }

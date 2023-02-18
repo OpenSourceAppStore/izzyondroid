@@ -1,13 +1,11 @@
 package in.sunilpaulmathew.izzyondroid.fragments;
 
-import android.app.Activity;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.inputmethod.InputMethodManager;
 import android.widget.ProgressBar;
 
 import androidx.activity.OnBackPressedCallback;
@@ -23,6 +21,7 @@ import com.google.android.material.textview.MaterialTextView;
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.RecyclerViewData;
+import in.sunilpaulmathew.izzyondroid.utils.tasks.CategoriesLoadingTask;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -46,17 +45,17 @@ public class CategoriesFragment extends Fragment {
         mTitle.setText(RecyclerViewData.getCategories(requireActivity()).get(Common.getTabPosition()).getTitle());
 
         mRecyclerView.setLayoutManager(new GridLayoutManager(requireActivity(), RecyclerViewData.getSpanCount(6, 3, requireActivity())));
-        RecyclerViewData.loadCategories(RecyclerViewData.getCategories(requireActivity()).get(Common.getTabPosition()).getTitle(), mProgress, mRecyclerView, requireActivity());
+        new CategoriesLoadingTask(RecyclerViewData.getCategories(requireActivity()).get(Common.getTabPosition()).getTitle(), mProgress, mRecyclerView, requireActivity()).execute();
 
         mSearch.setOnClickListener(v -> {
             if (mSearchWord.getVisibility() == View.VISIBLE) {
                 mSearchWord.setVisibility(View.GONE);
                 mTitle.setVisibility(View.VISIBLE);
-                toggleKeyboard(0);
+                Common.toggleKeyboard(mSearchWord, 0, requireActivity());
             } else {
                 mSearchWord.setVisibility(View.VISIBLE);
                 mTitle.setVisibility(View.GONE);
-                toggleKeyboard(1);
+                Common.toggleKeyboard(mSearchWord, 1, requireActivity());
             }
         });
 
@@ -72,7 +71,7 @@ public class CategoriesFragment extends Fragment {
             @Override
             public void afterTextChanged(Editable s) {
                 Common.setSearchText(s.toString().toLowerCase());
-                RecyclerViewData.loadCategories(RecyclerViewData.getCategories(requireActivity()).get(Common.getTabPosition()).getTitle(), mProgress, mRecyclerView, requireActivity());
+                new CategoriesLoadingTask(RecyclerViewData.getCategories(requireActivity()).get(Common.getTabPosition()).getTitle(), mProgress, mRecyclerView, requireActivity()).execute();
             }
         });
 
@@ -87,7 +86,7 @@ public class CategoriesFragment extends Fragment {
                 if (Common.getSearchText() != null && !Common.getSearchText().isEmpty()) {
                     Common.setSearchText(null);
                     mSearchWord.setText(null);
-                    RecyclerViewData.loadCategories(RecyclerViewData.getCategories(requireActivity()).get(Common.getTabPosition()).getTitle(), mProgress, mRecyclerView, requireActivity());
+                    new CategoriesLoadingTask(RecyclerViewData.getCategories(requireActivity()).get(Common.getTabPosition()).getTitle(), mProgress, mRecyclerView, requireActivity()).execute();
                 } if (mSearchWord.getVisibility() == View.VISIBLE) {
                     mSearchWord.setVisibility(View.GONE);
                     mTitle.setVisibility(View.VISIBLE);
@@ -98,17 +97,6 @@ public class CategoriesFragment extends Fragment {
         });
 
         return mRootView;
-    }
-
-    private void toggleKeyboard(int mode) {
-        InputMethodManager imm = (InputMethodManager) requireActivity().getSystemService(Activity.INPUT_METHOD_SERVICE);
-        if (mode == 1) {
-            if (mSearchWord.requestFocus()) {
-                imm.showSoftInput(mSearchWord, InputMethodManager.SHOW_IMPLICIT);
-            }
-        } else {
-            imm.hideSoftInputFromWindow(mSearchWord.getWindowToken(), 0);
-        }
     }
 
 }

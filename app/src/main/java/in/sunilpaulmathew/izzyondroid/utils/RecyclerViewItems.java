@@ -16,14 +16,14 @@ public class RecyclerViewItems implements Serializable {
     private final String mAuthorName, mAuthorEmail, mAuthorWeb, mDescription, mDonation, mLicence, mPackageName,
             mSource, mSummary, mTitle, mUrl, mVersion, mWhatsNew;
 
-    public RecyclerViewItems(JSONObject rawData, String authorName, String authoremail, String authorweb,
+    public RecyclerViewItems(JSONObject rawData, String authorName, String authorEmail, String authorWeb,
                              String description, String donation, String licence, long added, long lastUpdated,
                              String packageName, String source, String summary, String title, String url, String version,
                              String whatsNew, JSONArray phoneScreenshots) {
         this.mRawData = rawData;
         this.mAuthorName = authorName;
-        this.mAuthorEmail = authoremail;
-        this.mAuthorWeb = authorweb;
+        this.mAuthorEmail = authorEmail;
+        this.mAuthorWeb = authorWeb;
         this.mDescription = description;
         this.mDonation = donation;
         this.mLicence = licence;

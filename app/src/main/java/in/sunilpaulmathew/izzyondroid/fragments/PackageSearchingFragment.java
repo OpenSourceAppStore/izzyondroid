@@ -45,7 +45,7 @@ public class PackageSearchingFragment extends Fragment {
 
         loadUI(mProgress, mRecyclerView);
 
-        mSearchWord.requestFocus();
+        Common.toggleKeyboard(mSearchWord, 1, requireActivity());
 
         mSearchWord.addTextChangedListener(new TextWatcher() {
             @Override

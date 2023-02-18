@@ -13,6 +13,7 @@ import com.google.android.material.textview.MaterialTextView;
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.RecyclerViewData;
+import in.sunilpaulmathew.izzyondroid.utils.tasks.DeveloperAppsLoadingTask;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on September 02, 2021
@@ -32,7 +33,7 @@ public class DeveloperActivity extends AppCompatActivity {
         mTitle.setText(getString(R.string.apps_by_developer, Common.getAuthorName()));
 
         mRecyclerView.setLayoutManager(new GridLayoutManager(this, RecyclerViewData.getSpanCount(6, 3, this)));
-        RecyclerViewData.loadDeveloperApps(mProgress, mRecyclerView, this);
+        new DeveloperAppsLoadingTask(mProgress, mRecyclerView, this).execute();
 
         mBack.setOnClickListener(v -> finish());
     }

@@ -56,7 +56,7 @@ public class MainActivity extends AppCompatActivity {
         ViewPager mViewPager = findViewById(R.id.view_pager);
 
         if (Common.getIndexFile(this).exists()) {
-            if (Common.getRawRawDate() == null) {
+            if (Common.getRawData() == null) {
                 new sExecutor() {
 
                     @Override
