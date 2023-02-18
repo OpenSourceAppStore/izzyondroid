@@ -44,7 +44,7 @@ public class SettingsFragment extends Fragment {
         SettingsAdapter mRecycleViewAdapter = new SettingsAdapter(getData());
         mRecyclerView.setAdapter(mRecycleViewAdapter);
 
-        mCopyright.setText(getString(R.string.copyright, "2021-2022, sunilpaulmathew"));
+        mCopyright.setText(getString(R.string.copyright, "2023-2024, sunilpaulmathew"));
         mVersion.setText(getString(R.string.version, BuildConfig.VERSION_NAME));
 
         mIzzy.setOnClickListener(v -> sUtils.launchUrl("https://apt.izzysoft.de/fdroid/repo", requireActivity()));

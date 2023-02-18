@@ -1,4 +1,0 @@
-* Integrated with Shizuku API (optional).
-* Improved APK installation.
-* Updated build tools and dependencies.
-* Miscellaneous changes.
