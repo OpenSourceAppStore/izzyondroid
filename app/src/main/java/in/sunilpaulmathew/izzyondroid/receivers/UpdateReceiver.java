@@ -6,7 +6,7 @@ import android.content.Intent;
 
 import in.sunilpaulmathew.izzyondroid.utils.AppSettings;
 import in.sunilpaulmathew.izzyondroid.utils.PackageData;
-import in.sunilpaulmathew.sCommon.Utils.sExecutor;
+import in.sunilpaulmathew.sCommon.CommonUtils.sExecutor;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on June 18, 2022

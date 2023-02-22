@@ -23,8 +23,8 @@ import java.util.List;
 import java.util.Objects;
 
 import in.sunilpaulmathew.izzyondroid.R;
-import in.sunilpaulmathew.sCommon.Utils.sJSONUtils;
-import in.sunilpaulmathew.sCommon.Utils.sUtils;
+import in.sunilpaulmathew.sCommon.FileUtils.sFileUtils;
+import in.sunilpaulmathew.sCommon.JsonUtils.sJSONUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -209,7 +209,7 @@ public class PackageData {
                         progressBar.setProgress((int) Common.getIndexFile(context).length());
                     }
                 }
-                Common.setJSONObject(sUtils.read(Common.getIndexFile(context)));
+                Common.setJSONObject(sFileUtils.read(Common.getIndexFile(context)));
                 if (textView != null) {
                     new Handler(Looper.getMainLooper()).post(() -> textView.setText(context.getString(R.string.loading)));
                 }
@@ -218,7 +218,7 @@ public class PackageData {
             }
             AppSettings.configureUpdateCheck(context);
         } else {
-            Common.setJSONObject(sUtils.read(Common.getIndexFile(context)));
+            Common.setJSONObject(sFileUtils.read(Common.getIndexFile(context)));
             Common.setRawData(getRawData(progressBar));
         }
     }

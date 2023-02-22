@@ -16,8 +16,9 @@ import java.lang.ref.WeakReference;
 
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
-import in.sunilpaulmathew.sCommon.Utils.sAPKUtils;
-import in.sunilpaulmathew.sCommon.Utils.sUtils;
+import in.sunilpaulmathew.sCommon.APKUtils.sAPKUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
+import in.sunilpaulmathew.sCommon.ThemeUtils.sThemeUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -43,7 +44,7 @@ public class InstallerActivity extends AppCompatActivity {
 
         String mPath = getIntent().getStringExtra(PATH_INTENT);
         mTitle.setText(getString(R.string.installing, sAPKUtils.getAPKName(mPath,this)));
-        mIcon.setImageDrawable(sAPKUtils.getAPKIcon(mPath,this));
+        mIcon.setImageDrawable(sAPKUtils.getAPKIcon(mPath, (sThemeUtils.isDarkTheme(this) ? R.color.colorWhite : R.color.colorBlack), this));
 
         mOpen.setOnClickListener(v -> {
             Intent launchIntent = getPackageManager().getLaunchIntentForPackage(Common.getPackageName());
@@ -74,7 +75,7 @@ public class InstallerActivity extends AppCompatActivity {
                         break;
                     }
                     activity.runOnUiThread(() -> {
-                        String installationStatus = sUtils.getString("installationStatus", "waiting", activity);
+                        String installationStatus = sCommonUtils.getString("installationStatus", "waiting", activity);
                         if (!installationStatus.equals("waiting")) {
                             mStatus.setText(installationStatus);
                             mProgress.setVisibility(View.GONE);
@@ -92,7 +93,7 @@ public class InstallerActivity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
-        if (sUtils.getString("installationStatus", "waiting", this).equals("waiting")) {
+        if (sCommonUtils.getString("installationStatus", "waiting", this).equals("waiting")) {
             return;
         }
         super.onBackPressed();

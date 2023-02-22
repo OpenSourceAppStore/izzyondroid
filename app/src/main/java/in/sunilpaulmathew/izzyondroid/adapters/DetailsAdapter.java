@@ -14,8 +14,8 @@ import java.util.List;
 
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
-import in.sunilpaulmathew.sCommon.Utils.sSerializableItems;
-import in.sunilpaulmathew.sCommon.Utils.sUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sSerializableItems;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -61,7 +61,7 @@ public class DetailsAdapter extends RecyclerView.Adapter<DetailsAdapter.ViewHold
         public void onClick(View view) {
             if (Common.isDownloading()) return;
             if (data.get(getAdapterPosition()).getTextThree() != null) {
-                sUtils.launchUrl(data.get(getAdapterPosition()).getTextThree(), (Activity) view.getContext());
+                sCommonUtils.launchUrl(data.get(getAdapterPosition()).getTextThree(), (Activity) view.getContext());
             }
         }
     }

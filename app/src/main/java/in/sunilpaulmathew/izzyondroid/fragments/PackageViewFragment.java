@@ -43,10 +43,12 @@ import in.sunilpaulmathew.izzyondroid.adapters.DetailsAdapter;
 import in.sunilpaulmathew.izzyondroid.adapters.ScreenshotsAdapter;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.tasks.APKDownloadingTask;
-import in.sunilpaulmathew.sCommon.Utils.sAPKUtils;
-import in.sunilpaulmathew.sCommon.Utils.sPackageUtils;
-import in.sunilpaulmathew.sCommon.Utils.sSerializableItems;
-import in.sunilpaulmathew.sCommon.Utils.sUtils;
+import in.sunilpaulmathew.sCommon.APKUtils.sAPKUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sSerializableItems;
+import in.sunilpaulmathew.sCommon.FileUtils.sFileUtils;
+import in.sunilpaulmathew.sCommon.PackageUtils.sPackageUtils;
+import in.sunilpaulmathew.sCommon.ThemeUtils.sThemeUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -108,7 +110,7 @@ public class PackageViewFragment extends Fragment {
         Picasso.get().load(Common.getAppIconURL()).into(mAppImage);
         mAuthorName.setText(Common.getAuthorName());
 
-        if (!sUtils.isDarkTheme(requireActivity())) {
+        if (!sThemeUtils.isDarkTheme(requireActivity())) {
             mWhatsNewCard.setCardBackgroundColor(Color.LTGRAY);
             mScreenshotCard.setCardBackgroundColor(Color.LTGRAY);
             mDescriptionCard.setCardBackgroundColor(Color.LTGRAY);
@@ -129,7 +131,7 @@ public class PackageViewFragment extends Fragment {
             mSettings.setVisibility(View.VISIBLE);
             if (sAPKUtils.getVersionCode(sPackageUtils.getSourceDir(Common.getPackageName(), requireActivity()), requireActivity()) < Integer.parseInt(Common.getVersionCode())) {
                 mButtonOneTxt.setText(R.string.update);
-                mButtonOneTxt.setTextColor(sUtils.getColor(R.color.colorAccent, requireActivity()));
+                mButtonOneTxt.setTextColor(sCommonUtils.getColor(R.color.colorAccent, requireActivity()));
             } else {
                 mButtonOneTxt.setText(R.string.open);
                 mButtonOneTxt.setTextColor(Color.GREEN);
@@ -165,13 +167,13 @@ public class PackageViewFragment extends Fragment {
                 PopupMenu popupMenu = new PopupMenu(requireActivity(), mSettings);
                 Menu menu = popupMenu.getMenu();
                 menu.add(Menu.NONE, 0, Menu.NONE, getString(R.string.ignore_updates)).setCheckable(true).setChecked(
-                        sUtils.exist(mIgnoreFile));
+                        sFileUtils.exist(mIgnoreFile));
                 popupMenu.setOnMenuItemClickListener(item -> {
                     if (item.getItemId() == 0) {
-                        if (sUtils.exist(mIgnoreFile)) {
-                            sUtils.delete(mIgnoreFile);
+                        if (sFileUtils.exist(mIgnoreFile)) {
+                            sFileUtils.delete(mIgnoreFile);
                         } else {
-                            sUtils.create(Common.getPackageName(), mIgnoreFile);
+                            sFileUtils.create(Common.getPackageName(), mIgnoreFile);
                         }
                     }
                     return false;
@@ -260,7 +262,7 @@ public class PackageViewFragment extends Fragment {
                 if (mButtonsLayout.getVisibility() == View.VISIBLE) {
                     requireActivity().finish();
                 } else {
-                    sUtils.snackBar(requireActivity().findViewById(android.R.id.content), getString(R.string.downloading_progress));
+                    sCommonUtils.snackBar(requireActivity().findViewById(android.R.id.content), getString(R.string.downloading_progress));
                 }
             }
         });

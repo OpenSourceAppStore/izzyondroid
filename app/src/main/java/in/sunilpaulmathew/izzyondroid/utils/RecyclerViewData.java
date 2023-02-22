@@ -9,8 +9,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import in.sunilpaulmathew.izzyondroid.R;
-import in.sunilpaulmathew.sCommon.Utils.sPackageUtils;
-import in.sunilpaulmathew.sCommon.Utils.sUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
+import in.sunilpaulmathew.sCommon.PackageUtils.sPackageUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -56,7 +56,7 @@ public class RecyclerViewData {
 
     public static List<RecyclerViewItems> getLatest(Context context) {
         List<RecyclerViewItems> mData = new ArrayList<>();
-        long timeFrame = sUtils.getLong("latestTimeFrame", 240, context);
+        long timeFrame = sCommonUtils.getLong("latestTimeFrame", 240, context);
         for (RecyclerViewItems item : Common.getRawData()) {
             if (System.currentTimeMillis() < timeFrame * 60 * 60 * 1000 + item.getLastUpdated()) {
                 mData.add(item);
@@ -91,18 +91,18 @@ public class RecyclerViewData {
 
     public static List<CategoryMenuItems> getCategories(Context context) {
         List<CategoryMenuItems> mData = new ArrayList<>();
-        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_system, context), sUtils.getColor(R.color.colorAccent, context), "System"));
-        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_multimedia, context), sUtils.getColor(R.color.colorRed, context), "Multimedia"));
-        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_connectivity, context), sUtils.getColor(R.color.colorTeal, context), "Connectivity"));
-        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_science, context), sUtils.getColor(R.color.colorBrown, context), "Science & Education"));
-        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_phone, context), sUtils.getColor(R.color.colorBlueGrey, context), "Phone & SMS"));
-        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_development, context), sUtils.getColor(R.color.colorPink, context), "Development"));
-        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_security, context), sUtils.getColor(R.color.colorPurple, context), "Security"));
-        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_network, context), sUtils.getColor(R.color.colorAccent, context), "Internet"));
-        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_reading, context), sUtils.getColor(R.color.colorRed, context), "Reading"));
-        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_office, context), sUtils.getColor(R.color.colorOrange, context), "Office"));
-        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_games, context), sUtils.getColor(R.color.colorBrown, context), "Games"));
-        mData.add(new CategoryMenuItems(sUtils.getDrawable(R.drawable.ic_food, context), sUtils.getColor(R.color.colorGreen, context), "Food"));
+        mData.add(new CategoryMenuItems(sCommonUtils.getDrawable(R.drawable.ic_system, context), sCommonUtils.getColor(R.color.colorAccent, context), "System"));
+        mData.add(new CategoryMenuItems(sCommonUtils.getDrawable(R.drawable.ic_multimedia, context), sCommonUtils.getColor(R.color.colorRed, context), "Multimedia"));
+        mData.add(new CategoryMenuItems(sCommonUtils.getDrawable(R.drawable.ic_connectivity, context), sCommonUtils.getColor(R.color.colorTeal, context), "Connectivity"));
+        mData.add(new CategoryMenuItems(sCommonUtils.getDrawable(R.drawable.ic_science, context), sCommonUtils.getColor(R.color.colorBrown, context), "Science & Education"));
+        mData.add(new CategoryMenuItems(sCommonUtils.getDrawable(R.drawable.ic_phone, context), sCommonUtils.getColor(R.color.colorBlueGrey, context), "Phone & SMS"));
+        mData.add(new CategoryMenuItems(sCommonUtils.getDrawable(R.drawable.ic_development, context), sCommonUtils.getColor(R.color.colorPink, context), "Development"));
+        mData.add(new CategoryMenuItems(sCommonUtils.getDrawable(R.drawable.ic_security, context), sCommonUtils.getColor(R.color.colorPurple, context), "Security"));
+        mData.add(new CategoryMenuItems(sCommonUtils.getDrawable(R.drawable.ic_network, context), sCommonUtils.getColor(R.color.colorAccent, context), "Internet"));
+        mData.add(new CategoryMenuItems(sCommonUtils.getDrawable(R.drawable.ic_reading, context), sCommonUtils.getColor(R.color.colorRed, context), "Reading"));
+        mData.add(new CategoryMenuItems(sCommonUtils.getDrawable(R.drawable.ic_office, context), sCommonUtils.getColor(R.color.colorOrange, context), "Office"));
+        mData.add(new CategoryMenuItems(sCommonUtils.getDrawable(R.drawable.ic_games, context), sCommonUtils.getColor(R.color.colorBrown, context), "Games"));
+        mData.add(new CategoryMenuItems(sCommonUtils.getDrawable(R.drawable.ic_food, context), sCommonUtils.getColor(R.color.colorGreen, context), "Food"));
         return mData;
     }
 

@@ -14,8 +14,8 @@ import in.sunilpaulmathew.izzyondroid.MainActivity;
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.PackageData;
-import in.sunilpaulmathew.sCommon.Utils.sExecutor;
-import in.sunilpaulmathew.sCommon.Utils.sUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sExecutor;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 28, 2021
@@ -55,7 +55,7 @@ public class WelcomeActivity extends AppCompatActivity {
                     startActivity(intent);
                     finish();
                 } else {
-                    sUtils.snackBar(mStartCard, getString(R.string.initializing_failed)).show();
+                    sCommonUtils.snackBar(mStartCard, getString(R.string.initializing_failed)).show();
                     mMainText.setText(getString(R.string.welcome_message));
                     mStartCard.setVisibility(View.VISIBLE);
                     mProgress.setVisibility(View.GONE);

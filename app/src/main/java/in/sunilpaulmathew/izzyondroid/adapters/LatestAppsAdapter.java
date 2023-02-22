@@ -19,9 +19,9 @@ import java.util.List;
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.RecyclerViewItems;
-import in.sunilpaulmathew.sCommon.Utils.sAPKUtils;
-import in.sunilpaulmathew.sCommon.Utils.sPackageUtils;
-import in.sunilpaulmathew.sCommon.Utils.sUtils;
+import in.sunilpaulmathew.sCommon.APKUtils.sAPKUtils;
+import in.sunilpaulmathew.sCommon.PackageUtils.sPackageUtils;
+import in.sunilpaulmathew.sCommon.ThemeUtils.sThemeUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -46,7 +46,7 @@ public class LatestAppsAdapter extends RecyclerView.Adapter<LatestAppsAdapter.Vi
             holder.mName.setText(data.get(position).getTitle());
             holder.mSummary.setText(data.get(position).getSummary());
             Picasso.get().load(data.get(position).getImageUrl()).placeholder(R.drawable.ic_android).into(holder.mIcon);
-            if (!sUtils.isDarkTheme(holder.mMainCard.getContext())) {
+            if (!sThemeUtils.isDarkTheme(holder.mMainCard.getContext())) {
                 holder.mMainCard.setCardBackgroundColor(Color.LTGRAY);
             }
             if (sPackageUtils.isPackageInstalled(data.get(position).getPackageName(), holder.mMenuIcon.getContext()) && sAPKUtils.getVersionCode(

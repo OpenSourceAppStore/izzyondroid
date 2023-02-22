@@ -8,10 +8,10 @@ import java.io.File;
 import in.sunilpaulmathew.izzyondroid.activities.InstallerActivity;
 import in.sunilpaulmathew.izzyondroid.services.InstallerService;
 import in.sunilpaulmathew.izzyondroid.utils.ShizukuInstaller;
-import in.sunilpaulmathew.sCommon.Utils.sExecutor;
-import in.sunilpaulmathew.sCommon.Utils.sInstallerParams;
-import in.sunilpaulmathew.sCommon.Utils.sInstallerUtils;
-import in.sunilpaulmathew.sCommon.Utils.sUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sExecutor;
+import in.sunilpaulmathew.sCommon.InstallerUtils.sInstallerParams;
+import in.sunilpaulmathew.sCommon.InstallerUtils.sInstallerUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -28,7 +28,7 @@ public class APKInstallingTask extends sExecutor {
 
     @Override
     public void onPreExecute() {
-        sUtils.saveString("installationStatus", "waiting", mActivity);
+        sCommonUtils.saveString("installationStatus", "waiting", mActivity);
         Intent installIntent = new Intent(mActivity, InstallerActivity.class);
         installIntent.putExtra(InstallerActivity.PATH_INTENT, mAPKFile.getAbsolutePath());
         mActivity.startActivity(installIntent);

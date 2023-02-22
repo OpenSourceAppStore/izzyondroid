@@ -19,7 +19,7 @@ import java.util.List;
 
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.activities.PackageViewActivity;
-import in.sunilpaulmathew.sCommon.Utils.sUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -92,11 +92,11 @@ public class Common {
     }
 
     public static long getUCTimeStamp(Context context) {
-        return sUtils.getLong("ucTimeStamp", 0, context);
+        return sCommonUtils.getLong("ucTimeStamp", 0, context);
     }
 
     public static int getInterval(Context context) {
-        return sUtils.getInt("updateInterval", 24, context) * 60 * 60 * 1000;
+        return sCommonUtils.getInt("updateInterval", 24, context) * 60 * 60 * 1000;
     }
 
     public static String getAddedTime() {

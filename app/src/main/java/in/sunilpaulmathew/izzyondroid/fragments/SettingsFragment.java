@@ -20,9 +20,9 @@ import in.sunilpaulmathew.izzyondroid.BuildConfig;
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.adapters.SettingsAdapter;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
-import in.sunilpaulmathew.sCommon.Utils.sSerializableItems;
-import in.sunilpaulmathew.sCommon.Utils.sThemeUtils;
-import in.sunilpaulmathew.sCommon.Utils.sUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sSerializableItems;
+import in.sunilpaulmathew.sCommon.ThemeUtils.sThemeUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -47,7 +47,7 @@ public class SettingsFragment extends Fragment {
         mCopyright.setText(getString(R.string.copyright, "2023-2024, sunilpaulmathew"));
         mVersion.setText(getString(R.string.version, BuildConfig.VERSION_NAME));
 
-        mIzzy.setOnClickListener(v -> sUtils.launchUrl("https://apt.izzysoft.de/fdroid/repo", requireActivity()));
+        mIzzy.setOnClickListener(v -> sCommonUtils.launchUrl("https://apt.izzysoft.de/fdroid/repo", requireActivity()));
 
         return mRootView;
     }
@@ -55,19 +55,19 @@ public class SettingsFragment extends Fragment {
     @SuppressLint("StringFormatMatches")
     private ArrayList <sSerializableItems> getData() {
         ArrayList <sSerializableItems> mData = new ArrayList<>();
-        mData.add(new sSerializableItems(sUtils.getDrawable(R.drawable.ic_theme, requireActivity()), getString(R.string.app_theme),
+        mData.add(new sSerializableItems(sCommonUtils.getDrawable(R.drawable.ic_theme, requireActivity()), getString(R.string.app_theme),
                 sThemeUtils.getAppTheme(requireActivity()), null));
-        mData.add(new sSerializableItems(sUtils.getDrawable(R.drawable.ic_update, requireActivity()), getString(R.string.update_check_interval),
-                getString(R.string.update_check_interval_summary, sUtils.getInt("updateInterval", 24, requireActivity())), null));
-        mData.add(new sSerializableItems(sUtils.getDrawable(R.drawable.ic_update, requireActivity()), getString(R.string.latest_timeframe),
-                getString(R.string.update_check_interval_summary, sUtils.getLong("latestTimeFrame", 240, requireActivity())), null));
-        mData.add(new sSerializableItems(sUtils.getDrawable(R.drawable.ic_refresh, requireActivity()), getString(R.string.refresh_repo),
-                getString(R.string.refresh_repo_summary, Common.getAdjustedDate(sUtils.getLong("ucTimeStamp", 0, requireActivity()))), null));
-        mData.add(new sSerializableItems(sUtils.getDrawable(R.drawable.ic_gitlab, requireActivity()), getString(R.string.source_code),
+        mData.add(new sSerializableItems(sCommonUtils.getDrawable(R.drawable.ic_update, requireActivity()), getString(R.string.update_check_interval),
+                getString(R.string.update_check_interval_summary, sCommonUtils.getInt("updateInterval", 24, requireActivity())), null));
+        mData.add(new sSerializableItems(sCommonUtils.getDrawable(R.drawable.ic_update, requireActivity()), getString(R.string.latest_timeframe),
+                getString(R.string.update_check_interval_summary, sCommonUtils.getLong("latestTimeFrame", 240, requireActivity())), null));
+        mData.add(new sSerializableItems(sCommonUtils.getDrawable(R.drawable.ic_refresh, requireActivity()), getString(R.string.refresh_repo),
+                getString(R.string.refresh_repo_summary, Common.getAdjustedDate(sCommonUtils.getLong("ucTimeStamp", 0, requireActivity()))), null));
+        mData.add(new sSerializableItems(sCommonUtils.getDrawable(R.drawable.ic_gitlab, requireActivity()), getString(R.string.source_code),
                 getString(R.string.source_code_summary), "https://gitlab.com/sunilpaulmathew/izzyondroid"));
-        mData.add(new sSerializableItems(sUtils.getDrawable(R.drawable.ic_translate, requireActivity()), getString(R.string.translations),
+        mData.add(new sSerializableItems(sCommonUtils.getDrawable(R.drawable.ic_translate, requireActivity()), getString(R.string.translations),
                 getString(R.string.translations), null));
-        mData.add(new sSerializableItems(sUtils.getDrawable(R.drawable.ic_donation, requireActivity()), getString(R.string.donations),
+        mData.add(new sSerializableItems(sCommonUtils.getDrawable(R.drawable.ic_donation, requireActivity()), getString(R.string.donations),
                 getString(R.string.donations_Summary), "https://www.paypal.me/menacherry"));
         return mData;
     }

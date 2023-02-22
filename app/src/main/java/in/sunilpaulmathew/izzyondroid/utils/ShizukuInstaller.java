@@ -7,7 +7,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.InputStreamReader;
 
-import in.sunilpaulmathew.sCommon.Utils.sUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
 import rikka.shizuku.Shizuku;
 import rikka.shizuku.ShizukuRemoteProcess;
 
@@ -48,7 +48,7 @@ public class ShizukuInstaller {
 
     public static void installAPK(File apkFile, Context context) {
         runCommand("cp " + apkFile.getAbsolutePath() + " /data/local/tmp/APK.apk");
-        sUtils.saveString("installationStatus", runCommand("pm install /data/local/tmp/APK.apk"), context);
+        sCommonUtils.saveString("installationStatus", runCommand("pm install /data/local/tmp/APK.apk"), context);
         runCommand("rm -r /data/local/tmp/APK.apk");
     }
 

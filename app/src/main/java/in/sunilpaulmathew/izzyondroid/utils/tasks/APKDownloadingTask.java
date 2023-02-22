@@ -17,8 +17,9 @@ import java.net.URLConnection;
 
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
-import in.sunilpaulmathew.sCommon.Utils.sExecutor;
-import in.sunilpaulmathew.sCommon.Utils.sUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sExecutor;
+import in.sunilpaulmathew.sCommon.FileUtils.sFileUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on February 18, 2023
@@ -50,7 +51,7 @@ public class APKDownloadingTask extends sExecutor {
         mButtonsLayout.setVisibility(View.GONE);
         mProgressLayout.setVisibility(View.VISIBLE);
         if (mFile.exists()) {
-            sUtils.delete(mFile);
+            sFileUtils.delete(mFile);
         }
     }
 
@@ -79,7 +80,7 @@ public class APKDownloadingTask extends sExecutor {
         } else {
             mProgressLayout.setVisibility(View.GONE);
             mButtonsLayout.setVisibility(View.VISIBLE);
-            sUtils.snackBar(mActivity.findViewById(android.R.id.content), mActivity.getString(R.string.download_failed)).show();
+            sCommonUtils.snackBar(mActivity.findViewById(android.R.id.content), mActivity.getString(R.string.download_failed)).show();
         }
         Common.isDownloading(false);
     }

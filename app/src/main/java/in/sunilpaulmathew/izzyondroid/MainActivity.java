@@ -27,10 +27,10 @@ import in.sunilpaulmathew.izzyondroid.utils.AppSettings;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.PackageData;
 import in.sunilpaulmathew.sCommon.Adapters.sPagerAdapter;
-import in.sunilpaulmathew.sCommon.Utils.sCrashReporterUtils;
-import in.sunilpaulmathew.sCommon.Utils.sExecutor;
-import in.sunilpaulmathew.sCommon.Utils.sThemeUtils;
-import in.sunilpaulmathew.sCommon.Utils.sUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sExecutor;
+import in.sunilpaulmathew.sCommon.CrashReporter.sCrashReporter;
+import in.sunilpaulmathew.sCommon.ThemeUtils.sThemeUtils;
 import rikka.shizuku.Shizuku;
 
 /*
@@ -47,7 +47,10 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        new sCrashReporterUtils(sUtils.getColor(R.color.colorAccent, this), 20, this).initialize();
+        sCrashReporter crashReporter = new sCrashReporter(this);
+        crashReporter.setAccentColor(sCommonUtils.getColor(R.color.colorAccent, this));
+        crashReporter.setTitleSize(20);
+        crashReporter.initialize();
 
         BottomNavigationView mBottomNav = findViewById(R.id.bottom_navigation);
         LinearLayoutCompat mProgressLayout = findViewById(R.id.progress_layout);
@@ -135,13 +138,13 @@ public class MainActivity extends AppCompatActivity {
             }
         });
         if (Shizuku.pingBinder() && Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED
-                && sUtils.getBoolean("request_shizuku", true, this)) {
+                && sCommonUtils.getBoolean("request_shizuku", true, this)) {
             new MaterialAlertDialogBuilder(this)
                     .setCancelable(false)
                     .setIcon(R.mipmap.ic_launcher)
                     .setTitle(getString(R.string.app_name))
                     .setMessage(getString(R.string.shizuku_permission_message))
-                    .setNegativeButton(getString(R.string.never_show), (dialogInterface, i) -> sUtils.saveBoolean(
+                    .setNegativeButton(getString(R.string.never_show), (dialogInterface, i) -> sCommonUtils.saveBoolean(
                             "request_shizuku", false, this))
                     .setPositiveButton(getString(R.string.request_permission), (dialogInterface, i) -> Shizuku
                             .requestPermission(0)
@@ -165,7 +168,7 @@ public class MainActivity extends AppCompatActivity {
             mExit = false;
             super.onBackPressed();
         } else {
-            sUtils.snackBar(findViewById(android.R.id.content), getString(R.string.press_back)).show();
+            sCommonUtils.snackBar(findViewById(android.R.id.content), getString(R.string.press_back)).show();
             mExit = true;
             new Handler().postDelayed(() -> mExit = false, 2000);
         }

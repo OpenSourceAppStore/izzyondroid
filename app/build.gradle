@@ -28,7 +28,20 @@ android {
 
 dependencies {
     implementation 'com.google.android.material:material:1.8.0'
-    implementation 'com.github.sunilpaulmathew:sCommon:bd146daf23'
+
+    def sCommon_Version = '380ea91262'
+    implementation "com.github.sunilpaulmathew.sCommon:adapters:${sCommon_Version}"
+    implementation "com.github.sunilpaulmathew.sCommon:apkutils:${sCommon_Version}"
+    implementation "com.github.sunilpaulmathew.sCommon:commonutils:${sCommon_Version}"
+    implementation "com.github.sunilpaulmathew.sCommon:crashreporter:${sCommon_Version}"
+    implementation "com.github.sunilpaulmathew.sCommon:dialogs:${sCommon_Version}"
+    implementation "com.github.sunilpaulmathew.sCommon:fileutils:${sCommon_Version}"
+    implementation "com.github.sunilpaulmathew.sCommon:jsonutils:${sCommon_Version}"
+    implementation "com.github.sunilpaulmathew.sCommon:installerutils:${sCommon_Version}"
+    implementation "com.github.sunilpaulmathew.sCommon:packageutils:${sCommon_Version}"
+    implementation "com.github.sunilpaulmathew.sCommon:themeutils:${sCommon_Version}"
+    implementation "com.github.sunilpaulmathew.sCommon:translatorutils:${sCommon_Version}"
+
     implementation 'com.squareup.picasso:picasso:2.71828'
     implementation "dev.rikka.shizuku:api:12.1.0"
     implementation "dev.rikka.shizuku:provider:12.1.0"

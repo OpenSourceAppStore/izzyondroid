@@ -9,8 +9,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import in.sunilpaulmathew.izzyondroid.adapters.LatestAppsAdapter;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.RecyclerViewData;
-import in.sunilpaulmathew.sCommon.Utils.sExecutor;
-import in.sunilpaulmathew.sCommon.Utils.sUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sExecutor;
+import in.sunilpaulmathew.sCommon.FileUtils.sFileUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on February 18, 2023
@@ -35,7 +35,7 @@ public class LatestAppsLoadingTask extends sExecutor {
     @Override
     public void doInBackground() {
         if (Common.getJSONObject() == null) {
-            Common.setJSONObject(sUtils.read(Common.getIndexFile(mActivity)));
+            Common.setJSONObject(sFileUtils.read(Common.getIndexFile(mActivity)));
         }
     }
 

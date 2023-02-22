@@ -18,11 +18,11 @@ import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.utils.AppSettings;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.PackageData;
-import in.sunilpaulmathew.sCommon.Utils.sExecutor;
-import in.sunilpaulmathew.sCommon.Utils.sSerializableItems;
-import in.sunilpaulmathew.sCommon.Utils.sThemeUtils;
-import in.sunilpaulmathew.sCommon.Utils.sTranslatorUtils;
-import in.sunilpaulmathew.sCommon.Utils.sUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sExecutor;
+import in.sunilpaulmathew.sCommon.CommonUtils.sSerializableItems;
+import in.sunilpaulmathew.sCommon.ThemeUtils.sThemeUtils;
+import in.sunilpaulmathew.sCommon.TranslatorUtils.sTranslatorUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -47,7 +47,7 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
             holder.mName.setText(data.get(position).getTextOne());
             holder.mSummary.setText(data.get(position).getTextTwo());
             holder.mIcon.setImageDrawable(data.get(position).getIcon());
-            holder.mIcon.setColorFilter(sUtils.getColor(R.color.colorAccent, holder.mIcon.getContext()));
+            holder.mIcon.setColorFilter(sCommonUtils.getColor(R.color.colorAccent, holder.mIcon.getContext()));
         } catch (IndexOutOfBoundsException | NullPointerException ignored) {}
     }
 
@@ -73,7 +73,7 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
         @Override
         public void onClick(View view) {
             if (data.get(getAdapterPosition()).getTextThree() != null) {
-                sUtils.launchUrl(data.get(getAdapterPosition()).getTextThree(), (Activity) view.getContext());
+                sCommonUtils.launchUrl(data.get(getAdapterPosition()).getTextThree(), (Activity) view.getContext());
                 return;
             }
             switch (getAdapterPosition()) {
@@ -103,7 +103,7 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
                         @Override
                         public void onPostExecute() {
                             if (Common.getJSONObject() != null) {
-                                mSummary.setText(view.getContext().getString(R.string.refresh_repo_summary, Common.getAdjustedDate(sUtils.getLong("ucTimeStamp", 0, view.getContext()))));
+                                mSummary.setText(view.getContext().getString(R.string.refresh_repo_summary, Common.getAdjustedDate(sCommonUtils.getLong("ucTimeStamp", 0, view.getContext()))));
                                 mProgress.setVisibility(View.GONE);
                                 mProgress.setIndeterminate(true);
                                 mName.setVisibility(View.VISIBLE);
