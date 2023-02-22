@@ -73,7 +73,7 @@ public class MainActivity extends AppCompatActivity {
 
                     @Override
                     public void doInBackground() {
-                        PackageData.acquireRepoData(false, null, mProgressBar, MainActivity.this);
+                        PackageData.acquireRepoData(false, mProgressText, mProgressBar, MainActivity.this);
                     }
 
                     @Override
