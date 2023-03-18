@@ -1,8 +1,10 @@
 package in.sunilpaulmathew.izzyondroid;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.View;
@@ -10,6 +12,7 @@ import android.widget.ProgressBar;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.LinearLayoutCompat;
+import androidx.core.app.ActivityCompat;
 import androidx.viewpager.widget.ViewPager;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -137,18 +140,34 @@ public class MainActivity extends AppCompatActivity {
             public void onPageScrollStateChanged(final int i) {
             }
         });
-        if (Shizuku.pingBinder() && Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED
-                && sCommonUtils.getBoolean("request_shizuku", true, this)) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && checkCallingOrSelfPermission(
+                Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             new MaterialAlertDialogBuilder(this)
                     .setCancelable(false)
                     .setIcon(R.mipmap.ic_launcher)
                     .setTitle(getString(R.string.app_name))
-                    .setMessage(getString(R.string.shizuku_permission_message))
-                    .setNegativeButton(getString(R.string.never_show), (dialogInterface, i) -> sCommonUtils.saveBoolean(
-                            "request_shizuku", false, this))
-                    .setPositiveButton(getString(R.string.request_permission), (dialogInterface, i) -> Shizuku
-                            .requestPermission(0)
+                    .setMessage(getString(R.string.notification_permission_message))
+                    .setNegativeButton(getString(R.string.cancel), (dialogInterface, i) -> {
+                    })
+                    .setPositiveButton(getString(R.string.request_permission), (dialogInterface, i) -> ActivityCompat.requestPermissions(
+                            this, new String[] {
+                                    Manifest.permission.POST_NOTIFICATIONS
+                            }, 0)
                     ).show();
+        } else {
+            if (Shizuku.pingBinder() && Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED
+                    && sCommonUtils.getBoolean("request_shizuku", true, this)) {
+                new MaterialAlertDialogBuilder(this)
+                        .setCancelable(false)
+                        .setIcon(R.mipmap.ic_launcher)
+                        .setTitle(getString(R.string.app_name))
+                        .setMessage(getString(R.string.shizuku_permission_message))
+                        .setNegativeButton(getString(R.string.never_show), (dialogInterface, i) -> sCommonUtils.saveBoolean(
+                                "request_shizuku", false, this))
+                        .setPositiveButton(getString(R.string.request_permission), (dialogInterface, i) -> Shizuku
+                                .requestPermission(0)
+                        ).show();
+            }
         }
 
     }

@@ -30,6 +30,7 @@
     <string name="licence">Licence</string>
     <string name="loading">Loading…</string>
     <string name="never_show">Never Show</string>
+    <string name="notification_permission_message">Inorder to show update information on devices running android TIRAMISU or newer versions, it is necessary to have permission to post notifications granted by the user. If you like to have update notification on IzzyOnDroid, please go ahead with requesting (and granting) the permission by clicking the button provided below.</string>
     <string name="package_name">Package Name</string>
     <string name="press_back">Press \'BACK\' again to exit!</string>
     <string name="refresh_repo">Refresh Repo</string>
