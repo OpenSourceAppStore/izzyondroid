@@ -41,6 +41,7 @@ public class UpdateReceiver extends BroadcastReceiver {
                         .setSmallIcon(R.drawable.ic_update)
                         .setOnlyAlertOnce(true)
                         .setAutoCancel(true)
+                        .setSilent(true)
                         .build();
 
                 mNotificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
