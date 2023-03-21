@@ -24,7 +24,6 @@ import java.util.Objects;
 
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.sCommon.FileUtils.sFileUtils;
-import in.sunilpaulmathew.sCommon.JsonUtils.sJSONUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -39,37 +38,39 @@ public class PackageData {
             for (int i = 0; i < Objects.requireNonNull(getApps()).length(); i++) {
                 try {
                     JSONObject apps = Objects.requireNonNull(getApps()).getJSONObject(i);
-                    if (getAppName(apps.toString()) != null) {
-                        mTitle = getAppName(apps.toString());
+                    if (getAppName(apps) != null) {
+                        mTitle = getAppName(apps);
                     } else {
-                        mTitle = getName(apps.toString());
+                        mTitle = getName(apps);
                     }
-                    if (getIcon(apps.toString()) != null) {
-                        mImageUrl = "https://apt.izzysoft.de/fdroid/repo/icons/" + getIcon(apps.toString());
+                    if (getIcon(apps) != null) {
+                        mImageUrl = "https://apt.izzysoft.de/fdroid/repo/icons/" + getIcon(apps);
                     } else {
-                        mImageUrl = "https://android.izzysoft.de/frepo/" + getAppPackageName(apps.toString()) + "/en-US/icon.png";
+                        mImageUrl = "https://android.izzysoft.de/frepo/" + getAppPackageName(apps) + "/en-US/icon.png";
                     }
-                    if (getScreenshots(apps.toString()) != null) {
-                        mPhoneScreenshots = getScreenshots(apps.toString());
+                    if (getScreenshots(apps) != null) {
+                        mPhoneScreenshots = getScreenshots(apps);
                     }
-                    mData.add(new RecyclerViewItems(
-                            apps,
-                            getAuthorName(apps.toString()),
-                            getAuthorEmail(apps.toString()),
-                            getAuthorWebsite(apps.toString()),
-                            getAppDescription(apps.toString()),
-                            getDonationLink(apps.toString()),
-                            getLicense(apps.toString()),
-                            getAddedDate(apps.toString()),
-                            getLastUpdated(apps.toString()),
-                            getAppPackageName(apps.toString()),
-                            getSourceCode(apps.toString()),
-                            getSummary(apps.toString()),
-                            mTitle,
-                            mImageUrl,
-                            getSuggestedVersion(apps.toString()),
-                            getChangeLogs(apps.toString()),
-                            mPhoneScreenshots)
+                    mData.add(
+                            new RecyclerViewItems(
+                                    apps,
+                                    getAuthorName(apps),
+                                    getAuthorEmail(apps),
+                                    getAuthorWebsite(apps),
+                                    getAppDescription(apps),
+                                    getDonationLink(apps),
+                                    getLicense(apps),
+                                    getAddedDate(apps),
+                                    getLastUpdated(apps),
+                                    getAppPackageName(apps),
+                                    getSourceCode(apps),
+                                    getSummary(apps),
+                                    mTitle,
+                                    mImageUrl,
+                                    getSuggestedVersion(apps),
+                                    getChangeLogs(apps),
+                                    mPhoneScreenshots
+                            )
                     );
                 } catch (JSONException ignored) {
                 }
@@ -95,100 +96,156 @@ public class PackageData {
                 if (array.get(i).equals(category)) {
                     return true;
                 }
-            } catch (JSONException ignored) {
-            }
+            } catch (JSONException ignored) {}
         }
         return false;
     }
 
     private static JSONArray getApps() {
-        if (Common.getJSONObject() != null) {
-            return sJSONUtils.getJSONArray(Common.getJSONObject(), "apps");
-        }
+        try {
+            return Common.getJSONObject().getJSONArray("apps");
+        } catch (JSONException ignored) {}
         return null;
     }
 
-    static JSONArray getCategories(String string) {
-        if (string != null) {
-            return sJSONUtils.getJSONArray(sJSONUtils.getJSONObject(string), "categories");
-        }
+    static JSONArray getCategories(JSONObject jsonObject) {
+        try {
+            return jsonObject.getJSONArray("categories");
+        } catch (JSONException ignored) {}
         return null;
     }
 
-    private static long getAddedDate(String string) {
-        return sJSONUtils.getLong(sJSONUtils.getJSONObject(string), "added");
+    private static long getAddedDate(JSONObject jsonObject) {
+        try {
+            return jsonObject.getLong("added");
+        } catch (JSONException ignored) {}
+        return Long.MIN_VALUE;
     }
 
-    private static String getDonationLink(String string) {
-        return sJSONUtils.getString(sJSONUtils.getJSONObject(string), "donate");
+    private static String getDonationLink(JSONObject jsonObject) {
+        try {
+            return jsonObject.getString("donate");
+        } catch (JSONException ignored) {}
+        return null;
     }
 
-    private static long getLastUpdated(String string) {
-        return sJSONUtils.getLong(sJSONUtils.getJSONObject(string), "lastUpdated");
+    private static long getLastUpdated(JSONObject jsonObject) {
+        try {
+            return jsonObject.getLong("lastUpdated");
+        } catch (JSONException ignored) {}
+        return Long.MIN_VALUE;
     }
 
-    private static JSONArray getScreenshots(String string) {
-        return sJSONUtils.getJSONArray(sJSONUtils.getJSONObject(getEnglish(string)), "phoneScreenshots");
+    private static JSONArray getScreenshots(JSONObject jsonObject) {
+        try {
+            return Objects.requireNonNull(getEnglish(jsonObject)).getJSONArray("phoneScreenshots");
+        } catch (JSONException ignored) {}
+        return null;
     }
 
-    private static String getSourceCode(String string) {
-        return sJSONUtils.getString(sJSONUtils.getJSONObject(string), "sourceCode");
+    private static String getSourceCode(JSONObject jsonObject) {
+        try {
+            return jsonObject.getString("sourceCode");
+        } catch (JSONException ignored) {}
+        return null;
     }
 
-    private static String getSummary(String string) {
-        return sJSONUtils.getString(sJSONUtils.getJSONObject(getEnglish(string)), "summary");
+    private static String getSummary(JSONObject jsonObject) {
+        try {
+            return Objects.requireNonNull(getEnglish(jsonObject)).getString("summary");
+        } catch (JSONException ignored) {}
+        return null;
     }
 
-    private static String getChangeLogs(String string) {
-        return sJSONUtils.getString(sJSONUtils.getJSONObject(getEnglish(string)), "whatsNew");
+    private static String getChangeLogs(JSONObject jsonObject) {
+        try {
+            return Objects.requireNonNull(getEnglish(jsonObject)).getString("whatsNew");
+        } catch (JSONException ignored) {}
+        return null;
     }
 
-    private static String getAppDescription(String string) {
-        return sJSONUtils.getString(sJSONUtils.getJSONObject(getEnglish(string)), "description");
+    private static String getAppDescription(JSONObject jsonObject) {
+        try {
+            return Objects.requireNonNull(getEnglish(jsonObject)).getString("description");
+        } catch (JSONException ignored) {}
+        return null;
     }
 
-    private static String getSuggestedVersion(String string) {
-        return sJSONUtils.getString(sJSONUtils.getJSONObject(string), "suggestedVersionCode");
+    private static String getSuggestedVersion(JSONObject jsonObject) {
+        try {
+            return jsonObject.getString("suggestedVersionCode");
+        } catch (JSONException ignored) {}
+        return null;
     }
 
-    private static String getAppName(String string) {
-        return sJSONUtils.getString(sJSONUtils.getJSONObject(string), "name");
+    private static String getAppName(JSONObject jsonObject) {
+        try {
+            return jsonObject.getString("name");
+        } catch (JSONException ignored) {}
+        return null;
     }
 
-    private static String getAuthorName(String string) {
-        return sJSONUtils.getString(sJSONUtils.getJSONObject(string), "authorName");
+    private static String getAuthorName(JSONObject jsonObject) {
+        try {
+            return jsonObject.getString("authorName");
+        } catch (JSONException ignored) {}
+        return null;
     }
 
-    private static String getAuthorEmail(String string) {
-        return sJSONUtils.getString(sJSONUtils.getJSONObject(string), "authorEmail");
+    private static String getAuthorEmail(JSONObject jsonObject) {
+        try {
+            return jsonObject.getString("authorEmail");
+        } catch (JSONException ignored) {}
+        return null;
     }
 
-    private static String getAuthorWebsite(String string) {
-        return sJSONUtils.getString(sJSONUtils.getJSONObject(string), "authorWebSite");
+    private static String getAuthorWebsite(JSONObject jsonObject) {
+        try {
+            return jsonObject.getString("authorWebSite");
+        } catch (JSONException ignored) {}
+        return null;
     }
 
-    private static String getLicense(String string) {
-        return sJSONUtils.getString(sJSONUtils.getJSONObject(string), "license");
+    private static String getLicense(JSONObject jsonObject) {
+        try {
+            return jsonObject.getString("license");
+        } catch (JSONException ignored) {}
+        return null;
     }
 
-    private static String getAppPackageName(String string) {
-        return sJSONUtils.getString(sJSONUtils.getJSONObject(string), "packageName");
+    private static String getAppPackageName(JSONObject jsonObject) {
+        try {
+            return jsonObject.getString("packageName");
+        } catch (JSONException ignored) {}
+        return null;
     }
 
-    private static String getIcon(String string) {
-        return sJSONUtils.getString(sJSONUtils.getJSONObject(string), "icon");
+    private static String getIcon(JSONObject jsonObject) {
+        try {
+            return jsonObject.getString("icon");
+        } catch (JSONException ignored) {}
+        return null;
     }
 
-    private static String getLocalizations(String string) {
-        return sJSONUtils.getString(sJSONUtils.getJSONObject(string), "localized");
+    private static JSONObject getLocalizations(JSONObject jsonObject) {
+        try {
+            return jsonObject.getJSONObject("localized");
+        } catch (JSONException ignored) {}
+        return null;
     }
 
-    private static String getEnglish(String string) {
-        return sJSONUtils.getString(sJSONUtils.getJSONObject(getLocalizations(string)), "en-US");
+    private static JSONObject getEnglish(JSONObject jsonObject) {
+        try {
+            return Objects.requireNonNull(getLocalizations(jsonObject)).getJSONObject("en-US");
+        } catch (JSONException ignored) {}
+        return null;
     }
 
-    private static String getName(String string) {
-        return sJSONUtils.getString(sJSONUtils.getJSONObject(getEnglish(string)), "name");
+    private static String getName(JSONObject jsonObject) {
+        try {
+            return Objects.requireNonNull(getEnglish(jsonObject)).getString("name");
+        } catch (JSONException ignored) {}
+        return null;
     }
 
     public static void acquireRepoData(boolean manualUpdate, MaterialTextView textView, ProgressBar progressBar, Context context) {

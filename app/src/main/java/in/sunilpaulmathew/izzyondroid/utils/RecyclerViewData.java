@@ -7,6 +7,7 @@ import android.os.Build;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
@@ -29,7 +30,7 @@ public class RecyclerViewData {
     public static List<RecyclerViewItems> getCategories(String category) {
         List<RecyclerViewItems> mData = new ArrayList<>();
         for (RecyclerViewItems item : Common.getRawData()) {
-            if (PackageData.isCategoryApp(category, PackageData.getCategories(item.getRawData().toString()))) {
+            if (PackageData.isCategoryApp(category, Objects.requireNonNull(PackageData.getCategories(item.getRawData())))) {
                 if (Common.getSearchText() != null) {
                     if (Common.isTextMatched(item.getTitle())) {
                         mData.add(item);
