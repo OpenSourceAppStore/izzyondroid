@@ -1,4 +1,0 @@
-* Now shows better progress on main UI loading and downloading apks.
-* Fixed updated notification on Android 13 and newer.
-* Updated build tools and dependencies.
-* Miscellaneous changes.
