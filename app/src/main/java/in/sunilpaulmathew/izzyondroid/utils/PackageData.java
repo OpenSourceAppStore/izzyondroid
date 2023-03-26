@@ -36,44 +36,41 @@ public class PackageData {
         String mTitle, mImageUrl;
         try {
             for (int i = 0; i < Objects.requireNonNull(getApps()).length(); i++) {
-                try {
-                    JSONObject apps = Objects.requireNonNull(getApps()).getJSONObject(i);
-                    if (getAppName(apps) != null) {
-                        mTitle = getAppName(apps);
-                    } else {
-                        mTitle = getName(apps);
-                    }
-                    if (getIcon(apps) != null) {
-                        mImageUrl = "https://apt.izzysoft.de/fdroid/repo/icons/" + getIcon(apps);
-                    } else {
-                        mImageUrl = "https://android.izzysoft.de/frepo/" + getAppPackageName(apps) + "/en-US/icon.png";
-                    }
-                    if (getScreenshots(apps) != null) {
-                        mPhoneScreenshots = getScreenshots(apps);
-                    }
-                    mData.add(
-                            new RecyclerViewItems(
-                                    apps,
-                                    getAuthorName(apps),
-                                    getAuthorEmail(apps),
-                                    getAuthorWebsite(apps),
-                                    getAppDescription(apps),
-                                    getDonationLink(apps),
-                                    getLicense(apps),
-                                    getAddedDate(apps),
-                                    getLastUpdated(apps),
-                                    getAppPackageName(apps),
-                                    getSourceCode(apps),
-                                    getSummary(apps),
-                                    mTitle,
-                                    mImageUrl,
-                                    getSuggestedVersion(apps),
-                                    getChangeLogs(apps),
-                                    mPhoneScreenshots
-                            )
-                    );
-                } catch (JSONException ignored) {
+                JSONObject apps = Objects.requireNonNull(getApps()).getJSONObject(i);
+                if (getAppName(apps) != null) {
+                    mTitle = getAppName(apps);
+                } else {
+                    mTitle = getName(apps);
                 }
+                if (getIcon(apps) != null) {
+                    mImageUrl = "https://apt.izzysoft.de/fdroid/repo/icons/" + getIcon(apps);
+                } else {
+                    mImageUrl = "https://android.izzysoft.de/frepo/" + getAppPackageName(apps) + "/en-US/icon.png";
+                }
+                if (getScreenshots(apps) != null) {
+                    mPhoneScreenshots = getScreenshots(apps);
+                }
+                mData.add(
+                        new RecyclerViewItems(
+                                apps,
+                                getAuthorName(apps),
+                                getAuthorEmail(apps),
+                                getAuthorWebsite(apps),
+                                getAppDescription(apps),
+                                getDonationLink(apps),
+                                getLicense(apps),
+                                getAddedDate(apps),
+                                getLastUpdated(apps),
+                                getAppPackageName(apps),
+                                getSourceCode(apps),
+                                getSummary(apps),
+                                mTitle,
+                                mImageUrl,
+                                getSuggestedVersion(apps),
+                                getChangeLogs(apps),
+                                mPhoneScreenshots
+                        )
+                );
                 if (progressBar != null) {
                     progressBar.setMax(getApps().length());
                     if (progressBar.getProgress() < getApps().length()) {
@@ -83,7 +80,7 @@ public class PackageData {
                     }
                 }
             }
-        } catch (NullPointerException ignored) {}
+        } catch (JSONException | NullPointerException ignored) {}
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             Collections.sort(mData, (lhs, rhs) -> Long.compare(rhs.getLastUpdated(), lhs.getLastUpdated()));
         }
