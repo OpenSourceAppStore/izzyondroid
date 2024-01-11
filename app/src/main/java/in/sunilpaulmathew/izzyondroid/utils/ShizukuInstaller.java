@@ -1,49 +1,70 @@
 package in.sunilpaulmathew.izzyondroid.utils;
 
+import android.content.ComponentName;
 import android.content.Context;
-import android.content.pm.PackageManager;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.RemoteException;
 
-import java.io.BufferedReader;
 import java.io.File;
-import java.io.InputStreamReader;
 
+import in.sunilpaulmathew.izzyondroid.BuildConfig;
+import in.sunilpaulmathew.izzyondroid.services.UserService;
 import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
 import rikka.shizuku.Shizuku;
-import rikka.shizuku.ShizukuRemoteProcess;
+import sunilpaulmathew.izzyondroid.IUserService;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on October 31, 2022
  */
 public class ShizukuInstaller {
 
-    private static ShizukuRemoteProcess mProcess = null;
+    private static IUserService mUserService = null;
 
-    public static boolean isShizukuInstallation() {
-        return Shizuku.pingBinder() && Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED;
+    public static boolean isShizukuSupported() {
+        return Shizuku.pingBinder() && Shizuku.getVersion() >= 11 && !Shizuku.isPreV11();
     }
 
-    private static String runCommand(String command) {
-        StringBuilder output = new StringBuilder();
-        try {
-            mProcess = Shizuku.newProcess(new String[] {"sh", "-c", command}, null, null);
-            BufferedReader mInput = new BufferedReader(new InputStreamReader(mProcess.getInputStream()));
-            BufferedReader mError = new BufferedReader(new InputStreamReader(mProcess.getErrorStream()));
-            String line;
-            while ((line = mInput.readLine()) != null) {
-                output.append(line).append("\n");
-            }
-            while ((line = mError.readLine()) != null) {
-                output.append(line).append("\n");
-            }
-            mProcess.waitFor();
-        } catch (Exception e) {
-            output.append(e.getMessage()).append("\n");
+    public static boolean ensureUserService() {
+        if (mUserService != null) {
+            return true;
         }
-        return output.toString();
+
+        Shizuku.UserServiceArgs mUserServiceArgs = new Shizuku.UserServiceArgs(new ComponentName(BuildConfig.APPLICATION_ID, UserService.class.getName()))
+                .daemon(false)
+                .processNameSuffix("service")
+                .debuggable(BuildConfig.DEBUG)
+                .version(BuildConfig.VERSION_CODE);
+        Shizuku.bindUserService(mUserServiceArgs, mServiceConnection);
+
+        return false;
     }
 
-    public static void destroyProcess() {
-        if (mProcess != null) mProcess.destroy();
+    private static final ServiceConnection mServiceConnection = new ServiceConnection() {
+
+        @Override
+        public void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+            if (iBinder == null || !iBinder.pingBinder()) {
+                return;
+            }
+
+            mUserService = IUserService.Stub.asInterface(iBinder);
+        }
+
+        @Override
+        public void onServiceDisconnected(ComponentName componentName) {
+
+        }
+    };
+
+    public static String runCommand(String command) {
+        if (ensureUserService()) {
+            try {
+                return mUserService.executeShellCommand(command);
+            } catch (RemoteException ignored) {
+            }
+        }
+        return "";
     }
 
     public static void installAPK(File apkFile, Context context) {

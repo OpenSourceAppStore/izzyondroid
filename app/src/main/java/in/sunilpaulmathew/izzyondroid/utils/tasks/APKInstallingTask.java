@@ -2,6 +2,7 @@ package in.sunilpaulmathew.izzyondroid.utils.tasks;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 
 import java.io.File;
 
@@ -12,6 +13,7 @@ import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
 import in.sunilpaulmathew.sCommon.CommonUtils.sExecutor;
 import in.sunilpaulmathew.sCommon.InstallerUtils.sInstallerParams;
 import in.sunilpaulmathew.sCommon.InstallerUtils.sInstallerUtils;
+import rikka.shizuku.Shizuku;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -36,7 +38,7 @@ public class APKInstallingTask extends sExecutor {
 
     @Override
     public void doInBackground() {
-        if (ShizukuInstaller.isShizukuInstallation()) {
+        if (ShizukuInstaller.isShizukuSupported() && Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED) {
             ShizukuInstaller.installAPK(mAPKFile, mActivity);
         } else {
             int sessionId;
@@ -52,9 +54,6 @@ public class APKInstallingTask extends sExecutor {
 
     @Override
     public void onPostExecute() {
-        if (ShizukuInstaller.isShizukuInstallation()) {
-            ShizukuInstaller.destroyProcess();
-        }
     }
 
 }

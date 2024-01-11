@@ -29,6 +29,7 @@ import in.sunilpaulmathew.izzyondroid.fragments.SettingsFragment;
 import in.sunilpaulmathew.izzyondroid.utils.AppSettings;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.PackageData;
+import in.sunilpaulmathew.izzyondroid.utils.ShizukuInstaller;
 import in.sunilpaulmathew.sCommon.Adapters.sPagerAdapter;
 import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
 import in.sunilpaulmathew.sCommon.CommonUtils.sExecutor;
@@ -151,18 +152,22 @@ public class MainActivity extends AppCompatActivity {
                                 }, 0)
                         ).show();
             } else {
-                if (Shizuku.pingBinder() && Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED
-                        && sCommonUtils.getBoolean("request_shizuku", true, this)) {
-                    new MaterialAlertDialogBuilder(this)
-                            .setCancelable(false)
-                            .setIcon(R.mipmap.ic_launcher)
-                            .setTitle(getString(R.string.app_name))
-                            .setMessage(getString(R.string.shizuku_permission_message))
-                            .setNegativeButton(getString(R.string.never_show), (dialogInterface, i) -> sCommonUtils.saveBoolean(
-                                    "request_shizuku", false, this))
-                            .setPositiveButton(getString(R.string.request_permission), (dialogInterface, i) -> Shizuku
-                                    .requestPermission(0)
-                            ).show();
+                if (ShizukuInstaller.isShizukuSupported()) {
+                    if (Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED
+                            && sCommonUtils.getBoolean("request_shizuku", true, this)) {
+                        new MaterialAlertDialogBuilder(this)
+                                .setCancelable(false)
+                                .setIcon(R.mipmap.ic_launcher)
+                                .setTitle(getString(R.string.app_name))
+                                .setMessage(getString(R.string.shizuku_permission_message))
+                                .setNegativeButton(getString(R.string.never_show), (dialogInterface, i) -> sCommonUtils.saveBoolean(
+                                        "request_shizuku", false, this))
+                                .setPositiveButton(getString(R.string.request_permission), (dialogInterface, i) -> Shizuku
+                                        .requestPermission(0)
+                                ).show();
+                    } else {
+                        ShizukuInstaller.ensureUserService();
+                    }
                 }
             }
         } else {
