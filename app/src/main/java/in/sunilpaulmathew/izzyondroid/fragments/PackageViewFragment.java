@@ -3,9 +3,9 @@ package in.sunilpaulmathew.izzyondroid.fragments;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.text.Html;
 import android.view.LayoutInflater;
@@ -42,13 +42,16 @@ import in.sunilpaulmathew.izzyondroid.activities.PackageSearchingActivity;
 import in.sunilpaulmathew.izzyondroid.adapters.DetailsAdapter;
 import in.sunilpaulmathew.izzyondroid.adapters.ScreenshotsAdapter;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
+import in.sunilpaulmathew.izzyondroid.utils.ShizukuInstaller;
 import in.sunilpaulmathew.izzyondroid.utils.tasks.APKDownloadingTask;
 import in.sunilpaulmathew.sCommon.APKUtils.sAPKUtils;
 import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
+import in.sunilpaulmathew.sCommon.CommonUtils.sExecutor;
 import in.sunilpaulmathew.sCommon.CommonUtils.sSerializableItems;
 import in.sunilpaulmathew.sCommon.FileUtils.sFileUtils;
 import in.sunilpaulmathew.sCommon.PackageUtils.sPackageUtils;
 import in.sunilpaulmathew.sCommon.ThemeUtils.sThemeUtils;
+import rikka.shizuku.Shizuku;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -156,10 +159,37 @@ public class PackageViewFragment extends Fragment {
             });
 
             mButtonTwo.setOnClickListener(v -> {
-                Intent remove = new Intent(Intent.ACTION_DELETE);
-                remove.putExtra(Intent.EXTRA_RETURN_RESULT, true);
-                remove.setData(Uri.parse("package:" + Common.getPackageName()));
-                removeApp.launch(remove);
+                if (ShizukuInstaller.isShizukuSupported() && Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED) {
+                    new sExecutor() {
+
+                        @Override
+                        public void onPreExecute() {
+                            mButtonsLayout.setVisibility(View.GONE);
+                            mProgressLayout.setVisibility(View.VISIBLE);
+                            mProgress.setIndeterminate(true);
+                            Common.isDownloading(true);
+                        }
+
+                        @Override
+                        public void doInBackground() {
+                            ShizukuInstaller.runCommand("pm uninstall " + Common.getPackageName());
+                        }
+
+                        @Override
+                        public void onPostExecute() {
+                            mProgressLayout.setVisibility(View.GONE);
+                            mButtonsLayout.setVisibility(View.VISIBLE);
+                            mProgress.setIndeterminate(false);
+                            Common.isDownloading(false);
+                            requireActivity().recreate();
+                        }
+                    }.execute();
+                } else {
+                    Intent remove = new Intent(Intent.ACTION_DELETE);
+                    remove.putExtra(Intent.EXTRA_RETURN_RESULT, true);
+                    remove.setData(Uri.parse("package:" + Common.getPackageName()));
+                    removeApp.launch(remove);
+                }
             });
 
             mSettings.setOnClickListener(v -> {
@@ -290,11 +320,7 @@ public class PackageViewFragment extends Fragment {
     }
 
     private static CharSequence fromHtml(String text) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            return Html.fromHtml(text, Html.FROM_HTML_MODE_LEGACY);
-        } else {
-            return Html.fromHtml(text);
-        }
+        return Html.fromHtml(text, Html.FROM_HTML_MODE_LEGACY);
     }
 
     ActivityResultLauncher<Intent> removeApp = registerForActivityResult(
