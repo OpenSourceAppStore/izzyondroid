@@ -19,3 +19,7 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# downwarn R8 Missing class errors
+-dontwarn javax.annotation.**
+-dontwarn org.conscrypt.**
