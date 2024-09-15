@@ -81,9 +81,7 @@ public class PackageData {
                 }
             }
         } catch (JSONException | NullPointerException ignored) {}
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            Collections.sort(mData, (lhs, rhs) -> Long.compare(rhs.getLastUpdated(), lhs.getLastUpdated()));
-        }
+        mData.sort((lhs, rhs) -> Long.compare(rhs.getLastUpdated(), lhs.getLastUpdated()));
         return mData;
     }
 
