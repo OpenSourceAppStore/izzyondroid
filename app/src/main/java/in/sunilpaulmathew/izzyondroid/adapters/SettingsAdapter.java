@@ -78,7 +78,7 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
             }
             switch (getAdapterPosition()) {
                 case 0:
-                    sThemeUtils.setAppTheme(view.getContext());
+                    sThemeUtils.setAppTheme(false, (Activity) view.getContext());
                     break;
                 case 1:
                     AppSettings.setUpdateInterval(mSummary, view.getContext()).show();

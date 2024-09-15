@@ -12,8 +12,8 @@ android {
         targetSdk 34
         versionCode 12
         versionName "v0.12"
-
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        testFunctionalTest = false
+        testHandleProfiling = false
     }
 
     buildTypes {
@@ -33,14 +33,14 @@ android {
 }
 
 dependencies {
-    def sCommon_Version = '380ea91262'
+    def sCommon_Version = 'a9b3f02f41'
     implementation "com.github.sunilpaulmathew.sCommon:adapters:${sCommon_Version}"
     implementation "com.github.sunilpaulmathew.sCommon:crashreporter:${sCommon_Version}"
     implementation "com.github.sunilpaulmathew.sCommon:installerutils:${sCommon_Version}"
     implementation "com.github.sunilpaulmathew.sCommon:themeutils:${sCommon_Version}"
     implementation "com.github.sunilpaulmathew.sCommon:translatorutils:${sCommon_Version}"
 
-    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'com.google.android.material:material:1.12.0'
     implementation 'com.squareup.picasso:picasso:2.71828'
     implementation "dev.rikka.shizuku:api:13.1.5"
     implementation "dev.rikka.shizuku:provider:13.1.5"
