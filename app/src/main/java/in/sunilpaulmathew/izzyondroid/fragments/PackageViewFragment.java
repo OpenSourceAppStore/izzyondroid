@@ -146,6 +146,9 @@ public class PackageViewFragment extends Fragment {
 
             mButtonOne.setOnClickListener(v -> {
                 if (sAPKUtils.getVersionCode(sPackageUtils.getSourceDir(Common.getPackageName(), requireActivity()), requireActivity()) < Integer.parseInt(Common.getVersionCode())) {
+                    if (Common.isDownloading()) {
+                        return;
+                    }
                     new APKDownloadingTask(mProgressLayout, mButtonsLayout, mProgress, mDownloadStatus, "https://apt.izzysoft.de/fdroid/repo/" +
                             Common.getPackageName() + "_" + Common.getVersionCode() + ".apk", new File(requireActivity().getExternalCacheDir(),
                             "tmp.apk"), requireActivity()).execute();
@@ -167,7 +170,6 @@ public class PackageViewFragment extends Fragment {
                             mButtonsLayout.setVisibility(View.GONE);
                             mProgressLayout.setVisibility(View.VISIBLE);
                             mProgress.setIndeterminate(true);
-                            Common.isDownloading(true);
                         }
 
                         @Override
@@ -180,7 +182,6 @@ public class PackageViewFragment extends Fragment {
                             mProgressLayout.setVisibility(View.GONE);
                             mButtonsLayout.setVisibility(View.VISIBLE);
                             mProgress.setIndeterminate(false);
-                            Common.isDownloading(false);
                             requireActivity().recreate();
                         }
                     }.execute();
@@ -215,9 +216,14 @@ public class PackageViewFragment extends Fragment {
             mButtonOneTxt.setTextColor(Color.GREEN);
             mButtonOne.setVisibility(View.VISIBLE);
 
-            mButtonOne.setOnClickListener(v -> new APKDownloadingTask(mProgressLayout, mButtonsLayout, mProgress, mDownloadStatus,
-                    "https://apt.izzysoft.de/fdroid/repo/" + Common.getPackageName() + "_" + Common.getVersionCode() + ".apk", new File(
-                            requireActivity().getExternalCacheDir(), "tmp.apk"), requireActivity()).execute());
+            mButtonOne.setOnClickListener(v -> {
+                if (Common.isDownloading()) {
+                    return;
+                }
+                new APKDownloadingTask(mProgressLayout, mButtonsLayout, mProgress, mDownloadStatus,
+                        "https://apt.izzysoft.de/fdroid/repo/" + Common.getPackageName() + "_" + Common.getVersionCode() + ".apk", new File(
+                        requireActivity().getExternalCacheDir(), "tmp.apk"), requireActivity()).execute();
+            });
         }
 
         mSearch.setOnClickListener(v -> {
@@ -238,7 +244,6 @@ public class PackageViewFragment extends Fragment {
         });
 
         mWhatsNewFrame.setOnClickListener(v -> {
-            if (Common.isDownloading()) return;
             if (mWhatsNew.getVisibility() == View.GONE) {
                 mWhatsNew.setVisibility(View.VISIBLE);
                 mMinimizeWhatsNew.setRotation(180);
@@ -249,7 +254,6 @@ public class PackageViewFragment extends Fragment {
         });
 
         mAboutFrame.setOnClickListener(v -> {
-            if (Common.isDownloading()) return;
             if (mAppDescription.getVisibility() == View.GONE) {
                 mAppDescription.setVisibility(View.VISIBLE);
                 mMinimizeDescription.setRotation(180);
@@ -260,7 +264,6 @@ public class PackageViewFragment extends Fragment {
         });
 
         mScreenshotFrame.setOnClickListener(v -> {
-            if (Common.isDownloading()) return;
             if (mRecyclerView.getVisibility() == View.GONE) {
                 mRecyclerView.setVisibility(View.VISIBLE);
                 mMinimizeScreenshot.setRotation(180);
@@ -277,23 +280,17 @@ public class PackageViewFragment extends Fragment {
         });
 
         mBack.setOnClickListener(v -> {
-            if (Common.isDownloading()) return;
             requireActivity().finish();
         });
 
         mCancel.setOnClickListener(v -> {
-            if (Common.isDownloading()) return;
             requireActivity().finish();
         });
 
         requireActivity().getOnBackPressedDispatcher().addCallback(new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                if (mButtonsLayout.getVisibility() == View.VISIBLE) {
-                    requireActivity().finish();
-                } else {
-                    sCommonUtils.snackBar(requireActivity().findViewById(android.R.id.content), getString(R.string.downloading_progress));
-                }
+                requireActivity().finish();
             }
         });
 

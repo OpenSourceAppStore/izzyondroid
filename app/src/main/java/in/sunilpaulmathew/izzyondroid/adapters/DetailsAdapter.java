@@ -13,7 +13,6 @@ import com.google.android.material.textview.MaterialTextView;
 import java.util.List;
 
 import in.sunilpaulmathew.izzyondroid.R;
-import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
 import in.sunilpaulmathew.sCommon.CommonUtils.sSerializableItems;
 
@@ -59,7 +58,6 @@ public class DetailsAdapter extends RecyclerView.Adapter<DetailsAdapter.ViewHold
 
         @Override
         public void onClick(View view) {
-            if (Common.isDownloading()) return;
             if (data.get(getAdapterPosition()).getTextThree() != null) {
                 sCommonUtils.launchUrl(data.get(getAdapterPosition()).getTextThree(), (Activity) view.getContext());
             }
