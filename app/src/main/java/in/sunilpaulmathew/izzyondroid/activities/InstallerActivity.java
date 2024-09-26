@@ -70,7 +70,7 @@ public class InstallerActivity extends AppCompatActivity {
                 while (!isInterrupted()) {
                     Thread.sleep(250);
                     final InstallerActivity activity = mInstallerActivityRef.get();
-                    if(activity == null){
+                    if (activity == null){
                         break;
                     }
                     activity.runOnUiThread(() -> {

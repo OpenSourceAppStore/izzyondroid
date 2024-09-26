@@ -47,7 +47,6 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
             holder.mName.setText(data.get(position).getTextOne());
             holder.mSummary.setText(data.get(position).getTextTwo());
             holder.mIcon.setImageDrawable(data.get(position).getIcon());
-            holder.mIcon.setColorFilter(sCommonUtils.getColor(R.color.colorAccent, holder.mIcon.getContext()));
         } catch (IndexOutOfBoundsException | NullPointerException ignored) {}
     }
 

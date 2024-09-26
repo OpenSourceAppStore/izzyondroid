@@ -4,7 +4,6 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.Html;
@@ -81,11 +80,9 @@ public class PackageViewFragment extends Fragment {
         LinearLayoutCompat mProgressLayout = mRootView.findViewById(R.id.progress_layout);
         mButtonsLayout = mRootView.findViewById(R.id.button_layout);
         MaterialCardView mWhatsNewCard = mRootView.findViewById(R.id.card_whatsnew);
-        MaterialCardView mScreenshotCard = mRootView.findViewById(R.id.card_screenshots);
         MaterialCardView mDescriptionCard = mRootView.findViewById(R.id.card_description);
         MaterialCardView mButtonOne = mRootView.findViewById(R.id.button_one);
         MaterialCardView mButtonTwo = mRootView.findViewById(R.id.button_two);
-        MaterialCardView mAppInfo = mRootView.findViewById(R.id.app_info_title);
         MaterialTextView mAppTitle = mRootView.findViewById(R.id.app_title);
         MaterialTextView mAuthorName = mRootView.findViewById(R.id.author_name);
         MaterialTextView mDownloadStatus = mRootView.findViewById(R.id.download_status);
@@ -113,13 +110,6 @@ public class PackageViewFragment extends Fragment {
         Picasso.get().load(Common.getAppIconURL()).into(mAppImage);
         mAuthorName.setText(Common.getAuthorName());
 
-        if (!sThemeUtils.isDarkTheme(requireActivity())) {
-            mWhatsNewCard.setCardBackgroundColor(Color.LTGRAY);
-            mScreenshotCard.setCardBackgroundColor(Color.LTGRAY);
-            mDescriptionCard.setCardBackgroundColor(Color.LTGRAY);
-            mAppInfo.setCardBackgroundColor(Color.LTGRAY);
-        }
-
         if (Common.getAppSummary() == null && Common.getAppDescription() == null) {
             mDescriptionCard.setVisibility(View.GONE);
         }
@@ -134,13 +124,14 @@ public class PackageViewFragment extends Fragment {
             mSettings.setVisibility(View.VISIBLE);
             if (sAPKUtils.getVersionCode(sPackageUtils.getSourceDir(Common.getPackageName(), requireActivity()), requireActivity()) < Integer.parseInt(Common.getVersionCode())) {
                 mButtonOneTxt.setText(R.string.update);
-                mButtonOneTxt.setTextColor(sCommonUtils.getColor(R.color.colorAccent, requireActivity()));
             } else {
                 mButtonOneTxt.setText(R.string.open);
-                mButtonOneTxt.setTextColor(Color.GREEN);
+                mButtonOneTxt.setTextColor(sCommonUtils.getColor(sThemeUtils.isDarkTheme(requireActivity()) ?
+                        R.color.colorGreen : R.color.colorBrown, requireActivity()));
             }
             mButtonTwoTxt.setText(R.string.uninstall);
-            mButtonTwoTxt.setTextColor(Color.RED);
+            mButtonTwoTxt.setTextColor(sCommonUtils.getColor(sThemeUtils.isDarkTheme(requireActivity()) ?
+                    R.color.colorRed : R.color.colorBrown, requireActivity()));
             mButtonOne.setVisibility(View.VISIBLE);
             mButtonTwo.setVisibility(View.VISIBLE);
 
@@ -213,7 +204,8 @@ public class PackageViewFragment extends Fragment {
             });
         } else {
             mButtonOneTxt.setText(R.string.install);
-            mButtonOneTxt.setTextColor(Color.GREEN);
+            mButtonOneTxt.setTextColor(sCommonUtils.getColor(sThemeUtils.isDarkTheme(requireActivity()) ?
+                    R.color.colorGreen : R.color.colorTeal, requireActivity()));
             mButtonOne.setVisibility(View.VISIBLE);
 
             mButtonOne.setOnClickListener(v -> {
@@ -279,13 +271,9 @@ public class PackageViewFragment extends Fragment {
             requireActivity().finish();
         });
 
-        mBack.setOnClickListener(v -> {
-            requireActivity().finish();
-        });
+        mBack.setOnClickListener(v -> requireActivity().finish());
 
-        mCancel.setOnClickListener(v -> {
-            requireActivity().finish();
-        });
+        mCancel.setOnClickListener(v -> requireActivity().finish());
 
         requireActivity().getOnBackPressedDispatcher().addCallback(new OnBackPressedCallback(true) {
             @Override

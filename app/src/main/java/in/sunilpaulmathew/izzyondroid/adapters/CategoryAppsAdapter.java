@@ -1,6 +1,5 @@
 package in.sunilpaulmathew.izzyondroid.adapters;
 
-import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -9,7 +8,6 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.widget.AppCompatImageView;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.textview.MaterialTextView;
 import com.squareup.picasso.Picasso;
 
@@ -18,7 +16,6 @@ import java.util.List;
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.RecyclerViewItems;
-import in.sunilpaulmathew.sCommon.ThemeUtils.sThemeUtils;
 
 /*
  * Created by sunilpaulmathew <sunil.kde@gmail.com> on August 19, 2021
@@ -42,9 +39,6 @@ public class CategoryAppsAdapter extends RecyclerView.Adapter<CategoryAppsAdapte
         try {
             holder.mName.setText(data.get(position).getTitle());
             Picasso.get().load(data.get(position).getImageUrl()).placeholder(R.drawable.ic_android).into(holder.mIcon);
-            if (!sThemeUtils.isDarkTheme(holder.mMainCard.getContext())) {
-                holder.mMainCard.setCardBackgroundColor(Color.LTGRAY);
-            }
         } catch (IndexOutOfBoundsException | NullPointerException ignored) {}
     }
 
@@ -56,13 +50,11 @@ public class CategoryAppsAdapter extends RecyclerView.Adapter<CategoryAppsAdapte
     public static class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
         private final AppCompatImageView mIcon;
         private final MaterialTextView mName;
-        private final MaterialCardView mMainCard;
 
         public ViewHolder(View view) {
             super(view);
             view.setOnClickListener(this);
             this.mIcon = view.findViewById(R.id.icon);
-            this.mMainCard = view.findViewById(R.id.card_main);
             this.mName = view.findViewById(R.id.name);
         }
 

@@ -7,14 +7,12 @@
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/colorBlack"
-        android:padding="10dp" >
+        android:padding="5dp" >
 
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/back"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:tint="@color/colorAccent"
             android:src="@drawable/ic_back"
             android:layout_gravity="start"
             android:background="@null" />
@@ -23,9 +21,7 @@
             android:id="@+id/title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/colorBlack"
             android:text="@string/apps_by_developer"
-            android:textColor="@color/colorAccent"
             android:layout_marginStart="40dp"
             android:textStyle="bold|italic"
             android:textSize="20sp"

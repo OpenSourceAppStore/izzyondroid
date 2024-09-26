@@ -8,7 +8,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         xmlns:app="http://schemas.android.com/apk/res-auto"
-        app:cardBackgroundColor="@color/colorBlack"
         android:layout_gravity="center"
         android:padding="10dp">
 
@@ -16,7 +15,6 @@
             android:id="@+id/back"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:tint="@color/colorAccent"
             android:src="@drawable/ic_back"
             android:background="@null" />
 
@@ -25,7 +23,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textColorHint="?attr/colorAccent"
-            android:textColor="@color/colorWhite"
             android:hint="@string/search_hint"
             android:layout_marginStart="40dp"
             android:imeOptions="actionDone"

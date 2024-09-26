@@ -1,7 +1,6 @@
 package in.sunilpaulmathew.izzyondroid;
 
 import android.Manifest;
-import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
@@ -44,7 +43,6 @@ public class MainActivity extends AppCompatActivity {
 
     private static boolean mExit;
 
-    @SuppressLint("NonConstantResourceId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         sThemeUtils.initializeAppTheme(this);
@@ -52,7 +50,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         sCrashReporter crashReporter = new sCrashReporter(this);
-        crashReporter.setAccentColor(sCommonUtils.getColor(R.color.colorAccent, this));
+        crashReporter.setAccentColor(sCommonUtils.getColor(sThemeUtils.isDarkTheme(this) ? R.color.colorWhite : R.color.colorBlack, this));
         crashReporter.setTitleSize(20);
         crashReporter.initialize();
 
@@ -102,38 +100,32 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
 
-            mBottomNav.setOnItemSelectedListener(
-                    menuItem -> {
-                        switch (menuItem.getItemId()) {
-                            case R.id.nav_latest:
-                                mViewPager.setCurrentItem(0);
-                                break;
-                            case R.id.nav_categories:
-                                mViewPager.setCurrentItem(1);
-                                break;
-                            case R.id.nav_installed:
-                                mViewPager.setCurrentItem(2);
-                                break;
-                            case R.id.nav_settings:
-                                mViewPager.setCurrentItem(3);
-                                break;
-                        }
-                        Objects.requireNonNull(mViewPager.getAdapter()).notifyDataSetChanged();
-                        return false;
-                    }
-            );
+            mBottomNav.setOnItemSelectedListener(item -> {
+                if (item.getItemId() == R.id.nav_latest) {
+                    mViewPager.setCurrentItem(0);
+                } else if (item.getItemId() == R.id.nav_categories) {
+                    mViewPager.setCurrentItem(1);
+                } else if (item.getItemId() == R.id.nav_installed) {
+                    mViewPager.setCurrentItem(2);
+                } else if (item.getItemId() == R.id.nav_settings) {
+                    mViewPager.setCurrentItem(3);
+                }
+                Objects.requireNonNull(mViewPager.getAdapter()).notifyDataSetChanged();
+                return false;
+            });
 
             mViewPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
                 @Override
-                public void onPageScrolled(final int i, final float v, final int i2) {
-                }
-                @Override
-                public void onPageSelected(int position) {
-                    Objects.requireNonNull(mViewPager.getAdapter()).notifyDataSetChanged();
+                public void onPageScrolled(int position, final float positionOffset, final int positionOffsetPixels) {
+                    mBottomNav.getMenu().getItem(position).setChecked(true);
                 }
 
                 @Override
-                public void onPageScrollStateChanged(final int i) {
+                public void onPageSelected(int position) {
+                }
+
+                @Override
+                public void onPageScrollStateChanged(int state) {
                 }
             });
 

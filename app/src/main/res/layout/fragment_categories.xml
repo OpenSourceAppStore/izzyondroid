@@ -7,7 +7,6 @@
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/colorBlack"
         android:layout_gravity="center"
         android:padding="10dp">
 
@@ -15,7 +14,6 @@
             android:id="@+id/back"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:tint="@color/colorAccent"
             android:src="@drawable/ic_back"
             android:background="@null" />
 
@@ -30,8 +28,6 @@
                 android:id="@+id/title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/colorBlack"
-                android:textColor="@color/colorAccent"
                 android:textStyle="bold|italic"
                 android:textSize="20sp"
                 android:padding="10sp" />
@@ -41,7 +37,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColorHint="?attr/colorAccent"
-                android:textColor="@color/colorWhite"
                 android:hint="@string/search_hint"
                 android:imeOptions="actionDone"
                 android:visibility="gone"
@@ -55,7 +50,6 @@
             android:id="@+id/search"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:tint="@color/colorAccent"
             android:src="@drawable/ic_search"
             android:layout_gravity="end"
             android:background="@null" />

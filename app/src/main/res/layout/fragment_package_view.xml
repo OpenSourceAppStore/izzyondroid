@@ -12,14 +12,12 @@
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/colorBlack"
             android:layout_marginBottom="-5dp" >
 
             <androidx.appcompat.widget.AppCompatImageButton
                 android:id="@+id/back"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:tint="@color/colorAccent"
                 android:src="@drawable/ic_back"
                 android:layout_gravity="start"
                 android:background="@null"
@@ -34,14 +32,12 @@
                 android:background="@null"
                 android:padding="5dp"
                 android:visibility="gone"
-                android:src="@drawable/ic_settings"
-                android:tint="@color/colorAccent" />
+                android:src="@drawable/ic_settings" />
 
             <androidx.appcompat.widget.AppCompatImageButton
                 android:id="@+id/search"
                 android:layout_width="wrap_content"
                 android:layout_height="40dp"
-                android:tint="@color/colorAccent"
                 android:src="@drawable/ic_search"
                 android:layout_marginEnd="40dp"
                 android:layout_gravity="end"
@@ -52,7 +48,6 @@
                 android:id="@+id/share"
                 android:layout_width="wrap_content"
                 android:layout_height="40dp"
-                android:tint="@color/colorAccent"
                 android:src="@drawable/ic_share"
                 android:layout_gravity="end"
                 android:background="@null"
@@ -63,7 +58,6 @@
             android:id="@+id/developer_page"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/colorBlack"
             android:orientation="horizontal"
             android:gravity="center"
             android:padding="10dp" >
@@ -87,7 +81,6 @@
                 <com.google.android.material.textview.MaterialTextView
                     android:id="@+id/app_title"
                     android:layout_width="match_parent"
-                    android:textColor="@color/colorAccent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="start"
                     android:clickable="false"
@@ -99,7 +92,6 @@
                     android:id="@+id/author_name"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/colorWhite"
                     android:layout_gravity="start"
                     android:clickable="false"
                     android:gravity="start"
@@ -212,7 +204,6 @@
                             <com.google.android.material.textview.MaterialTextView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:textColor="@color/colorAccent"
                                 android:text="@string/whats_new"
                                 android:layout_gravity="start"
                                 android:layout_margin="5dp"
@@ -244,7 +235,6 @@
                 </com.google.android.material.card.MaterialCardView>
 
                 <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/card_screenshots"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
@@ -265,7 +255,6 @@
                             <com.google.android.material.textview.MaterialTextView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:textColor="@color/colorAccent"
                                 android:text="@string/screenshots"
                                 android:layout_gravity="start"
                                 android:layout_margin="5dp"
@@ -315,7 +304,6 @@
                             <com.google.android.material.textview.MaterialTextView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:textColor="@color/colorAccent"
                                 android:text="@string/about_app"
                                 android:layout_gravity="start"
                                 android:layout_margin="5dp"
@@ -349,7 +337,6 @@
                 </com.google.android.material.card.MaterialCardView>
 
                 <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/app_info_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_margin="10dp"
@@ -358,7 +345,6 @@
                     <com.google.android.material.textview.MaterialTextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/colorAccent"
                         android:text="@string/app_info"
                         android:layout_gravity="start"
                         android:layout_margin="5dp"
@@ -382,8 +368,6 @@
         android:layout_height="50dp"
         android:layout_gravity="center_vertical"
         android:layout_alignParentBottom="true"
-        android:background="@color/colorBlack"
-        android:textColor="@color/colorWhite"
         android:text="@string/cancel"
         android:gravity="center"
         android:textStyle="bold"
