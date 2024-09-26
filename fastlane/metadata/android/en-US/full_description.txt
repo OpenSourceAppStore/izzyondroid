@@ -6,5 +6,5 @@
 - Option to categorise applications.
 - Includes an in-built APK installer.
 - Update notification service.
-- An auto-dark/light theme.
+- Dark/light themes.
 - A lot more.
