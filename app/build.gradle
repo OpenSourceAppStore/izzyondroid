@@ -17,8 +17,8 @@ android {
         applicationId "in.sunilpaulmathew.izzyondroid"
         minSdkVersion 24
         targetSdk 34
-        versionCode 12
-        versionName "v0.12"
+        versionCode 13
+        versionName "v0.13"
         testFunctionalTest = false
         testHandleProfiling = false
     }
@@ -40,7 +40,7 @@ android {
 }
 
 dependencies {
-    def sCommon_Version = 'a9b3f02f41'
+    def sCommon_Version = 'efc9dce669'
     implementation "com.github.sunilpaulmathew.sCommon:adapters:${sCommon_Version}"
     implementation "com.github.sunilpaulmathew.sCommon:crashreporter:${sCommon_Version}"
     implementation "com.github.sunilpaulmathew.sCommon:installerutils:${sCommon_Version}"

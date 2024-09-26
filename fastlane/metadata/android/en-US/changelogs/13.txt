@@ -1,0 +1,5 @@
+* Refreshed and more materialized app UI
+* Fixed crashing on Android 14 due to SCHEDULE_EXACT_ALARM permission.
+* Updated icons, screenshots and fastlane data.
+* Updated build tools.
+* Miscellaneous changes.
