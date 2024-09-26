@@ -3,7 +3,6 @@ package in.sunilpaulmathew.izzyondroid.utils;
 import android.app.Activity;
 import android.content.Context;
 import android.content.res.Configuration;
-import android.os.Build;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,8 +18,7 @@ import in.sunilpaulmathew.sCommon.PackageUtils.sPackageUtils;
 public class RecyclerViewData {
 
     private static int getOrientation(Activity activity) {
-        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && activity.isInMultiWindowMode() ?
-                Configuration.ORIENTATION_PORTRAIT : activity.getResources().getConfiguration().orientation;
+        return activity.isInMultiWindowMode() ? Configuration.ORIENTATION_PORTRAIT : activity.getResources().getConfiguration().orientation;
     }
 
     public static int getSpanCount(int lSpan, int pSpan, Activity activity) {
