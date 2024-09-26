@@ -1,6 +1,6 @@
 # IzzyOnDroid
 
-<p style="text-align: center"><img src="https://gitlab.com/sunilpaulmathew/izzyondroid/-/raw/master/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="" width="250" height="450" /> <img src="https://gitlab.com/sunilpaulmathew/izzyondroid/-/raw/master/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" alt="" width="250" height="450" /> <img src="https://gitlab.com/sunilpaulmathew/izzyondroid/-/raw/master/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png" alt="" width="250" height="450" /></p>
+<p style="text-align: center"><img src="https://gitlab.com/sunilpaulmathew/izzyondroid/-/raw/master/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="" width="250" height="450" /> <img src="https://gitlab.com/sunilpaulmathew/izzyondroid/-/raw/master/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" alt="" width="250" height="450" /> <img src="https://gitlab.com/sunilpaulmathew/izzyondroid/-/raw/master/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" alt="" width="250" height="450" /></p>
 
 [![](https://img.shields.io/badge/IzzyOnDroid-v0.13-green)](https://apt.izzysoft.de/fdroid/index/apk/in.sunilpaulmathew.izzyondroid)
 
