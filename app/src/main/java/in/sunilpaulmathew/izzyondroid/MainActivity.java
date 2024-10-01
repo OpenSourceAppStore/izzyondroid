@@ -50,7 +50,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         sCrashReporter crashReporter = new sCrashReporter(this);
-        crashReporter.setAccentColor(sCommonUtils.getColor(sThemeUtils.isDarkTheme(this) ? R.color.colorWhite : R.color.colorBlack, this));
+        crashReporter.setAccentColor(Integer.MIN_VALUE);
         crashReporter.setTitleSize(20);
         crashReporter.initialize();
 
