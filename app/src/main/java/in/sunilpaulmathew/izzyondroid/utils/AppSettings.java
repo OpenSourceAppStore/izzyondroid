@@ -1,6 +1,5 @@
 package in.sunilpaulmathew.izzyondroid.utils;
 
-import android.annotation.SuppressLint;
 import android.app.AlarmManager;
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -11,7 +10,6 @@ import android.content.Intent;
 import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Build;
-import android.provider.Settings;
 
 import androidx.core.app.NotificationCompat;
 
@@ -162,21 +160,10 @@ public class AppSettings {
     public static void configureUpdateCheck(Context context) {
         AlarmManager mAlarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         if (mAlarmManager != null) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !mAlarmManager.canScheduleExactAlarms()) {
-                Intent intent = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
-                intent.setData(Uri.parse("package:" + context.getPackageName()));
-                context.startActivity(intent);
-                return;
-            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !mAlarmManager.canScheduleExactAlarms()) {
-                Intent intent = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
-                context.startActivity(intent);
-                return;
-            }
             Intent mIntent = new Intent(context, UpdateReceiver.class);
-            @SuppressLint("UnspecifiedImmutableFlag")
             PendingIntent mPendingIntent = PendingIntent.getBroadcast(context, 0, mIntent, PendingIntent.FLAG_IMMUTABLE);
             sCommonUtils.saveLong("ucTimeStamp", System.currentTimeMillis(), context);
-            mAlarmManager.setExact(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + Common.getInterval(context) + 60000, mPendingIntent);
+            mAlarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + Common.getInterval(context) + 60000, mPendingIntent);
         }
     }
 
