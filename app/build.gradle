@@ -10,13 +10,13 @@ android {
         includeInBundle = false
     }
     
-    compileSdk 34
+    compileSdk 36
     namespace 'in.sunilpaulmathew.izzyondroid'
 
     defaultConfig {
         applicationId "in.sunilpaulmathew.izzyondroid"
         minSdkVersion 24
-        targetSdk 34
+        targetSdk 35
         versionCode 13
         versionName "v0.13"
         testFunctionalTest = false
