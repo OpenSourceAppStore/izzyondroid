@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import android.widget.ProgressBar;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.widget.AppCompatImageView;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -21,6 +22,7 @@ import in.sunilpaulmathew.izzyondroid.utils.PackageData;
 import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
 import in.sunilpaulmathew.sCommon.CommonUtils.sExecutor;
 import in.sunilpaulmathew.sCommon.CommonUtils.sSerializableItems;
+import in.sunilpaulmathew.sCommon.Dialog.sSingleChoiceDialog;
 import in.sunilpaulmathew.sCommon.ThemeUtils.sThemeUtils;
 import in.sunilpaulmathew.sCommon.TranslatorUtils.sTranslatorUtils;
 
@@ -57,7 +59,7 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
         return data.size();
     }
 
-    public static class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
+    public class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
         private final AppCompatImageView mIcon;
         private final MaterialTextView mName, mSummary;
         private final ProgressBar mProgress;
@@ -79,7 +81,37 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
             }
             switch (getAdapterPosition()) {
                 case 0:
-                    sThemeUtils.setAppTheme(false, (Activity) view.getContext());
+                    new sSingleChoiceDialog(R.drawable.ic_theme, view.getContext().getString(R.string.app_theme),
+                            new String[] {
+                                    view.getContext().getString(R.string.app_theme_auto),
+                                    view.getContext().getString(R.string.app_theme_dark),
+                                    view.getContext().getString(R.string.app_theme_light)
+                            }, sCommonUtils.getInt("appTheme", 0, view.getContext()), view.getContext()) {
+
+                        @Override
+                        public void onItemSelected(int itemPosition) {
+                            if (itemPosition == sCommonUtils.getInt("appTheme", 0, view.getContext())) {
+                                return;
+                            }
+                            switch (itemPosition) {
+                                case 2:
+                                    sCommonUtils.saveInt("appTheme", 2, view.getContext());
+                                    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+                                    break;
+                                case 1:
+                                    sCommonUtils.saveInt("appTheme", 1, view.getContext());
+                                    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+                                    break;
+                                default:
+                                    sCommonUtils.saveInt("appTheme", 0, view.getContext());
+                                    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
+                                    break;
+                            }
+                            data.set(getBindingAdapterPosition(), new sSerializableItems(sCommonUtils.getDrawable(R.drawable.ic_theme, view.getContext()), view.getContext().getString(R.string.app_theme),
+                                    sThemeUtils.getAppTheme(view.getContext()), null));
+                            notifyItemChanged(getBindingAdapterPosition());
+                        }
+                    }.show();
                     break;
                 case 1:
                     AppSettings.setUpdateInterval(mSummary, view.getContext()).show();
