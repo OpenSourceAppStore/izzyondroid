@@ -59,7 +59,7 @@ public class ScreenshotsAdapter extends RecyclerView.Adapter<ScreenshotsAdapter.
 
         @Override
         public void onClick(View view) {
-            Common.setScreenshotPosition(getAdapterPosition());
+            Common.setScreenshotPosition(getBindingAdapterPosition());
             Intent imageView = new Intent(view.getContext(), ImageViewActivity.class);
             view.getContext().startActivity(imageView);
         }

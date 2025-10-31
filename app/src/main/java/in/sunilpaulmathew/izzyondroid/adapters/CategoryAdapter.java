@@ -66,7 +66,7 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.ViewHo
 
         @Override
         public void onClick(View view) {
-            Common.setTabPosition(getAdapterPosition());
+            Common.setTabPosition(getBindingAdapterPosition());
             Intent details = new Intent(view.getContext(), CategoriesActivity.class);
             view.getContext().startActivity(details);
         }

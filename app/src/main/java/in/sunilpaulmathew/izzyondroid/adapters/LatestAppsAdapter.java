@@ -75,7 +75,7 @@ public class LatestAppsAdapter extends RecyclerView.Adapter<LatestAppsAdapter.Vi
 
         @Override
         public void onClick(View view) {
-            Common.launchPackageView(data.get(getAdapterPosition()), view.getContext());
+            Common.launchPackageView(data.get(getBindingAdapterPosition()), view.getContext());
         }
     }
 

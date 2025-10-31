@@ -71,7 +71,7 @@ public class SearchingAdapter extends RecyclerView.Adapter<SearchingAdapter.View
 
         @Override
         public void onClick(View view) {
-            Common.launchPackageView(data.get(getAdapterPosition()), view.getContext());
+            Common.launchPackageView(data.get(getBindingAdapterPosition()), view.getContext());
         }
     }
 

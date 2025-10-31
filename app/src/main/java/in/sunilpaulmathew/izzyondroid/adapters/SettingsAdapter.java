@@ -75,11 +75,11 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
 
         @Override
         public void onClick(View view) {
-            if (data.get(getAdapterPosition()).getTextThree() != null) {
-                sCommonUtils.launchUrl(data.get(getAdapterPosition()).getTextThree(), (Activity) view.getContext());
+            if (data.get(getBindingAdapterPosition()).getTextThree() != null) {
+                sCommonUtils.launchUrl(data.get(getBindingAdapterPosition()).getTextThree(), (Activity) view.getContext());
                 return;
             }
-            switch (getAdapterPosition()) {
+            switch (getBindingAdapterPosition()) {
                 case 0:
                     new sSingleChoiceDialog(R.drawable.ic_theme, view.getContext().getString(R.string.app_theme),
                             new String[] {

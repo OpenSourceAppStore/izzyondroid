@@ -61,8 +61,8 @@ public class DetailsAdapter extends RecyclerView.Adapter<DetailsAdapter.ViewHold
 
         @Override
         public void onClick(View view) {
-            if (data.get(getAdapterPosition()).getTextThree() != null) {
-                sCommonUtils.launchUrl(data.get(getAdapterPosition()).getTextThree(), (Activity) view.getContext());
+            if (data.get(getBindingAdapterPosition()).getTextThree() != null) {
+                sCommonUtils.launchUrl(data.get(getBindingAdapterPosition()).getTextThree(), (Activity) view.getContext());
             }
         }
     }
