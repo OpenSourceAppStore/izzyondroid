@@ -11,7 +11,6 @@ import in.sunilpaulmathew.izzyondroid.services.InstallerService;
 import in.sunilpaulmathew.izzyondroid.utils.ShizukuInstaller;
 import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
 import in.sunilpaulmathew.sCommon.CommonUtils.sExecutor;
-import in.sunilpaulmathew.sCommon.InstallerUtils.sInstallerParams;
 import in.sunilpaulmathew.sCommon.InstallerUtils.sInstallerUtils;
 import rikka.shizuku.Shizuku;
 
@@ -42,8 +41,7 @@ public class APKInstallingTask extends sExecutor {
             ShizukuInstaller.ensureUserService(() -> ShizukuInstaller.installAPK(mAPKFile, mActivity));
         } else {
             int sessionId;
-            final sInstallerParams installParams = sInstallerUtils.makeInstallParams(mAPKFile.length());
-            sessionId = sInstallerUtils.runInstallCreate(installParams, mActivity);
+            sessionId = sInstallerUtils.runInstallCreate(mAPKFile.length(), mActivity);
             try {
                 sInstallerUtils.runInstallWrite(mAPKFile.length(), sessionId, mAPKFile.getName(), mAPKFile.getAbsolutePath(), mActivity);
             } catch (NullPointerException ignored) {

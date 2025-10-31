@@ -46,6 +46,7 @@ android {
 dependencies {
     implementation libs.adapters
     implementation libs.crashreporter
+    implementation libs.dialogs
     implementation libs.installerUtils
     implementation libs.themeUtils
     implementation libs.translatorUtils
