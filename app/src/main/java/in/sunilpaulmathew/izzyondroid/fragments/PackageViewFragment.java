@@ -176,7 +176,7 @@ public class PackageViewFragment extends Fragment {
 
                         @Override
                         public void doInBackground() {
-                            ShizukuInstaller.runCommand("pm uninstall " + Common.getPackageName());
+                            ShizukuInstaller.ensureUserService(() -> ShizukuInstaller.runCommand("pm uninstall " + Common.getPackageName()));
                         }
 
                         @Override

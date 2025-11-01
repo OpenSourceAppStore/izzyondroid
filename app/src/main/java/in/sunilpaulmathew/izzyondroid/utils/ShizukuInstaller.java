@@ -3,7 +3,9 @@ package in.sunilpaulmathew.izzyondroid.utils;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.ServiceConnection;
+import android.os.Handler;
 import android.os.IBinder;
+import android.os.Looper;
 import android.os.RemoteException;
 
 import java.io.File;
@@ -25,40 +27,40 @@ public class ShizukuInstaller {
         return Shizuku.pingBinder() && Shizuku.getVersion() >= 11 && !Shizuku.isPreV11();
     }
 
-    public static boolean ensureUserService() {
-        if (mUserService != null) {
-            return true;
+    public static void ensureUserService(Runnable runnable) {
+        if (mUserService != null && runnable != null) {
+            runnable.run();
+            return;
         }
 
-        Shizuku.UserServiceArgs mUserServiceArgs = new Shizuku.UserServiceArgs(new ComponentName(BuildConfig.APPLICATION_ID, UserService.class.getName()))
+        Shizuku.UserServiceArgs args = new Shizuku.UserServiceArgs(
+                new ComponentName(BuildConfig.APPLICATION_ID, UserService.class.getName()))
                 .daemon(false)
                 .processNameSuffix("service")
                 .debuggable(BuildConfig.DEBUG)
                 .version(BuildConfig.VERSION_CODE);
-        Shizuku.bindUserService(mUserServiceArgs, mServiceConnection);
 
-        return false;
-    }
+        Shizuku.bindUserService(args, new ServiceConnection() {
+            @Override
+            public void onServiceConnected(ComponentName name, IBinder binder) {
+                if (binder == null || !binder.pingBinder()) return;
 
-    private static final ServiceConnection mServiceConnection = new ServiceConnection() {
+                mUserService = UserService.Stub.asInterface(binder);
 
-        @Override
-        public void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-            if (iBinder == null || !iBinder.pingBinder()) {
-                return;
+                if (runnable != null) {
+                    new Handler(Looper.getMainLooper()).post(runnable);
+                }
             }
 
-            mUserService = IUserService.Stub.asInterface(iBinder);
-        }
-
-        @Override
-        public void onServiceDisconnected(ComponentName componentName) {
-
-        }
-    };
+            @Override
+            public void onServiceDisconnected(ComponentName name) {
+                mUserService = null;
+            }
+        });
+    }
 
     public static String runCommand(String command) {
-        if (ensureUserService()) {
+        if (mUserService != null) {
             try {
                 return mUserService.executeShellCommand(command);
             } catch (RemoteException ignored) {

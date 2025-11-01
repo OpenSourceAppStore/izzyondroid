@@ -39,7 +39,7 @@ public class APKInstallingTask extends sExecutor {
     @Override
     public void doInBackground() {
         if (ShizukuInstaller.isShizukuSupported() && Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED) {
-            ShizukuInstaller.installAPK(mAPKFile, mActivity);
+            ShizukuInstaller.ensureUserService(() -> ShizukuInstaller.installAPK(mAPKFile, mActivity));
         } else {
             int sessionId;
             final sInstallerParams installParams = sInstallerUtils.makeInstallParams(mAPKFile.length());

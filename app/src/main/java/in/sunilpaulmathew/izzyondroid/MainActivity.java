@@ -158,7 +158,7 @@ public class MainActivity extends AppCompatActivity {
                                         .requestPermission(0)
                                 ).show();
                     } else {
-                        ShizukuInstaller.ensureUserService();
+                        ShizukuInstaller.ensureUserService(() -> sCommonUtils.toast("Access to the Shizuku service has been granted...", this).show());
                     }
                 }
             }
