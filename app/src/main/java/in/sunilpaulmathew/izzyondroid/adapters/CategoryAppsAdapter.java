@@ -14,6 +14,7 @@ import com.squareup.picasso.Picasso;
 import java.util.List;
 
 import in.sunilpaulmathew.izzyondroid.R;
+import in.sunilpaulmathew.izzyondroid.utils.AppSettings;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.RecyclerViewItems;
 
@@ -39,6 +40,7 @@ public class CategoryAppsAdapter extends RecyclerView.Adapter<CategoryAppsAdapte
         try {
             holder.mName.setText(data.get(position).getTitle());
             Picasso.get().load(data.get(position).getImageUrl()).placeholder(R.drawable.ic_android).into(holder.mIcon);
+            AppSettings.setSlideInAnimation(holder.itemView, position);
         } catch (IndexOutOfBoundsException | NullPointerException ignored) {}
     }
 

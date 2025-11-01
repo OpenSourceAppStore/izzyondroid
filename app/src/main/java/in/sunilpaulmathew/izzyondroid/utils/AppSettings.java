@@ -1,5 +1,6 @@
 package in.sunilpaulmathew.izzyondroid.utils;
 
+import android.app.Activity;
 import android.app.AlarmManager;
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -10,9 +11,12 @@ import android.content.Intent;
 import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Build;
+import android.view.View;
+import android.view.animation.DecelerateInterpolator;
 
 import androidx.core.app.NotificationCompat;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.textview.MaterialTextView;
 
 import java.io.File;
@@ -164,6 +168,30 @@ public class AppSettings {
             PendingIntent mPendingIntent = PendingIntent.getBroadcast(context, 0, mIntent, PendingIntent.FLAG_IMMUTABLE);
             sCommonUtils.saveLong("ucTimeStamp", System.currentTimeMillis(), context);
             mAlarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + Common.getInterval(context) + 60000, mPendingIntent);
+        }
+    }
+
+    public static void navigateToFragment(int position, Activity activity) {
+        BottomNavigationView bottomNavigationView = activity.findViewById(R.id.bottom_navigation);
+        bottomNavigationView.setSelectedItemId(position);
+    }
+
+    public static void setSlideInAnimation(final View viewToAnimate, int position) {
+        // Only animate items appearing for the first time
+        if (position > -1) {
+            viewToAnimate.setTranslationY(50f);
+            viewToAnimate.setAlpha(0f);
+
+            viewToAnimate.animate()
+                    .translationY(0f)
+                    .alpha(1f)
+                    .setDuration(150)
+                    .setInterpolator(new DecelerateInterpolator())
+                    .start();
+        } else {
+            // Reset properties to ensure recycled views are displayed correctly
+            viewToAnimate.setTranslationY(0f);
+            viewToAnimate.setAlpha(1f);
         }
     }
 

@@ -1,5 +1,6 @@
 package in.sunilpaulmathew.izzyondroid.adapters;
 
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,6 +15,7 @@ import com.squareup.picasso.Picasso;
 import java.util.List;
 
 import in.sunilpaulmathew.izzyondroid.R;
+import in.sunilpaulmathew.izzyondroid.utils.AppSettings;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.RecyclerViewItems;
 
@@ -23,6 +25,7 @@ import in.sunilpaulmathew.izzyondroid.utils.RecyclerViewItems;
 public class SearchingAdapter extends RecyclerView.Adapter<SearchingAdapter.ViewHolder> {
 
     private static List<RecyclerViewItems> data;
+
     public SearchingAdapter(List<RecyclerViewItems> data){
         SearchingAdapter.data = data;
     }
@@ -43,7 +46,9 @@ public class SearchingAdapter extends RecyclerView.Adapter<SearchingAdapter.View
             } else {
                 holder.mSummary.setVisibility(View.GONE);
             }
+            holder.mIcon.setColorFilter(Color.TRANSPARENT);
             Picasso.get().load(data.get(position).getImageUrl()).placeholder(R.drawable.ic_android).into(holder.mIcon);
+            AppSettings.setSlideInAnimation(holder.itemView, position);
         } catch (IndexOutOfBoundsException | NullPointerException ignored) {}
     }
 

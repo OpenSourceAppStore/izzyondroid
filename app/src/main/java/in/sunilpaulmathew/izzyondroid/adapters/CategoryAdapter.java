@@ -15,6 +15,7 @@ import java.util.List;
 
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.activities.CategoriesActivity;
+import in.sunilpaulmathew.izzyondroid.utils.AppSettings;
 import in.sunilpaulmathew.izzyondroid.utils.CategoryMenuItems;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 
@@ -24,6 +25,7 @@ import in.sunilpaulmathew.izzyondroid.utils.Common;
 public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.ViewHolder> {
 
     private static List<CategoryMenuItems> data;
+
     public CategoryAdapter(List<CategoryMenuItems> data){
         CategoryAdapter.data = data;
     }
@@ -42,6 +44,7 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.ViewHo
             holder.mIcon.setImageDrawable(data.get(position).getIcon());
             holder.mName.setTextColor(data.get(position).getColor());
             holder.mIcon.setColorFilter(data.get(position).getColor());
+            AppSettings.setSlideInAnimation(holder.mName, position);
         } catch (IndexOutOfBoundsException | NullPointerException ignored) {}
     }
 

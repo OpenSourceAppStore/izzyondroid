@@ -2,35 +2,25 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical" >
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical">
 
     <com.google.android.material.card.MaterialCardView
-        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        android:layout_gravity="center"
-        android:padding="10dp">
+        android:layout_width="match_parent"
+        app:strokeColor="?attr/colorPrimary"
+        app:cardCornerRadius="45dp"
+        android:layout_margin="5dp" >
 
-        <androidx.appcompat.widget.AppCompatImageButton
-            android:id="@+id/back"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:src="@drawable/ic_back"
-            android:background="@null" />
-
-        <androidx.appcompat.widget.AppCompatEditText
+        <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/search_word"
-            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColorHint="?attr/colorAccent"
-            android:hint="@string/search_hint"
-            android:layout_marginStart="40dp"
-            android:imeOptions="actionDone"
-            android:background="@null"
-            android:gravity="center"
-            android:inputType="text"
-            android:padding="10dp"
-            android:maxLines="1" />
+            android:layout_width="match_parent"
+            android:drawableStart="@drawable/ic_search"
+            android:layout_gravity="center"
+            android:gravity="start|center"
+            android:layout_margin="10dp"
+            android:background="@null" />
     </com.google.android.material.card.MaterialCardView>
 
     <include layout="@layout/progress_layout" />

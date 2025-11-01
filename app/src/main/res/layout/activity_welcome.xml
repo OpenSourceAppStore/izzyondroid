@@ -26,8 +26,9 @@
             android:id="@+id/progress"
             android:layout_width="175dp"
             android:layout_height="20dp"
+            android:progressTint="?attr/colorPrimary"
             style="?android:attr/progressBarStyleHorizontal"
-            android:progressBackgroundTint="?attr/colorAccent"
+            android:progressBackgroundTint="?attr/colorPrimary"
             android:layout_gravity="center"
             android:indeterminate="true"
             android:paddingStart="15dp"
@@ -39,41 +40,25 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/welcome_message"
+            android:textColor="?attr/colorPrimary"
             android:textStyle="bold|italic"
             android:textSize="18sp" />
     </androidx.appcompat.widget.LinearLayoutCompat>
 
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/start_card"
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/start"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        style="@style/Widget.Material3.Button.TonalButton"
         android:layout_alignParentBottom="true"
         android:layout_centerHorizontal="true"
+        android:textColor="?attr/colorPrimary"
+        app:icon="@drawable/ic_arrow_right"
+        app:iconTint="?attr/colorPrimary"
+        android:textStyle="bold|italic"
+        android:layout_gravity="center"
         android:layout_margin="50dp"
-        app:cardCornerRadius="15dp" >
-
-        <androidx.appcompat.widget.LinearLayoutCompat
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center" >
-
-            <com.google.android.material.textview.MaterialTextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textStyle="bold|italic"
-                android:text="@string/start"
-                android:clickable="false"
-                android:textSize="18sp"
-                android:padding="10dp" />
-
-            <androidx.appcompat.widget.AppCompatImageButton
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/ic_arrow"
-                android:background="@null"
-                android:clickable="false"
-                android:rotation="270" />
-        </androidx.appcompat.widget.LinearLayoutCompat>
-    </com.google.android.material.card.MaterialCardView>
+        android:text="@string/start"
+        app:iconGravity="textEnd"
+        android:textSize="18sp" />
 </RelativeLayout>

@@ -1,6 +1,6 @@
 [versions]
 adapters = "efc9dce669"
-agp = "8.12.1"
+agp = "8.13.0"
 shizuku = "13.1.5"
 common = "fcb1b0c0ef"
 material = "1.12.0"

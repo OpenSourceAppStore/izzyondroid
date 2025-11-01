@@ -1,5 +1,5 @@
-<resources>
-    <string name="app_name">IzzyOnDroid</string>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="app_name" translatable="false">IzzyOnDroid</string>
 
     <string name="about_app">About this app</string>
     <string name="app_info">App Info</string>
@@ -55,6 +55,7 @@
     <string name="update_check_interval">Update Interval</string>
     <string name="update_check_interval_summary">%s hour</string>
     <string name="updating">Updating…</string>
+    <string name="warning_source">⚠️ Caution: This app wasn’t installed from IzzyOnDroid. It may offer a different user experience or include components — such as ads or proprietary libraries — that don’t comply with IzzyOnDroid’s open-source inclusion policies.</string>
     <string name="welcome_message">Welcome to IzzyOnDroid, an unofficial client for IzzyOnDroid F-Droid Repository!</string>
     <string name="whats_new">What\'s New</string>
 </resources>

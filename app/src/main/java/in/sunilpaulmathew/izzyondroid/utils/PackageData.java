@@ -85,6 +85,32 @@ public class PackageData {
         return mData;
     }
 
+    public static boolean fromProprietarySource(String packageName, Context context) {
+        String installer = getInstaller(packageName, context);
+        if (installer == null) return false;
+
+        // List of known proprietary (closed-source) app stores
+        final String proprietarySourcesRegex = String.join("|",
+                "com\\.android\\.vending",            // Google Play Store
+                "com\\.google\\.android\\.feedback",            // Play preloads / feedback channel
+                "com\\.amazon\\.venezia",                       // Amazon Appstore
+                "com\\.huawei\\.appmarket",                     // Huawei AppGallery
+                "com\\.sec\\.android\\.app\\.samsungapps",      // Samsung Galaxy Store
+                "com\\.oppo\\.market",                          // Oppo App Market
+                "com\\.vivo\\.appstore",                        // Vivo App Store
+                "com\\.xiaomi\\.market",                        // Xiaomi GetApps
+                "com\\.miui\\.packageinstaller",                // Xiaomi system installer
+                "com\\.realme\\.store",                         // Realme Store
+                "com\\.oneplus\\.store",                        // OnePlus Store
+                "com\\.apkpure\\.aegon",                        // APKPure
+                "com\\.uptodown",                               // Uptodown App Store
+                "com\\.apkmonk",                                // APKMonk
+                "com\\.apkfab"                                  // APKFab
+        );
+
+        return installer.matches(proprietarySourcesRegex);
+    }
+
     public static boolean isCategoryApp(String category, JSONArray array) {
         for (int i = 0; i < array.length(); i++) {
             try {
@@ -121,6 +147,13 @@ public class PackageData {
         try {
             return jsonObject.getString("donate");
         } catch (JSONException ignored) {}
+        return null;
+    }
+
+    private static String getInstaller(String packageName, Context context) {
+        try {
+            return context.getPackageManager().getInstallerPackageName(packageName);
+        } catch (Exception ignored) {}
         return null;
     }
 

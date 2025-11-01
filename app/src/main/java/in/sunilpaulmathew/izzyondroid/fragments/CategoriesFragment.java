@@ -10,12 +10,12 @@ import android.widget.ProgressBar;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
-import androidx.appcompat.widget.AppCompatEditText;
 import androidx.appcompat.widget.AppCompatImageButton;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textview.MaterialTextView;
 
 import in.sunilpaulmathew.izzyondroid.R;
@@ -28,14 +28,13 @@ import in.sunilpaulmathew.izzyondroid.utils.tasks.CategoriesLoadingTask;
  */
 public class CategoriesFragment extends Fragment {
 
-    private AppCompatEditText mSearchWord;
+    private TextInputEditText mSearchWord;
 
     @Nullable
     @Override
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View mRootView = inflater.inflate(R.layout.fragment_categories, container, false);
 
-        AppCompatImageButton mBack = mRootView.findViewById(R.id.back);
         AppCompatImageButton mSearch = mRootView.findViewById(R.id.search);
         mSearchWord = mRootView.findViewById(R.id.search_word);
         MaterialTextView mTitle = mRootView.findViewById(R.id.title);
@@ -50,11 +49,9 @@ public class CategoriesFragment extends Fragment {
         mSearch.setOnClickListener(v -> {
             if (mSearchWord.getVisibility() == View.VISIBLE) {
                 mSearchWord.setVisibility(View.GONE);
-                mTitle.setVisibility(View.VISIBLE);
                 Common.toggleKeyboard(mSearchWord, 0, requireActivity());
             } else {
                 mSearchWord.setVisibility(View.VISIBLE);
-                mTitle.setVisibility(View.GONE);
                 Common.toggleKeyboard(mSearchWord, 1, requireActivity());
             }
         });
@@ -75,11 +72,6 @@ public class CategoriesFragment extends Fragment {
             }
         });
 
-        mBack.setOnClickListener( v-> {
-            Common.setSearchText(null);
-            requireActivity().finish();
-        });
-
         requireActivity().getOnBackPressedDispatcher().addCallback(new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -89,7 +81,6 @@ public class CategoriesFragment extends Fragment {
                     new CategoriesLoadingTask(RecyclerViewData.getCategories(requireActivity()).get(Common.getTabPosition()).getTitle(), mProgress, mRecyclerView, requireActivity()).execute();
                 } if (mSearchWord.getVisibility() == View.VISIBLE) {
                     mSearchWord.setVisibility(View.GONE);
-                    mTitle.setVisibility(View.VISIBLE);
                 } else {
                     requireActivity().finish();
                 }

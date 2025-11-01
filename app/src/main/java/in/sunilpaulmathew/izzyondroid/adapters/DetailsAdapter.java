@@ -13,6 +13,7 @@ import com.google.android.material.textview.MaterialTextView;
 import java.util.List;
 
 import in.sunilpaulmathew.izzyondroid.R;
+import in.sunilpaulmathew.izzyondroid.utils.AppSettings;
 import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
 import in.sunilpaulmathew.sCommon.CommonUtils.sSerializableItems;
 
@@ -22,6 +23,7 @@ import in.sunilpaulmathew.sCommon.CommonUtils.sSerializableItems;
 public class DetailsAdapter extends RecyclerView.Adapter<DetailsAdapter.ViewHolder> {
 
     private static List<sSerializableItems> data;
+
     public DetailsAdapter(List<sSerializableItems> data){
         DetailsAdapter.data = data;
     }
@@ -38,6 +40,7 @@ public class DetailsAdapter extends RecyclerView.Adapter<DetailsAdapter.ViewHold
         try {
             holder.mTitle.setText(data.get(position).getTextOne());
             holder.mSummary.setText(data.get(position).getTextTwo());
+            AppSettings.setSlideInAnimation(holder.mTitle, position);
         } catch (IndexOutOfBoundsException | NullPointerException ignored) {}
     }
 

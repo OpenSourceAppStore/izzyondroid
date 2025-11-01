@@ -2,7 +2,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:padding="5dp" >
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -13,6 +14,7 @@
             android:id="@+id/back"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:tint="?attr/colorPrimary"
             android:src="@drawable/ic_back"
             android:layout_gravity="start"
             android:background="@null" />
@@ -21,6 +23,7 @@
             android:id="@+id/title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:textColor="?attr/colorPrimary"
             android:text="@string/apps_by_developer"
             android:layout_marginStart="40dp"
             android:textStyle="bold|italic"

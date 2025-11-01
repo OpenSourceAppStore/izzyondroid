@@ -15,6 +15,7 @@ import java.util.List;
 
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.activities.ImageViewActivity;
+import in.sunilpaulmathew.izzyondroid.utils.AppSettings;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 
 /*
@@ -38,6 +39,7 @@ public class ScreenshotsAdapter extends RecyclerView.Adapter<ScreenshotsAdapter.
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         try {
             Picasso.get().load(data.get(position)).into(holder.mImage);
+            AppSettings.setSlideInAnimation(holder.itemView, position);
         } catch (IndexOutOfBoundsException | NullPointerException ignored) {}
     }
 

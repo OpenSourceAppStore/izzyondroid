@@ -10,11 +10,12 @@ import android.widget.ProgressBar;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
-import androidx.appcompat.widget.AppCompatEditText;
-import androidx.appcompat.widget.AppCompatImageButton;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.textfield.TextInputEditText;
 
 import in.sunilpaulmathew.izzyondroid.R;
 import in.sunilpaulmathew.izzyondroid.adapters.SearchingAdapter;
@@ -27,9 +28,9 @@ import in.sunilpaulmathew.sCommon.CommonUtils.sExecutor;
  */
 public class PackageSearchingFragment extends Fragment {
 
-    private AppCompatEditText mSearchWord;
     private ProgressBar mProgress;
     private RecyclerView mRecyclerView;
+    private TextInputEditText mSearchWord;
     private static SearchingAdapter mRecycleViewAdapter;
 
     @Nullable
@@ -37,11 +38,11 @@ public class PackageSearchingFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View mRootView = inflater.inflate(R.layout.fragment_package_search, container, false);
 
-        AppCompatImageButton mBack = mRootView.findViewById(R.id.back);
         mSearchWord = mRootView.findViewById(R.id.search_word);
         mProgress = mRootView.findViewById(R.id.progress);
         mRecyclerView = mRootView.findViewById(R.id.recycler_view);
         mRecyclerView.setLayoutManager(new GridLayoutManager(requireActivity(), 1));
+        mRecyclerView.addItemDecoration(new DividerItemDecoration(requireActivity(), DividerItemDecoration.VERTICAL));
 
         loadUI(mProgress, mRecyclerView);
 
@@ -61,11 +62,6 @@ public class PackageSearchingFragment extends Fragment {
                 Common.setSearchText(s.toString().toLowerCase());
                 loadUI(mProgress, mRecyclerView);
             }
-        });
-
-        mBack.setOnClickListener( v-> {
-            Common.setSearchText(null);
-            requireActivity().finish();
         });
 
         requireActivity().getOnBackPressedDispatcher().addCallback(new OnBackPressedCallback(true) {

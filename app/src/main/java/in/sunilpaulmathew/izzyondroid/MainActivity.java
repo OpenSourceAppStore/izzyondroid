@@ -10,7 +10,7 @@ import android.view.View;
 import android.widget.ProgressBar;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.LinearLayoutCompat;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.app.ActivityCompat;
 import androidx.viewpager.widget.ViewPager;
 
@@ -55,7 +55,7 @@ public class MainActivity extends AppCompatActivity {
         crashReporter.initialize();
 
         BottomNavigationView mBottomNav = findViewById(R.id.bottom_navigation);
-        LinearLayoutCompat mProgressLayout = findViewById(R.id.progress_layout);
+        ConstraintLayout mProgressLayout = findViewById(R.id.progress_layout);
         MaterialTextView mProgressText = findViewById(R.id.progress_text);
         ProgressBar mProgressBar = findViewById(R.id.progress);
         ViewPager mViewPager = findViewById(R.id.view_pager);

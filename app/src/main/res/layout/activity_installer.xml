@@ -39,7 +39,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="20dp"
                             style="?android:attr/progressBarStyleHorizontal"
-                            android:progressBackgroundTint="?attr/colorAccent"
+                            android:indeterminateTint="?attr/colorPrimary"
                             android:layout_gravity="center"
                             android:indeterminate="true" />
 
@@ -59,42 +59,31 @@
             android:layout_margin="25dp"
             android:gravity="center" >
 
-                <com.google.android.material.card.MaterialCardView
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/open"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_margin="25dp"
-                    app:cardCornerRadius="15dp"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_marginHorizontal="10dp"
+                    android:textStyle="bold|italic"
+                    android:layout_gravity="center"
+                    app:icon="@drawable/ic_open"
+                    android:text="@string/open"
                     android:visibility="gone"
-                    android:padding="10dp">
+                    android:textSize="17sp" />
 
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center_vertical"
-                            android:textStyle="bold|italic"
-                            android:layout_margin="10dp"
-                            android:text="@string/open"
-                            android:textSize="17sp" />
-                </com.google.android.material.card.MaterialCardView>
-
-                <com.google.android.material.card.MaterialCardView
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/cancel"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_margin="25dp"
-                    app:cardCornerRadius="15dp"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_marginHorizontal="10dp"
+                    android:textStyle="bold|italic"
+                    android:layout_gravity="center"
+                    app:icon="@drawable/ic_cancel"
+                    android:text="@string/cancel"
                     android:visibility="gone"
-                    android:padding="10dp">
-
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center_vertical"
-                            android:textStyle="bold|italic"
-                            android:text="@string/cancel"
-                            android:layout_margin="10dp"
-                            android:textSize="17sp" />
-                </com.google.android.material.card.MaterialCardView>
+                    android:textSize="17sp"
+                    app:iconGravity="end" />
         </androidx.appcompat.widget.LinearLayoutCompat>
 </RelativeLayout>

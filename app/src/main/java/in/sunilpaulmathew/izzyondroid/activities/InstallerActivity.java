@@ -5,11 +5,12 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.ProgressBar;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.AppCompatImageButton;
 
-import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textview.MaterialTextView;
 
 import java.lang.ref.WeakReference;
@@ -24,7 +25,7 @@ import in.sunilpaulmathew.sCommon.CommonUtils.sCommonUtils;
  */
 public class InstallerActivity extends AppCompatActivity {
 
-    private MaterialCardView mCancel, mOpen;
+    private MaterialButton mCancel, mOpen;
     private MaterialTextView mStatus;
     private ProgressBar mProgress;
     public static final String PATH_INTENT = "path";
@@ -53,10 +54,20 @@ public class InstallerActivity extends AppCompatActivity {
             }
         });
 
-        mCancel.setOnClickListener(v -> onBackPressed());
+        mCancel.setOnClickListener(v -> finish());
 
         Thread mRefreshThread = new RefreshThread(this);
         mRefreshThread.start();
+
+        getOnBackPressedDispatcher().addCallback(new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (sCommonUtils.getString("installationStatus", "waiting", InstallerActivity.this).equals("waiting")) {
+                    return;
+                }
+                finish();
+            }
+        });
     }
 
     private class RefreshThread extends Thread {
@@ -88,14 +99,6 @@ public class InstallerActivity extends AppCompatActivity {
                 }
             } catch (InterruptedException ignored) {}
         }
-    }
-
-    @Override
-    public void onBackPressed() {
-        if (sCommonUtils.getString("installationStatus", "waiting", this).equals("waiting")) {
-            return;
-        }
-        super.onBackPressed();
     }
 
 }

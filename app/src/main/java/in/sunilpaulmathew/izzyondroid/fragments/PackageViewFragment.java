@@ -1,5 +1,7 @@
 package in.sunilpaulmathew.izzyondroid.fragments;
 
+import static android.view.View.VISIBLE;
+
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
@@ -8,11 +10,9 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.text.Html;
 import android.view.LayoutInflater;
-import android.view.Menu;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.PopupMenu;
 import android.widget.ProgressBar;
 
 import androidx.activity.OnBackPressedCallback;
@@ -26,7 +26,9 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.google.android.material.textview.MaterialTextView;
 import com.squareup.picasso.Picasso;
 
@@ -41,6 +43,7 @@ import in.sunilpaulmathew.izzyondroid.activities.PackageSearchingActivity;
 import in.sunilpaulmathew.izzyondroid.adapters.DetailsAdapter;
 import in.sunilpaulmathew.izzyondroid.adapters.ScreenshotsAdapter;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
+import in.sunilpaulmathew.izzyondroid.utils.PackageData;
 import in.sunilpaulmathew.izzyondroid.utils.ShizukuInstaller;
 import in.sunilpaulmathew.izzyondroid.utils.tasks.APKDownloadingTask;
 import in.sunilpaulmathew.sCommon.APKUtils.sAPKUtils;
@@ -70,7 +73,6 @@ public class PackageViewFragment extends Fragment {
         AppCompatImageButton mMinimizeScreenshot = mRootView.findViewById(R.id.minimize_screenshot);
         AppCompatImageButton mMinimizeWhatsNew = mRootView.findViewById(R.id.minimize_whatsnew);
         AppCompatImageButton mSearch = mRootView.findViewById(R.id.search);
-        AppCompatImageButton mSettings = mRootView.findViewById(R.id.settings);
         AppCompatImageButton mShare = mRootView.findViewById(R.id.share);
         AppCompatImageView mAppImage = mRootView.findViewById(R.id.app_image);
         FrameLayout mAboutFrame = mRootView.findViewById(R.id.about_frame);
@@ -79,21 +81,21 @@ public class PackageViewFragment extends Fragment {
         LinearLayoutCompat mDeveloperPage = mRootView.findViewById(R.id.developer_page);
         LinearLayoutCompat mProgressLayout = mRootView.findViewById(R.id.progress_layout);
         mButtonsLayout = mRootView.findViewById(R.id.button_layout);
+        MaterialButton mButtonOne = mRootView.findViewById(R.id.button_one);
+        MaterialButton mButtonTwo = mRootView.findViewById(R.id.button_two);
+        MaterialButton mSourceWarning = mRootView.findViewById(R.id.source_warning);
         MaterialCardView mWhatsNewCard = mRootView.findViewById(R.id.card_whatsnew);
         MaterialCardView mDescriptionCard = mRootView.findViewById(R.id.card_description);
-        MaterialCardView mButtonOne = mRootView.findViewById(R.id.button_one);
-        MaterialCardView mButtonTwo = mRootView.findViewById(R.id.button_two);
         MaterialTextView mAppTitle = mRootView.findViewById(R.id.app_title);
         MaterialTextView mAuthorName = mRootView.findViewById(R.id.author_name);
         MaterialTextView mDownloadStatus = mRootView.findViewById(R.id.download_status);
         MaterialTextView mAppDescription = mRootView.findViewById(R.id.app_description);
         MaterialTextView mWhatsNew = mRootView.findViewById(R.id.whats_new);
-        MaterialTextView mButtonOneTxt = mRootView.findViewById(R.id.button_one_text);
-        MaterialTextView mButtonTwoTxt = mRootView.findViewById(R.id.button_two_text);
         MaterialTextView mCancel = mRootView.findViewById(R.id.cancel);
         ProgressBar mProgress = mRootView.findViewById(R.id.progress);
         RecyclerView mRecyclerView = mRootView.findViewById(R.id.recycler_view);
         RecyclerView mRecyclerViewDetails = mRootView.findViewById(R.id.recycler_view_details);
+        SwitchMaterial mUpdates = mRootView.findViewById(R.id.updates);
 
         mRecyclerView.setLayoutManager(new LinearLayoutManager(requireActivity(), LinearLayoutManager.HORIZONTAL, false));
         ScreenshotsAdapter mRecycleViewAdapter = new ScreenshotsAdapter(Common.getScreenshots());
@@ -103,12 +105,18 @@ public class PackageViewFragment extends Fragment {
         DetailsAdapter mDetailsAdapter = new DetailsAdapter(getDetails());
         mRecyclerViewDetails.setAdapter(mDetailsAdapter);
 
+        File mIgnoreFile = new File(requireActivity().getExternalFilesDir("ignoreList"), Common.getPackageName());
+
         mAppTitle.setText(Common.getAppName());
         try {
             mAppDescription.setText(Common.getAppSummary().toUpperCase() + "\n\n" + fromHtml(Common.getAppDescription()));
         } catch (NullPointerException ignored) {}
-        Picasso.get().load(Common.getAppIconURL()).into(mAppImage);
+        Picasso.get()
+                .load(Common.getAppIconURL())
+                .placeholder(R.drawable.ic_android)
+                .into(mAppImage);
         mAuthorName.setText(Common.getAuthorName());
+        mUpdates.setChecked(sFileUtils.exist(mIgnoreFile));
 
         if (Common.getAppSummary() == null && Common.getAppDescription() == null) {
             mDescriptionCard.setVisibility(View.GONE);
@@ -121,19 +129,22 @@ public class PackageViewFragment extends Fragment {
         }
 
         if (sPackageUtils.isPackageInstalled(Common.getPackageName(), requireActivity())) {
-            mSettings.setVisibility(View.VISIBLE);
+            if (PackageData.fromProprietarySource(Common.getPackageName(), requireActivity())) {
+                mSourceWarning.setVisibility(VISIBLE);
+            }
+            mUpdates.setVisibility(VISIBLE);
             if (sAPKUtils.getVersionCode(sPackageUtils.getSourceDir(Common.getPackageName(), requireActivity()), requireActivity()) < Integer.parseInt(Common.getVersionCode())) {
-                mButtonOneTxt.setText(R.string.update);
+                mButtonOne.setText(R.string.update);
             } else {
-                mButtonOneTxt.setText(R.string.open);
-                mButtonOneTxt.setTextColor(sCommonUtils.getColor(sThemeUtils.isDarkTheme(requireActivity()) ?
+                mButtonOne.setText(R.string.open);
+                mButtonOne.setTextColor(sCommonUtils.getColor(sThemeUtils.isDarkTheme(requireActivity()) ?
                         R.color.colorGreen : R.color.colorBrown, requireActivity()));
             }
-            mButtonTwoTxt.setText(R.string.uninstall);
-            mButtonTwoTxt.setTextColor(sCommonUtils.getColor(sThemeUtils.isDarkTheme(requireActivity()) ?
+            mButtonTwo.setText(R.string.uninstall);
+            mButtonTwo.setTextColor(sCommonUtils.getColor(sThemeUtils.isDarkTheme(requireActivity()) ?
                     R.color.colorRed : R.color.colorBrown, requireActivity()));
-            mButtonOne.setVisibility(View.VISIBLE);
-            mButtonTwo.setVisibility(View.VISIBLE);
+            mButtonOne.setVisibility(VISIBLE);
+            mButtonTwo.setVisibility(VISIBLE);
 
             mButtonOne.setOnClickListener(v -> {
                 if (sAPKUtils.getVersionCode(sPackageUtils.getSourceDir(Common.getPackageName(), requireActivity()), requireActivity()) < Integer.parseInt(Common.getVersionCode())) {
@@ -159,7 +170,7 @@ public class PackageViewFragment extends Fragment {
                         @Override
                         public void onPreExecute() {
                             mButtonsLayout.setVisibility(View.GONE);
-                            mProgressLayout.setVisibility(View.VISIBLE);
+                            mProgressLayout.setVisibility(VISIBLE);
                             mProgress.setIndeterminate(true);
                         }
 
@@ -171,7 +182,7 @@ public class PackageViewFragment extends Fragment {
                         @Override
                         public void onPostExecute() {
                             mProgressLayout.setVisibility(View.GONE);
-                            mButtonsLayout.setVisibility(View.VISIBLE);
+                            mButtonsLayout.setVisibility(VISIBLE);
                             mProgress.setIndeterminate(false);
                             requireActivity().recreate();
                         }
@@ -184,29 +195,18 @@ public class PackageViewFragment extends Fragment {
                 }
             });
 
-            mSettings.setOnClickListener(v -> {
-                File mIgnoreFile = new File(requireActivity().getExternalFilesDir("ignoreList"), Common.getPackageName());
-                PopupMenu popupMenu = new PopupMenu(requireActivity(), mSettings);
-                Menu menu = popupMenu.getMenu();
-                menu.add(Menu.NONE, 0, Menu.NONE, getString(R.string.ignore_updates)).setCheckable(true).setChecked(
-                        sFileUtils.exist(mIgnoreFile));
-                popupMenu.setOnMenuItemClickListener(item -> {
-                    if (item.getItemId() == 0) {
-                        if (sFileUtils.exist(mIgnoreFile)) {
-                            sFileUtils.delete(mIgnoreFile);
-                        } else {
-                            sFileUtils.create(Common.getPackageName(), mIgnoreFile);
-                        }
-                    }
-                    return false;
-                });
-                popupMenu.show();
+            mUpdates.setOnClickListener(v -> {
+                if (sFileUtils.exist(mIgnoreFile)) {
+                    sFileUtils.delete(mIgnoreFile);
+                } else {
+                    sFileUtils.create(Common.getPackageName(), mIgnoreFile);
+                }
             });
         } else {
-            mButtonOneTxt.setText(R.string.install);
-            mButtonOneTxt.setTextColor(sCommonUtils.getColor(sThemeUtils.isDarkTheme(requireActivity()) ?
+            mButtonOne.setText(R.string.install);
+            mButtonOne.setTextColor(sCommonUtils.getColor(sThemeUtils.isDarkTheme(requireActivity()) ?
                     R.color.colorGreen : R.color.colorTeal, requireActivity()));
-            mButtonOne.setVisibility(View.VISIBLE);
+            mButtonOne.setVisibility(VISIBLE);
 
             mButtonOne.setOnClickListener(v -> {
                 if (Common.isDownloading()) {
@@ -237,7 +237,7 @@ public class PackageViewFragment extends Fragment {
 
         mWhatsNewFrame.setOnClickListener(v -> {
             if (mWhatsNew.getVisibility() == View.GONE) {
-                mWhatsNew.setVisibility(View.VISIBLE);
+                mWhatsNew.setVisibility(VISIBLE);
                 mMinimizeWhatsNew.setRotation(180);
             } else {
                 mWhatsNew.setVisibility(View.GONE);
@@ -247,7 +247,7 @@ public class PackageViewFragment extends Fragment {
 
         mAboutFrame.setOnClickListener(v -> {
             if (mAppDescription.getVisibility() == View.GONE) {
-                mAppDescription.setVisibility(View.VISIBLE);
+                mAppDescription.setVisibility(VISIBLE);
                 mMinimizeDescription.setRotation(180);
             } else {
                 mAppDescription.setVisibility(View.GONE);
@@ -257,7 +257,7 @@ public class PackageViewFragment extends Fragment {
 
         mScreenshotFrame.setOnClickListener(v -> {
             if (mRecyclerView.getVisibility() == View.GONE) {
-                mRecyclerView.setVisibility(View.VISIBLE);
+                mRecyclerView.setVisibility(VISIBLE);
                 mMinimizeScreenshot.setRotation(180);
             } else {
                 mRecyclerView.setVisibility(View.GONE);

@@ -30,6 +30,7 @@ import in.sunilpaulmathew.sCommon.TranslatorUtils.sTranslatorUtils;
 public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHolder> {
 
     private static List<sSerializableItems> data;
+
     public SettingsAdapter(List<sSerializableItems> data){
         SettingsAdapter.data = data;
     }
@@ -47,6 +48,7 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
             holder.mName.setText(data.get(position).getTextOne());
             holder.mSummary.setText(data.get(position).getTextTwo());
             holder.mIcon.setImageDrawable(data.get(position).getIcon());
+            AppSettings.setSlideInAnimation(holder.mName, position);
         } catch (IndexOutOfBoundsException | NullPointerException ignored) {}
     }
 

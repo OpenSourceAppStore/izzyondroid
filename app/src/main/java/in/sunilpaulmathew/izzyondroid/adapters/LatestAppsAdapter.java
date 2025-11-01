@@ -15,6 +15,7 @@ import com.squareup.picasso.Picasso;
 import java.util.List;
 
 import in.sunilpaulmathew.izzyondroid.R;
+import in.sunilpaulmathew.izzyondroid.utils.AppSettings;
 import in.sunilpaulmathew.izzyondroid.utils.Common;
 import in.sunilpaulmathew.izzyondroid.utils.RecyclerViewItems;
 import in.sunilpaulmathew.sCommon.APKUtils.sAPKUtils;
@@ -49,6 +50,7 @@ public class LatestAppsAdapter extends RecyclerView.Adapter<LatestAppsAdapter.Vi
             } else {
                 holder.mMenuIcon.setVisibility(View.GONE);
             }
+            AppSettings.setSlideInAnimation(holder.itemView, position);
         } catch (IndexOutOfBoundsException | NullPointerException ignored) {}
     }
 

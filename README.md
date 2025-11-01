@@ -39,7 +39,7 @@ Some other ways to support the development includes, but not limited to
 
 ## License
 
-    Copyright (C) 2024-2025 sunilpaulmathew <sunil.kde@gmail.com>
+    Copyright (C) 2021-2025 sunilpaulmathew <sunil.kde@gmail.com>
 
     IzzyOnDroid is a free softwares: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
