@@ -9,6 +9,7 @@ import android.os.Handler;
 import android.view.View;
 import android.widget.ProgressBar;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.app.ActivityCompat;
@@ -168,6 +169,19 @@ public class MainActivity extends AppCompatActivity {
             finish();
         }
 
+        getOnBackPressedDispatcher().addCallback(new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (mExit) {
+                    mExit = false;
+                    finish();
+                } else {
+                    sCommonUtils.toast(getString(R.string.press_back), MainActivity.this).show();
+                    mExit = true;
+                    new Handler().postDelayed(() -> mExit = false, 2000);
+                }
+            }
+        });
     }
 
     private sPagerAdapter getAdapter() {
@@ -177,18 +191,6 @@ public class MainActivity extends AppCompatActivity {
         mAdapter.AddFragment(new InstalledFragment(), null);
         mAdapter.AddFragment(new SettingsFragment(), null);
         return mAdapter;
-    }
-
-    @Override
-    public void onBackPressed() {
-        if (mExit) {
-            mExit = false;
-            super.onBackPressed();
-        } else {
-            sCommonUtils.snackBar(findViewById(android.R.id.content), getString(R.string.press_back)).show();
-            mExit = true;
-            new Handler().postDelayed(() -> mExit = false, 2000);
-        }
     }
 
 }
