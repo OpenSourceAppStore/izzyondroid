@@ -1,0 +1,7 @@
+* ✨ The app interface now follows Material design principles and adapts to your device’s accent color.
+* 🔧 Deprecated classes have been replaced with recommended and modern alternatives.
+* 🐞 IzzyOnDroid no longer requires the SCHEDULE_EXACT_ALARM permission.
+* 🎯 App now target Android SDK 35.
+* 🌐 Now includes Russian translation.
+* 🧱 Updated build tools and dependencies.
+* ⚙️ Various under-the-hood improvements and miscellaneous changes.
